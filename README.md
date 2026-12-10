@@ -64,37 +64,146 @@ I am a BCA student passionate about data analytics, Python development and techn
 
 ---
 
-## ◈ 03 / PROJECT DATABASE
 
-### `01` BharatCares Supermarket Analysis
-
-**500 Transactions | 13 Columns | 7 Visualizations**
-
-Python • Pandas • Data Visualization
-
-### `02` Seasonal Agriculture Analysis
-
-**4,000+ Rows | 8 States | Statistical Analysis**
-
-Python • Pandas • SciPy • ANOVA
-
-### `03` HR Analytics Dashboard
-
-**1,480 Records | 8+ Measures**
-
-Power BI • Data Visualization
-
-### `04` Healthcare Doctor Visits
-
-Python • Pandas • Exploratory Data Analysis
+## ◈ 03 / PROJECT SHOWCASE
+### `EXPLORE MY DIGITAL WORKSPACE`
 
 <div align="center">
 
-[![Explore All Projects](https://img.shields.io/badge/EXPLORE_PROJECT_DATABASE-00E5FF?style=for-the-badge&logo=github)](https://github.com/Gajanan-raje?tab=repositories)
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:080B14,100:312E81&height=3&section=header" width="100%"/>
 
 </div>
 
----
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<div align="center">
+
+### ◈ 01 / SALES INTELLIGENCE
+
+<img src="https://placehold.co/600x340/080B14/00E5FF?text=BHARATCARES+%7C+SALES+ANALYTICS" width="100%" alt="BharatCares project preview"/>
+
+**BHARATCARES**
+
+*Supermarket Sales Analysis*
+
+</div>
+
+- 500 transactions
+- 13 dataset columns
+- 7 visualizations
+- Sales pattern exploration
+
+`PYTHON` `PANDAS` `EDA`
+
+<div align="center">
+
+[VIEW PROJECT ↗](https://github.com/Gajanan-raje?tab=repositories)
+
+</div>
+
+</td>
+<td width="50%" valign="top">
+
+<div align="center">
+
+### ◈ 02 / AGRI INTELLIGENCE
+
+<img src="https://placehold.co/600x340/080B14/A855F7?text=SEASONAL+AGRICULTURE+ANALYSIS" width="100%" alt="Agriculture project preview"/>
+
+**SEASONAL AGRICULTURE**
+
+*Agricultural Data Analysis*
+
+</div>
+
+- 4,000+ records
+- 8 Indian states
+- Statistical analysis
+- ANOVA investigation
+
+`PYTHON` `SCIPY` `PANDAS`
+
+<div align="center">
+
+[VIEW PROJECT ↗](https://github.com/Gajanan-raje?tab=repositories)
+
+</div>
+
+</td>
+</tr>
+
+<tr>
+<td width="50%" valign="top">
+
+<div align="center">
+
+### ◈ 03 / WORKFORCE INTELLIGENCE
+
+<img src="https://placehold.co/600x340/080B14/00E5FF?text=HR+ANALYTICS+DASHBOARD" width="100%" alt="HR Analytics project preview"/>
+
+**HR ANALYTICS**
+
+*Employee Attrition Dashboard*
+
+</div>
+
+- 1,480 employee records
+- 8+ measures
+- Attrition factor analysis
+- Interactive dashboard
+
+`POWER BI` `DAX` `ANALYTICS`
+
+<div align="center">
+
+[VIEW PROJECT ↗](https://github.com/Gajanan-raje?tab=repositories)
+
+</div>
+
+</td>
+<td width="50%" valign="top">
+
+<div align="center">
+
+### ◈ 04 / HEALTH INTELLIGENCE
+
+<img src="https://placehold.co/600x340/080B14/A855F7?text=HEALTHCARE+DATA+EXPLORATION" width="100%" alt="Healthcare project preview"/>
+
+**HEALTHCARE ANALYTICS**
+
+*Doctor Visits Analysis*
+
+</div>
+
+- Healthcare dataset exploration
+- Data cleaning
+- Pattern discovery
+- Exploratory analysis
+
+`PYTHON` `PANDAS` `EDA`
+
+<div align="center">
+
+[VIEW PROJECT ↗](https://github.com/Gajanan-raje?tab=repositories)
+
+</div>
+
+</td>
+</tr>
+</table>
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:312E81,100:080B14&height=3&section=footer" width="100%"/>
+
+### `MORE PROJECTS. MORE POSSIBILITIES.`
+
+[![Explore GitHub](https://img.shields.io/badge/EXPLORE_ALL_REPOSITORIES-00E5FF?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Gajanan-raje?tab=repositories)
+
+</div>
+
 
 ## ◈ 04 / GITHUB ANALYTICS
 
