@@ -76,6 +76,11 @@ flowchart LR
 
 <div align="center">
 
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=Gajanan-raje&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub stats" />
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Gajanan-raje&layout=compact&theme=tokyonight&hide_border=true" alt="Top languages" />
+
+<img src="https://github-profile-trophy.vercel.app/?username=Gajanan-raje&theme=tokyonight&no-frame=true&column=6&margin-w=8" alt="GitHub trophies" />
+
 <img src="https://streak-stats.demolab.com?user=Gajanan-raje&theme=tokyonight&hide_border=true" alt="GitHub streak" />
 
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=Gajanan-raje&theme=tokyo-night&hide_border=true&area=true" width="100%" alt="Activity graph" />
