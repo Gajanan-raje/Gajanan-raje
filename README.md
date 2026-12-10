@@ -85,6 +85,18 @@ flowchart LR
 
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=Gajanan-raje&theme=tokyo-night&hide_border=true&area=true" width="100%" alt="Activity graph" />
 
+## 🐍 Contribution Snake
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/Gajanan-raje/Gajanan-raje/output/snake.svg" width="100%" alt="Contribution snake" />
+</div>
+
+## 💬 Dev Quote
+
+<div align="center">
+<img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random developer quote" />
+</div>
+
 ## 🤝 Connect With Me
 
 I'm happy to talk about data projects, internships and learning together.
