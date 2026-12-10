@@ -1,101 +1,142 @@
+<div align="center"><img src="https://capsule-render.vercel.app/api?type=soft&color=0:EEF0E8,50:E8E6EF,100:F2EDE5&height=180&section=header&text=Gajanan%20Raje&fontSize=52&fontColor=34483C&fontAlignY=42&desc=ASPIRING%20DATA%20ANALYST&descSize=14&descColor=718073&descAlignY=66" width="100%" />DATA · INSIGHTS · VISUALIZATION
 
-￼
-NEXUS / DIGITAL IDENTITY
-ASPIRING DATA ANALYST  ·  PYTHON DEVELOPER
-I turn raw data into clear stories, useful insights, and better decisions.
-� � �
+Turning raw data into meaningful insights.
 
-01   WHO IS BEHIND THE SCREEN?
+"LinkedIn" (https://linkedin.com/in/gajanan-raje) · "GitHub" (https://github.com/Gajanan-raje) · "Explore Repositories" (https://github.com/Gajanan-raje?tab=repositories)
 
-I'm Gajanan Harinarayan Raje, a BCA student at MGM College of Computer Science & IT, Nanded. I'm building my skills in data analytics and Python through hands-on projects, practical learning, and experimentation.
-I enjoy taking a dataset from its raw state through cleaning and exploration, then presenting the findings in a way people can understand.
-CURRENT DIRECTION
-Data analysis with Python and SQL
-Business intelligence and Power BI dashboards
-Data cleaning, exploration, and visualization
-Learning how AI tools can improve practical workflows
+</div>---
 
-┌─ NEXUS PROFILE ─────────┐
-│                         │
-│  NAME    Gajanan Raje   │
-│  ROLE    Data Analyst   │
-│  STUDY   BCA · Sem V    │
-│  BASE    Nanded, India  │
-│  STATUS  Learning       │
-│                         │
-└─────────────────────────┘
+About Me
 
-02   THE TOOLKIT
+Hello! I'm Gajanan Raje, a BCA student passionate about Data Analytics, Python and technology.
 
-DATA & PROGRAMMING
-ANALYSIS & VISUALS
-WORKFLOW
-�
-�
-�
-�
-�
-�
-�
-�
-�
+Currently pursuing my BCA Third Year (Fifth Semester) at MGM College of Computer Science & IT, Nanded.
 
-� �
-�
+I enjoy exploring datasets, discovering patterns and transforming information into meaningful visual stories.
 
-03   SELECTED PROJECTS
+- 🎓 BCA Student | SRTMU
+- 📊 Aspiring Data Analyst
+- 🐍 Python & SQL Enthusiast
+- 📍 Nanded, Maharashtra, India
+- 🌱 Currently improving my analytical and technical skills.
 
-￼
+---
 
+My Toolkit
 
-◈ 01 — BHARATCARES
-Supermarket Sales Intelligence
-A sales analysis project exploring a supermarket dataset to identify patterns and communicate findings through visualizations.
-500 TRANSACTIONS · 13 COLUMNS · 7 VISUALS
-Stack: Python · Pandas · Data Visualization
-Explore my repositories →
+Category| Technologies
+Programming| Python, SQL
+Data Analysis| Pandas, NumPy, Excel
+Visualization| Power BI, Matplotlib, Seaborn
+Tools| Git, GitHub, Jupyter Notebook, VS Code
 
-◈ 02 — AGRI ANALYTICS
+<div align="center"><img src="https://skillicons.dev/icons?i=python,mysql,git,github,vscode,jupyter&theme=light" /></div>---
+
+Selected Work
+
+A collection of projects built through practical learning and exploration.
+
+<table>
+<tr>
+<td width="50%" valign="top">01 / Retail Analytics
+
+BharatCares – Supermarket Sales
+
+- 500 transactions
+- 13 dataset columns
+- 7 visualizations
+
+Tools: Python · Pandas · EDA
+
+"View Projects →" (https://github.com/Gajanan-raje?tab=repositories)
+
+</td>
+<td width="50%" valign="top">02 / Agriculture Analytics
+
 Seasonal Agriculture Analysis
-An exploration of agricultural data across Indian states, using statistical analysis to investigate factors associated with crop yield.
-4,000+ ROWS · 8 STATES · ANOVA
-Stack: Python · Pandas · SciPy
-Explore my repositories →
 
-◈ 03 — PEOPLE ANALYTICS
+- 4,000+ records
+- 28 attributes
+- 8 Indian states
+- ANOVA statistical analysis
+
+Tools: Python · Pandas · SciPy
+
+"View Projects →" (https://github.com/Gajanan-raje?tab=repositories)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">03 / People Analytics
+
 HR Analytics Dashboard
-A Power BI dashboard exploring employee attrition patterns and workforce indicators.
-1,480 RECORDS · 8+ MEASURES
-Stack: Power BI · Data Analysis
-Explore my repositories →
 
-◈ 04 — HEALTH ANALYTICS
-Healthcare Doctor Visits
-An exploratory data analysis project focused on understanding patterns in doctor-visit data.
-Stack: Python · Pandas · EDA
-Explore my repositories →
+- 1,480 employee records
+- 8+ measures
+- 4 attrition factors explored
 
-Project links above currently lead to the repository list. Replace each with its exact repository URL once confirmed; no repository URL has been guessed.
-04   GITHUB SIGNALS
+Tools: Power BI · Data Visualization
 
-￼ ￼
-￼
+"View Projects →" (https://github.com/Gajanan-raje?tab=repositories)
 
-05   LEARNING TRANSMISSION
-[ IN PROGRESS ]  Python & SQL practice
-[ IN PROGRESS ]  Data cleaning and exploratory analysis
-[ IN PROGRESS ]  Power BI dashboard development
-[ EXPLORING    ]  Advanced analytics and AI-assisted workflows
-06   MILESTONES
-Deloitte Data Analytics Job Simulation
-Tata Data Visualisation Job Simulation
-Mastering Power BI
-NASSCOM AI Data Engineering Analyst
-Google AI-ML Learning Program
-Young Turks 2026 — Round 1 qualification
-07   ESTABLISH CONNECTION
+</td>
+<td width="50%" valign="top">04 / Healthcare Analytics
 
-Have a project, an idea, or an opportunity around data and technology? Let's connect.
-� �
-Curiosity is the input. Analysis is the process. Insight is the output.
-￼
+Doctor Visits Analysis
+
+- Healthcare dataset exploration
+- Data cleaning and analysis
+- Pattern discovery
+
+Tools: Python · Pandas · EDA
+
+"View Projects →" (https://github.com/Gajanan-raje?tab=repositories)
+
+</td>
+</tr>
+</table>---
+
+GitHub Overview
+
+<div align="center"><img height="165" src="https://github-readme-stats.vercel.app/api?username=Gajanan-raje&show_icons=true&hide_border=true&bg_color=FAFAF7&title_color=526B5B&icon_color=9A8CB8&text_color=58645D" /><img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Gajanan-raje&layout=compact&hide_border=true&bg_color=FAFAF7&title_color=526B5B&text_color=58645D" /><img src="https://streak-stats.demolab.com?user=Gajanan-raje&hide_border=true&background=FAFAF7&ring=9A8CB8&fire=C58F72&currStreakLabel=526B5B&sideLabels=66756B&dates=89958C" /></div>---
+
+Learning & Growth
+
+Currently focusing on:
+
+- Advanced Python and SQL
+- Data Cleaning and Exploratory Data Analysis
+- Power BI Dashboard Development
+- Statistical Analysis
+- AI and Automation
+
+Certifications & Achievements
+
+- Deloitte – Data Analytics Job Simulation
+- Tata – Data Visualisation Job Simulation
+- Mastering Power BI
+- NASSCOM – AI Data Engineering Analyst
+- Google AI-ML Learning Program
+- Young Turks 2026 – Round 1 Qualified
+
+---
+
+Beyond the Data
+
+I believe in learning by building.
+
+My goal is to develop practical skills, work on real-world datasets and grow into a capable Data Analyst.
+
+I'm always open to learning, collaboration and meaningful opportunities.
+
+---
+
+Let's Connect
+
+<div align="center">""LinkedIn" (https://img.shields.io/badge/LinkedIn-Connect-667B70?style=flat-square&logo=linkedin&logoColor=white)" (https://linkedin.com/in/gajanan-raje)
+
+""GitHub" (https://img.shields.io/badge/GitHub-Follow-667B70?style=flat-square&logo=github&logoColor=white)" (https://github.com/Gajanan-raje)
+
+<br/>Thanks for visiting my corner of GitHub.
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:EEF0E8,50:E8E6EF,100:F2EDE5&height=6&section=footer" width="100%" /></div>
