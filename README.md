@@ -1,3 +1,14 @@
+
+<div align="center">
+
+<img src="./hero.svg" width="100%" alt="Gajanan Raje Banner"/>
+
+</div>
+
+
+
+
+
 ￼ 
 DATA ANALYST · PYTHON DEVELOPER
 Turning data into decisions.
