@@ -1,64 +1,75 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:000000,50:0b0f2b,100:001f1f&height=200&text=GAJANAN%20RAJE&fontSize=60&fontColor=00f7ff&animation=twinkling&desc=DATA%20%E2%80%A2%20INSIGHTS%20%E2%80%A2%20DECISIONS&descSize=18&descAlignY=72" width="100%" alt="Gajanan Raje neon banner" />
+<img src="https://capsule-render.vercel.app/api?type=venom&color=0:22d3ee,100:a78bfa&height=230&section=header&text=Gajanan%20Raje&fontSize=62&fontColor=ffffff&animation=fadeIn&desc=Data%20Analyst%20in%20the%20making&descAlignY=70&descSize=18" width="100%" alt="Gajanan Raje" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&pause=900&color=22D3EE&center=true&vCenter=true&width=460&lines=%24+whoami;Python+%7C+SQL+%7C+Power+BI;I+turn+messy+data+into+decisions" alt="Typing intro" />
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/gajanan-raje)
+![Profile views](https://komarev.com/ghpvc/?username=Gajanan-raje&style=for-the-badge&color=22d3ee)
 
 </div>
 
-# Gajanan Raje · Data Analytics Projects
+## 🧠 About Me
 
-**Gajanan Raje** ([`Gajanan-raje`](https://github.com/Gajanan-raje)) is a final year BCA student from Nanded who cleans, explores and visualizes data with Python. Core work: [Agriculture Analysis](https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis), [Supermarket Sales](https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis) and [EDA](https://github.com/Gajanan-raje/InternNova-week4-EDA).
-
-> [!TIP]
-> **Open to Data Analyst internships.** Reach me on [LinkedIn](https://www.linkedin.com/in/gajanan-raje).
-
-[Projects](#-flagship-projects) · [Stack](#-how-my-stack-fits-together) · [Start here](#-start-here)
-
----
-
-## 📈 Project snapshot
-
-| Measure | Value |
-|---|---|
-| Farm records analyzed | 4,000 |
-| Sales transactions analyzed | 500 |
-| Charts in the two flagship projects | 16 |
-
-## 🚀 Flagship projects
-
-| Project | Purpose | Key finding |
-|---|---|---|
-| 🌾 [Agriculture Analysis](https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis) | Compare Kharif, Rabi and Zaid seasons | Zaid shows an average loss |
-| 🛒 [Supermarket Sales](https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis) | Find what drives sales | Members bring about 59% of sales |
-
-## 🧩 How my stack fits together
-
-```mermaid
-flowchart LR
-    A[Raw CSV] --> B[Pandas<br/>Clean]
-    B --> C[NumPy / SciPy<br/>Analyze]
-    C --> D[Matplotlib / Seaborn<br/>Visualize]
-    D --> E[Business<br/>Decisions]
+```python
+class GajananRaje:
+    role      = "Aspiring Data Analyst"
+    education = "BCA Final Year, MGM CCSIT Nanded (SRTMU)"
+    location  = "Nanded, Maharashtra, India"
+    focus     = ["Data Cleaning", "EDA", "Visualization"]
+    open_to   = "Data Analyst internships"
 ```
 
-| Layer | Tools |
-|---|---|
-| Data handling | Python, Pandas, NumPy |
-| Querying | SQL, Excel |
-| Visualization | Matplotlib, Seaborn, Power BI |
-| Workflow | Git, GitHub, Jupyter, Colab |
-
-## 🧭 Start here
-
-| If you want to see | Open |
-|---|---|
-| Statistical testing | [Agriculture Analysis](https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis) |
-| Business recommendations | [Supermarket Sales](https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis) |
-| SQL and Excel practice | [SQL & Excel Assignment](https://github.com/Gajanan-raje/internnova_week_3_sql_excel_assignment) |
-
----
+## 🛠️ Tech Stack
 
 <div align="center">
 
-**Learning in public, one dataset at a time.** 📊
+<img src="https://skillicons.dev/icons?i=python,mysql,git,github,vscode&theme=dark" alt="Tools" />
+
+**Pandas · NumPy · SciPy · Matplotlib · Seaborn · Power BI · Excel · Jupyter · Colab**
+
+</div>
+
+## 🚀 Featured Projects
+
+### 🌾 [Seasonal Agriculture Performance Analysis](https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis)
+`Python` `Pandas` `SciPy` · VOIS AICTE Major Project
+- 4,000 farm records across Kharif, Rabi and Zaid seasons
+- Zaid season shows an average loss
+- ANOVA: seasonal yield difference is not statistically significant
+
+### 🛒 [Supermarket Sales Analysis](https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis)
+`Pandas` `Matplotlib` · AICTE IBM SkillsBuild Internship
+- 500 transactions, 7 charts, business recommendations
+- Members bring about 59% of sales
+
+<details>
+<summary><b>📂 Learning journey (InternNova)</b></summary>
+
+| Week | Topic |
+|---|---|
+| 1 | [Python Fundamentals](https://github.com/Gajanan-raje/week-1-Python-Fundamentals-Assignment) |
+| 2 | [NumPy and Pandas](https://github.com/Gajanan-raje/Internnova_Week_2_numpy_pandas) |
+| 3 | [SQL and Excel](https://github.com/Gajanan-raje/internnova_week_3_sql_excel_assignment) |
+| 4 | [Statistics and EDA](https://github.com/Gajanan-raje/InternNova-week4-EDA) |
+
+</details>
+
+## 🔄 How I Work
+
+```mermaid
+flowchart LR
+    A[📥 Raw Data] --> B[🧹 Clean] --> C[🔍 Explore] --> D[📊 Visualize] --> E[💡 Decide]
+```
+
+## 📊 GitHub Activity
+
+<div align="center">
+
+<img src="https://streak-stats.demolab.com?user=Gajanan-raje&theme=tokyonight&hide_border=true" alt="GitHub streak" />
+
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Gajanan-raje&theme=tokyo-night&hide_border=true&area=true" width="100%" alt="Activity graph" />
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:a78bfa,100:22d3ee&height=110&section=footer" width="100%" alt="" />
 
 </div>
