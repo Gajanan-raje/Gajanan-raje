@@ -25,17 +25,55 @@ BUILD
 Python · SQL · Pandas · NumPy · Excel
 Power BI · Matplotlib · Seaborn
 Git · GitHub · Jupyter · VS Code
-03 — Selected projects
-￼ BHARATCARES / RETAIL ANALYTICS
+SELECTED PROJECTS
+
+<div align="center">01 · RETAIL ANALYTICS
+
+<img src="./retail.svg" width="100%" alt="Retail Analytics Project"/>BharatCares – Supermarket Sales
+
 500 transactions · 13 columns · 7 visualizations
-Python Pandas EDA ￼ SEASONAL AGRICULTURE / DATA ANALYSIS
-4,000+ rows · 28 attributes · 8 states · ANOVA
-Python Pandas SciPy ￼ HR ANALYTICS / DASHBOARD
+
+Python · Pandas · EDA
+
+"Explore Project →" (https://github.com/Gajanan-raje?tab=repositories)
+
+---
+
+02 · AGRICULTURE ANALYTICS
+
+<img src="./agriculture.svg" width="100%" alt="Agriculture Analytics Project"/>Seasonal Agriculture Analysis
+
+4,000+ records · 28 attributes · 8 states
+
+Python · Pandas · SciPy · ANOVA
+
+"Explore Project →" (https://github.com/Gajanan-raje?tab=repositories)
+
+---
+
+03 · HR ANALYTICS
+
+<img src="./hr.svg" width="100%" alt="HR Analytics Dashboard"/>HR Analytics Dashboard
+
 1,480 records · 8+ measures · 4 attrition factors
-Power BI Data Visualization ￼ HEALTHCARE / DOCTOR VISITS
-Dataset exploration, cleaning and pattern discovery
-Python Pandas EDA 
-Explore all repositories →
+
+Power BI · Data Visualization
+
+"Explore Project →" (https://github.com/Gajanan-raje?tab=repositories)
+
+---
+
+04 · HEALTHCARE ANALYTICS
+
+<img src="./healthcare.svg" width="100%" alt="Healthcare Analytics Project"/>Doctor Visits Analysis
+
+Healthcare dataset exploration and pattern analysis.
+
+Python · Pandas · EDA
+
+"Explore Project →" (https://github.com/Gajanan-raje?tab=repositories)
+
+</div>
 04 — GitHub activity
 ￼ ￼ 
 
