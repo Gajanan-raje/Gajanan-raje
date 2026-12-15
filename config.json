@@ -1,0 +1,39 @@
+{
+  "username": "Gajanan-raje",
+  "name": "GAJANAN",
+  "role": "Aspiring Data Analyst | Python",
+  "location": "Nanded, Maharashtra, India",
+  "photo": { "file": "avatar.jpg", "crop": { "left": 105, "top": 28, "size": 190 } },
+  "about": [
+    { "msg": "learning TensorFlow (Google AI-ML course)", "date": "now" },
+    { "msg": "strengthening SQL and Power BI", "date": "now" },
+    { "msg": "shipped Supermarket Sales Analysis", "date": "2026" },
+    { "msg": "VOIS Data Analytics: Agriculture project", "date": "2026" },
+    { "msg": "started BCA at MGM CCSIT, Nanded", "date": "2024" }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "siPython" },
+    { "name": "SQL", "icon": "siSqlite" },
+    { "name": "Pandas", "icon": "siPandas" },
+    { "name": "NumPy", "icon": "siNumpy" },
+    { "name": "Excel", "icon": "siMicrosoftexcel" },
+    { "name": "Power BI", "icon": "siPowerbi" },
+    { "name": "Matplotlib", "icon": "siMatplotlib" },
+    { "name": "Seaborn", "icon": "siSeaborn" },
+    { "name": "Jupyter", "icon": "siJupyter" },
+    { "name": "Colab", "icon": "siGooglecolab" },
+    { "name": "VS Code", "icon": "siVisualstudiocode" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "GitHub", "icon": "siGithub" }
+  ],
+  "projects": [
+    { "repo": "BharatCares-Supermarket-Sales-Analysis", "title": "Supermarket Sales", "desc": "500 retail transactions analysed with Python: sales by branch, category and customer type.", "lang": "Jupyter Notebook", "tags": ["Python", "Pandas", "Seaborn"] },
+    { "repo": "Seasonal-Agriculture-Performance-Analysis", "title": "Seasonal Agriculture", "desc": "4,000 farm records across 3 seasons: yield, profit and resource use, tested with ANOVA.", "lang": "Jupyter Notebook", "tags": ["Python", "SciPy", "ANOVA"] },
+    { "repo": "internnova_week_3_sql_excel_assignment", "title": "SQL and Excel", "desc": "SQL joins and subqueries, plus Excel lookups, a pivot table and a chart.", "lang": "SQL", "tags": ["SQLite", "Excel"] },
+    { "repo": "InternNova-week4-EDA", "title": "Statistics and EDA", "desc": "Statistics, cleaning and exploratory analysis of a synthetic retail sales dataset.", "lang": "Jupyter Notebook", "tags": ["Pandas", "Seaborn", "EDA"] }
+  ],
+  "links": [
+    { "label": "GitHub", "handle": "Gajanan-raje", "url": "https://github.com/Gajanan-raje", "icon": "siGithub" },
+    { "label": "LinkedIn", "handle": "gajanan-raje", "url": "https://linkedin.com/in/gajanan-raje", "icon": "siLinkedin" }
+  ]
+}

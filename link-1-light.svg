@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="110" viewBox="0 0 630 110" role="img" aria-label="LinkedIn: gajanan-raje"><title>LinkedIn: gajanan-raje</title><style>text{font-family:'JB','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
+.p,.fl,.dp{transform-box:fill-box;transform-origin:center;animation-duration:12s;animation-iteration-count:infinite;animation-fill-mode:backwards;animation-timing-function:ease-out}
+.p{animation-name:pop}.fl{animation-name:flip}.dp{animation-name:drop}
+.dr{stroke-dasharray:1;animation:dr 12s infinite backwards}
+.sw{animation:sw 12s infinite}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}5%{opacity:1;transform:scale(1.15)}7%,85%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(.2)}}
+@keyframes flip{0%{opacity:0;transform:scaleX(0)}6%{opacity:1;transform:scaleX(1)}85%{opacity:1;transform:scaleX(1)}92%,100%{opacity:0;transform:scaleX(0)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-36px)}5%{opacity:1;transform:translateY(0)}85%{opacity:1;transform:translateY(0)}92%,100%{opacity:0;transform:translateY(-36px)}}
+@keyframes dr{0%{stroke-dashoffset:1}25%,85%{stroke-dashoffset:0}92%,100%{stroke-dashoffset:1}}
+@keyframes sw{0%,20%{transform:translateX(-160px)}45%,100%{transform:translateX(900px)}}
+@media (prefers-reduced-motion:reduce){.p,.fl,.dp,.dr,.sw{animation:none!important}.sw{display:none}}</style><rect x=".5" y=".5" width="629" height="109" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/><rect x="38" y="29" width="52" height="52" rx="8" fill="none" stroke="#0891B2" stroke-width="3"/><text x="64" y="62.84" font-size="22.400000000000002" fill="#0891B2" text-anchor="middle">LI</text><text x="116" y="58" font-size="28" fill="#0F172A" >LINKEDIN</text><text x="116" y="86" font-size="18" fill="#64748B" >@gajanan-raje</text><rect class="p" x="520" y="44" width="16" height="16" rx="2" fill="#5CCBE0" style="animation-delay:100ms"/><rect class="p" x="542" y="44" width="16" height="16" rx="2" fill="#1AA9C6" style="animation-delay:180ms"/><rect class="p" x="564" y="44" width="16" height="16" rx="2" fill="#0B7B95" style="animation-delay:260ms"/><rect class="p" x="586" y="44" width="16" height="16" rx="2" fill="#064E63" style="animation-delay:340ms"/></svg>
