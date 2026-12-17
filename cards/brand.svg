@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260">
+  <rect width="400" height="260" rx="22" fill="#321C29"/>
+  <rect x="24" y="24" width="52" height="5" rx="2" fill="#FF7185"/>
+  <text x="28" y="92" fill="#FF7185" font-size="17" font-family="Arial" font-weight="bold">WORLD 02</text>
+  <text x="28" y="145" fill="white" font-size="42" font-family="Arial" font-weight="bold">BRAND.</text>
+  <text x="28" y="180" fill="#E8C7D0" font-size="16" font-family="Arial">Design · Identity · Creativity</text>
+  <path d="M28 218 H365" stroke="#FF7185" stroke-width="2" opacity=".5"/>
+  <text x="340" y="244" fill="#FF7185" font-size="20" text-anchor="end">↗</text>
+</svg>
