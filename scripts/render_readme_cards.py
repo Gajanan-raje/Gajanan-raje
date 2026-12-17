@@ -59,11 +59,11 @@ def monthly(d,F):
  for i,(label,key) in enumerate([("CURRENT STREAK","current_streak"),("LONGEST STREAK","longest_streak"),("ACTIVE DAYS","active_days")]):
   y=86+i*64;a += [f'<text x="755" y="{y}" class="m" font-size="10" fill="#77736B">{label}</text>',num(755,y+29,d.get(key,0),10.2+i*.3,23),f'<text x="812" y="{y+28}" class="b" font-size="11" fill="#77736B">days</text>']
  b=d.get("busiest_day") or {};a += ['<text x="755" y="292" class="m" font-size="10" fill="#77736B">BUSIEST DAY</text>',f'<text x="755" y="315" class="b" font-size="14" fill="{INK}">{esc(b.get("date","—"))} · {b.get("count",0)}</text>',tag(d.get("sample")),"</svg>"];return "".join(a)
-def tile(k,v,F,delay):
+def tile(k,v,F,delay,sample=False):
  c={"BUILD":BLUE,"DATA":RED,"LEARN":YELLOW}[k];label={"BUILD":"PUBLIC REPOSITORIES","DATA":"CONTRIBUTIONS THIS YEAR","LEARN":"ACTIVE DAYS"}[k];a=[svg(300,230,F),f'<g style="'+("" if STATIC else f'animation:rise .9s {delay}s both')+'">',f'<rect x="2" y="2" width="296" height="226" rx="12" fill="{PAPER}" stroke="{c}" stroke-width="2.5"/>',f'<circle cx="274" cy="30" r="13" fill="none" stroke="{c}" '+("" if STATIC else 'style="animation:pulse 2.3s infinite"')+'/>',f'<text x="24" y="48" class="m" font-size="13" fill="{c}">{k}</text>',f'<text x="24" y="78" class="b" font-size="10" fill="#77736B">{label}</text>',num(24,151,v,delay+.8,52),f'<path d="M24 180H270" stroke="{c}" stroke-width="2"/>','<text x="24" y="207" class="b" font-size="13" fill="#15130F">EXPLORE</text>',f'<path d="M258 199h12m-5 -5l5 5 -5 5" stroke="{c}" fill="none" '+("" if STATIC else 'style="animation:nudge 3.8s infinite"')+'/>']
  if not STATIC:a.append('<rect width="300" height="230" fill="#fff" opacity=".2" style="animation:shine 5s infinite"/>')
  a+=['</g></svg>'];return "".join(a)
-def repo(r,i,F):
+def repo(r,i,F,sample=False):
  name=r["name"];desc=r.get("description") or "No description provided on GitHub.";parts=re.split(r"([-_])",name);lines=[];cur=""
  for p in parts:
   if cur and len(cur+p)>25:lines.append(cur);cur=p
@@ -71,13 +71,13 @@ def repo(r,i,F):
  if cur:lines.append(cur)
  a=[svg(440,204,F),'<rect x="1" y="1" width="438" height="202" rx="10" fill="#F5F1E8" stroke="#D8D1C4" stroke-width="2"/>',f'<text x="22" y="28" class="m" font-size="10" fill="#77736B">PINNED REPOSITORY / {i:02d}</text>']
  for j,l in enumerate(lines[:2]):a.append(f'<text x="22" y="{68+j*27}" class="s" font-size="24" fill="{INK}">{esc(l)}</text>')
- a += [f'<text x="22" y="126" class="b" font-size="12" fill="#77736B">{esc(desc[:62])}</text>',f'<circle cx="27" cy="176" r="5" fill="{esc(r.get("language_color") or BLUE)}"/>',f'<text x="40" y="180" class="m" font-size="11" fill="{INK}">{esc(r.get("language") or "Not specified")}</text>',f'<text x="414" y="180" text-anchor="end" class="m" font-size="11" fill="{INK}">★ {int(r.get("stars",0))}</text>',"</svg>"];return "".join(a)
+ a += [f'<text x="22" y="126" class="b" font-size="12" fill="#77736B">{esc(desc[:62])}</text>',f'<circle cx="27" cy="176" r="5" fill="{esc(r.get("language_color") or BLUE)}"/>',f'<text x="40" y="180" class="m" font-size="11" fill="{INK}">{esc(r.get("language") or "Not specified")}</text>',f'<text x="414" y="180" text-anchor="end" class="m" font-size="11" fill="{INK}">★ {int(r.get("stars",0))}</text>',tag(sample),"</svg>"];return "".join(a)
 def main():
  C.mkdir(exist_ok=True);D.mkdir(exist_ok=True);d=load(D/"contributions.json",{"sample":True});r=load(D/"repos.json",{"sample":True,"pinned":[]});d["sample"]=r["sample"]=bool(d.get("sample",True) or r.get("sample",True));F=fonts()
  specs=[("hero.svg",hero(d,F)),("contributions.svg",graph(d,F)),("monthly.svg",monthly(d,F))]
- for k,key in [("BUILD","public_repos"),("DATA","year_total"),("LEARN","active_days")]:specs.append((f"tile-{k.lower()}.svg",tile(k,r.get(key,d.get(key,0)),F,13+len(specs)*.15)))
+ for k,key in [("BUILD","public_repos"),("DATA","year_total"),("LEARN","active_days")]:specs.append((f"tile-{k.lower()}.svg",tile(k,r.get(key,d.get(key,0)),F,13+len(specs)*.15,d['sample'])))
  pins=r.get("pinned",[])[:6]
- for i,x in enumerate(pins,1):specs.append((f"repo-{i}.svg",repo(x,i,F)))
+ for i,x in enumerate(pins,1):specs.append((f"repo-{i}.svg",repo(x,i,F,d['sample'])))
  import xml.etree.ElementTree as ET
  for fn,animated in specs:
   outputs=[]
