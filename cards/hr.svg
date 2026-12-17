@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220">
-  <rect width="700" height="220" rx="18" fill="#30233F"/>
-  <text x="30" y="48" fill="#C9A7FF" font-size="23" font-family="Arial" font-weight="bold">03 / HR ANALYTICS</text>
-  <text x="30" y="88" fill="white" font-size="27" font-family="Arial" font-weight="bold">HR Analytics Dashboard</text>
-  <text x="30" y="125" fill="#D9CDEB" font-size="16" font-family="Arial">1,480 records · 8+ measures · 4 attrition factors</text>
-  <g fill="#C9A7FF">
-    <rect x="30" y="155" width="25" height="35" rx="3"/>
-    <rect x="65" y="140" width="25" height="50" rx="3"/>
-    <rect x="100" y="125" width="25" height="65" rx="3"/>
-    <rect x="135" y="145" width="25" height="45" rx="3"/>
-    <rect x="170" y="110" width="25" height="80" rx="3"/>
-  </g>
-  <text x="650" y="185" fill="#C9A7FF" font-size="25" text-anchor="end">03</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="148" viewBox="0 0 1000 148"><defs><linearGradient id="g"><stop stop-color="#42E8F5"/><stop offset=".55" stop-color="#8B70FF"/><stop offset="1" stop-color="#FF70B8"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111A2D"/><stop offset="1" stop-color="#1B1730"/></linearGradient></defs><rect x="2" y="2" width="996" height="144" rx="18" fill="url(#b)" stroke="#34415D" stroke-width="2"/><rect x="2" y="2" width="7" height="144" rx="3" fill="url(#g)"/><circle cx="905" cy="74" r="62" fill="none" stroke="url(#g)" opacity=".23" stroke-width="2"/><circle cx="905" cy="74" r="43" fill="none" stroke="#42E8F5" opacity=".18" stroke-dasharray="3 7"/><text x="38" y="34" fill="#42E8F5" font-family="monospace" font-size="14" letter-spacing="3">03 / PROJECT</text><text x="38" y="73" fill="#F4F7FF" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="700">HR ANALYTICS</text><text x="40" y="98" fill="#BB8CFF" font-family="monospace" font-size="13" letter-spacing="1.4">PEOPLE & ATTRITION DASHBOARD</text><text x="40" y="124" fill="#C5D0E3" font-family="Arial,Helvetica,sans-serif" font-size="14">1,480 records  /  8+ measures  /  4 attrition factors</text><text x="840" y="132" fill="#42E8F5" font-family="monospace" font-size="10" text-anchor="middle">POWER BI  •  DAX</text></svg>
