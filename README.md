@@ -9,8 +9,13 @@
 <a href="https://github.com/Gajanan-raje"><img src="cards/tile-learn.svg" width="32.5%" alt="LEARN: active contribution days."/></a>
 
 <!-- GENERATED_REPO_CARDS_START -->
-
-<p>No public pinned repositories found. Pin up to six on GitHub.</p><!-- GENERATED_REPO_CARDS_END -->
+<a href="https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis"><img src="cards/repo-1.svg" width="49.5%" alt="Seasonal-Agriculture-Performance-Analysis repository card"/></a>
+<a href="https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis"><img src="cards/repo-2.svg" width="49.5%" alt="BharatCares-Supermarket-Sales-Analysis repository card"/></a>
+<a href="https://github.com/Gajanan-raje/InternNova-week4-EDA"><img src="cards/repo-3.svg" width="49.5%" alt="InternNova-week4-EDA repository card"/></a>
+<a href="https://github.com/Gajanan-raje/Internnova_Week_2_numpy_pandas"><img src="cards/repo-4.svg" width="49.5%" alt="Internnova_Week_2_numpy_pandas repository card"/></a>
+<a href="https://github.com/Gajanan-raje/internnova_week_3_sql_excel_assignment"><img src="cards/repo-5.svg" width="49.5%" alt="internnova_week_3_sql_excel_assignment repository card"/></a>
+<a href="https://github.com/Gajanan-raje/week-1-Python-Fundamentals-Assignment"><img src="cards/repo-6.svg" width="49.5%" alt="week-1-Python-Fundamentals-Assignment repository card"/></a>
+<!-- GENERATED_REPO_CARDS_END -->
 
 </div>
 

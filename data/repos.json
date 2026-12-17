@@ -1,5 +1,54 @@
 {
   "sample": false,
   "public_repos": 16,
-  "pinned": []
+  "pinned": [
+    {
+      "name": "Seasonal-Agriculture-Performance-Analysis",
+      "description": "Seasonal Agriculture Performance Analysis \u2014 VOIS AICTE Major Project analyzing 4000 farm records across Kharif, Rabi & Zaid seasons using Python, Pandas & data visualization to uncover seasonal yield, profit, and resource-usage patterns.",
+      "url": "https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis",
+      "stars": 0,
+      "language": "Jupyter Notebook",
+      "language_color": "#DA5B0B"
+    },
+    {
+      "name": "BharatCares-Supermarket-Sales-Analysis",
+      "description": "Supermarket sales analysis of 500 transactions using Python, pandas and Matplotlib. AICTE | IBM SkillsBuild Data Analytics with AI Internship 2026 (BharatCares).",
+      "url": "https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis",
+      "stars": 0,
+      "language": "Jupyter Notebook",
+      "language_color": "#DA5B0B"
+    },
+    {
+      "name": "InternNova-week4-EDA",
+      "description": "InternNova Week 4: Statistics, Data Visualization & EDA using Python (Pandas, Matplotlib, Seaborn)",
+      "url": "https://github.com/Gajanan-raje/InternNova-week4-EDA",
+      "stars": 0,
+      "language": "Jupyter Notebook",
+      "language_color": "#DA5B0B"
+    },
+    {
+      "name": "Internnova_Week_2_numpy_pandas",
+      "description": "InternNova Week 2 assignment covering NumPy and Pandas fundamentals, data cleaning, filtering, sorting, GroupBy, Pivot Tables, and basic data analysis.",
+      "url": "https://github.com/Gajanan-raje/Internnova_Week_2_numpy_pandas",
+      "stars": 0,
+      "language": "Python",
+      "language_color": "#3572A5"
+    },
+    {
+      "name": "internnova_week_3_sql_excel_assignment",
+      "description": "SQL & Excel for Data Analytics: queries, joins, subqueries, lookups, pivot table and chart | InternNova Week 3",
+      "url": "https://github.com/Gajanan-raje/internnova_week_3_sql_excel_assignment",
+      "stars": 0,
+      "language": "Not specified",
+      "language_color": "#1F4BFF"
+    },
+    {
+      "name": "week-1-Python-Fundamentals-Assignment",
+      "description": "Week 1 Python Fundamentals assignment for InternNova Data Analytics Internship \u2014 covers basics, data types, operators, loops, functions, strings, collections, file handling, and a mini Student Record Management project.",
+      "url": "https://github.com/Gajanan-raje/week-1-Python-Fundamentals-Assignment",
+      "stars": 0,
+      "language": "Python",
+      "language_color": "#3572A5"
+    }
+  ]
 }
