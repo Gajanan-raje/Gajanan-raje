@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220">
+  <rect width="700" height="220" rx="18" fill="#211B3A"/>
+  <text x="30" y="48" fill="#B99AFF" font-size="23" font-family="Arial" font-weight="bold">05 / AI INTERVIEW PREPARATION</text>
+  <text x="30" y="88" fill="white" font-size="27" font-family="Arial" font-weight="bold">AI Interview Preparation Assistance</text>
+  <text x="30" y="125" fill="#D8CFF0" font-size="16" font-family="Arial">Python · Interview Questions · Timed Practice · JSON History</text>
+  <g fill="#B99AFF">
+    <rect x="30" y="155" width="25" height="35" rx="3"/>
+    <rect x="65" y="140" width="25" height="50" rx="3"/>
+    <rect x="100" y="125" width="25" height="65" rx="3"/>
+    <rect x="135" y="145" width="25" height="45" rx="3"/>
+    <rect x="170" y="110" width="25" height="80" rx="3"/>
+  </g>
+  <text x="650" y="185" fill="#B99AFF" font-size="25" text-anchor="end">05</text>
+</svg>
