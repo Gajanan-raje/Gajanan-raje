@@ -1,94 +1,69 @@
 <div align="center">
 
-<img src="cards/hero.svg" width="100%" alt="Gajanan Raje Portfolio"/>
+<img src="cards/hero.svg" width="100%" alt="Gajanan Raje | Data Analytics and Technology"/>
 
-<h1>Hi, I'm Gajanan Raje 👋</h1>
+<h1>Gajanan Harinarayan Raje</h1>
+<h3>ASPIRING DATA ANALYST · PYTHON DEVELOPER · AI EXPLORER</h3>
 
-<h3>📊 Aspiring Data Analyst | Python Developer | AI Enthusiast</h3>
+<p><i>Turning data into direction. Turning ideas into useful tools.</i></p>
 
-<p>
-  Turning raw data into meaningful insights
-  and building technology-driven solutions.
-</p>
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=600&lines=Aspiring+Data+Analyst;Python+%7C+SQL+%7C+Power+BI;Exploring+AI+%26+Automation;Building+Projects+That+Matter" />
-
-<br/>
-
-<a href="https://github.com/Gajanan-raje">
-<img src="https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github"/>
-</a>
-<a href="https://www.linkedin.com/in/gajanan-raje/">
-<img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin"/>
-</a>
+<a href="https://github.com/Gajanan-raje"><img src="https://img.shields.io/badge/GitHub-Portfolio-20372B?style=for-the-badge&logo=github&logoColor=E9D9B0" alt="GitHub"/></a>
+<a href="https://www.linkedin.com/in/gajanan-raje/"><img src="https://img.shields.io/badge/LinkedIn-Connect-20372B?style=for-the-badge&logo=linkedin&logoColor=E9D9B0" alt="LinkedIn"/></a>
 
 </div>
 
 ---
 
-## 👨‍💻 About Me
+## 01 · PROFILE
 
-I'm Gajanan Harinarayan Raje, a BCA Third-Year student at MGM College of Computer Science & IT, Nanded, affiliated with SRTMUN.
+I'm a **BCA Third-Year student** at MGM College of Computer Science & IT, Nanded, affiliated with SRTMUN, with expected graduation in **2027**.
 
-I'm passionate about Data Analytics, Python development, Business Intelligence and Artificial Intelligence.
+I enjoy exploring datasets, building clear dashboards, and developing practical Python applications. My current direction is **Data Analytics**, while I continue exploring AI-assisted tools and automation through hands-on projects.
 
-- 🎓 BCA Student | Expected Graduation: 2027
-- 📊 Aspiring Data Analyst
+- 🎓 BCA student · MGM CCSIT, Nanded
+- 📊 Focus: Data Analytics, Business Intelligence and reporting
 - 🐍 Working with Python, Pandas and NumPy
-- 🗄️ Learning SQL and Database Management
-- 📈 Building interactive Power BI dashboards
-- 🤖 Exploring AI, Automation and Multi-Agent Systems
-- 🌱 Continuously learning through hands-on projects
-
-**My goal:** Transform data into insights and ideas into useful technology.
+- 🗄️ Building SQL and database skills
+- 📈 Creating dashboards with Power BI
+- 🤖 Exploring AI applications and multi-agent workflows
 
 ---
 
-## 🛠️ Tech Stack
-
-### Programming & Data Analysis
+## 02 · TOOLKIT
 
 <p>
-<img src="https://skillicons.dev/icons?i=python,mysql" />
+<img src="https://img.shields.io/badge/Python-20372B?style=flat-square&logo=python&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/SQL-20372B?style=flat-square&logo=mysql&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/Pandas-20372B?style=flat-square&logo=pandas&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/NumPy-20372B?style=flat-square&logo=numpy&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/Power%20BI-20372B?style=flat-square&logo=powerbi&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/Excel-20372B?style=flat-square&logo=microsoftexcel&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/Matplotlib-20372B?style=flat-square&logo=plotly&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/Seaborn-20372B?style=flat-square&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/Streamlit-20372B?style=flat-square&logo=streamlit&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/SQLite-20372B?style=flat-square&logo=sqlite&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/Git-20372B?style=flat-square&logo=git&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/GitHub-20372B?style=flat-square&logo=github&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/Jupyter-20372B?style=flat-square&logo=jupyter&logoColor=E9D9B0"/>
+<img src="https://img.shields.io/badge/Google%20Colab-20372B?style=flat-square&logo=googlecolab&logoColor=E9D9B0"/>
 </p>
 
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Excel](https://img.shields.io/badge/Microsoft_Excel-217346?style=flat-square&logo=microsoftexcel&logoColor=white)
-
-### Data Visualization
-
-<p>
-<img src="https://skillicons.dev/icons?i=matplotlib" />
-</p>
-
-![Power BI](https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black)
-![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=flat-square)
-
-### Development & Tools
-
-<p>
-<img src="https://skillicons.dev/icons?i=git,github,vscode,jupyter,streamlit,fastapi,sqlite" />
-</p>
-
-![Google Colab](https://img.shields.io/badge/Google_Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=black)
-![EDA](https://img.shields.io/badge/Exploratory_Data_Analysis-00BFA6?style=flat-square)
-![Statistics](https://img.shields.io/badge/Statistics-7B61FF?style=flat-square)
+**Core workflow:** Data cleaning · Exploratory Data Analysis · Visualization · Statistics · Dashboarding · Python application development
 
 ---
 
-## 🚀 Featured Projects
+## 03 · SELECTED WORK
 
-### 📊 Data Analytics Projects
+### DATA ANALYTICS
 
-<img src="cards/bharatcares.svg" width="100%" alt="BharatCares Supermarket Sales"/>
+<img src="cards/retail.svg" width="100%" alt="BharatCares Supermarket Sales"/>
 <img src="cards/agriculture.svg" width="100%" alt="Seasonal Agriculture Analysis"/>
-<img src="cards/hr-analytics.svg" width="100%" alt="HR Analytics Dashboard"/>
-<img src="cards/healthcare.svg" width="100%" alt="Healthcare Analytics"/>
+<img src="cards/hr.svg" width="100%" alt="HR Analytics Dashboard"/>
+<img src="cards/healthcare.svg" width="100%" alt="Healthcare Doctor Visits Analysis"/>
 
-### 🤖 Development & AI Projects
+### APPLICATIONS & EXPLORATION
 
-<img src="cards/ai-interview.svg" width="100%" alt="AI Interview Preparation"/>
+<img src="cards/ai-interview.svg" width="100%" alt="AI Interview Preparation Assistance"/>
 <img src="cards/resourcebridge.svg" width="100%" alt="ResourceBridge"/>
 <img src="cards/agentforge.svg" width="100%" alt="AgentForge OS"/>
 <img src="cards/carmarket.svg" width="100%" alt="Car Market Analysis"/>
@@ -96,72 +71,58 @@ I'm passionate about Data Analytics, Python development, Business Intelligence a
 
 ---
 
-## 🏆 Certifications & Learning
+## 04 · CERTIFICATIONS
 
-- Deloitte Data Analytics Job Simulation – Forage
+- Deloitte Data Analytics Job Simulation · Forage
 - Tata Data Visualisation Job Simulation
-- Mastering Power BI – Skill India Digital Hub
+- Mastering Power BI · Skill India Digital Hub
 - NASSCOM AI Data Engineering Analyst
-- Python Micro Certification – SkillCourse
-- Power BI Micro Certification – SkillCourse
-- Generative AI Literacy – Simplilearn
+- Python Micro Certification · SkillCourse
+- Power BI Micro Certification · SkillCourse
+- Generative AI Literacy · Simplilearn
 - CodeAlpha Python Internship Certificate
 
 ---
 
-## 📈 GitHub Statistics
+## 05 · GITHUB INSIGHTS
 
 <div align="center">
 
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=Gajanan-raje&show_icons=true&theme=tokyonight&hide_border=true&rank_icon=github" />
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Gajanan-raje&layout=compact&theme=tokyonight&hide_border=true" />
+<img width="49%" src="https://github-readme-stats.vercel.app/api?username=Gajanan-raje&show_icons=true&hide_border=true&bg_color=111A16&title_color=C6A66A&text_color=E9E5D9&icon_color=39B98A&rank_icon=github" alt="GitHub statistics"/>
+<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Gajanan-raje&layout=compact&hide_border=true&bg_color=111A16&title_color=C6A66A&text_color=E9E5D9" alt="Most used languages"/>
 
 <br/><br/>
 
-<img width="90%" src="https://streak-stats.demolab.com?user=Gajanan-raje&theme=tokyonight&hide_border=true" />
-
-</div>
-
----
-
-## 🏅 GitHub Achievements
-
-<div align="center">
-
-<img src="https://github-profile-trophy.vercel.app/?username=Gajanan-raje&theme=algolia&no-frame=true&row=1&column=6" width="100%"/>
-
-</div>
-
----
-
-## 🎯 Current Focus
-
-- Improving Python and SQL skills
-- Building real-world Data Analytics projects
-- Developing advanced Power BI dashboards
-- Exploring AI-powered applications
-- Working on AgentForge OS
-- Preparing for Data Analyst internships
-
----
-
-## 🤝 Let's Connect
-
-<div align="center">
-
-<a href="https://github.com/Gajanan-raje">
-<img src="https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github"/>
-</a>
-
-<a href="https://www.linkedin.com/in/gajanan-raje/">
-<img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin"/>
-</a>
+<img width="90%" src="https://streak-stats.demolab.com?user=Gajanan-raje&hide_border=true&background=111A16&ring=C6A66A&fire=39B98A&currStreakLabel=E9E5D9&sideLabels=C8D0C8&currStreakNum=F4F0E6&sideNums=F4F0E6&dates=8FA398" alt="GitHub streak statistics"/>
 
 <br/><br/>
 
-### 💡 Learn. Build. Analyze. Innovate.
+<img src="https://github-profile-trophy.vercel.app/?username=Gajanan-raje&theme=flat&no-frame=true&no-bg=true&row=1&column=6" width="100%" alt="GitHub profile trophies"/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,50:536DFE,100:9C27B0&height=120&section=footer"/>
+</div>
+
+*Your contribution calendar remains GitHub's native profile graph. No fabricated activity chart is used in this README.*
+
+---
+
+## 06 · CURRENT FOCUS
+
+- Strengthening Python, SQL and analytical thinking
+- Building practical data analysis projects
+- Improving Power BI dashboard design
+- Exploring AI-powered applications and automation
+- Developing **AgentForge OS** as an ongoing project
+- Preparing for Data Analyst internship opportunities
+
+---
+
+<div align="center">
+
+### LEARN · BUILD · ANALYZE · IMPROVE
+
+<a href="https://github.com/Gajanan-raje">GitHub</a> &nbsp; · &nbsp;
+<a href="https://www.linkedin.com/in/gajanan-raje/">LinkedIn</a>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:20372B,50:176B4B,100:C6A66A&height=115&section=footer" width="100%" alt="Forest green and gold footer"/>
 
 </div>

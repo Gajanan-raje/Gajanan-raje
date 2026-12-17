@@ -1,14 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220">
-  <rect width="700" height="220" rx="18" fill="#302B1D"/>
-  <text x="30" y="48" fill="#FFD166" font-size="23" font-family="Arial" font-weight="bold">09 / PYTHON DEVELOPMENT</text>
-  <text x="30" y="88" fill="white" font-size="27" font-family="Arial" font-weight="bold">CodeAlpha Python Projects</text>
-  <text x="30" y="125" fill="#E9DFC0" font-size="16" font-family="Arial">Python · Mini Projects · Logic Building · Automation</text>
-  <g fill="#FFD166">
-    <rect x="30" y="155" width="25" height="35" rx="3"/>
-    <rect x="65" y="140" width="25" height="50" rx="3"/>
-    <rect x="100" y="125" width="25" height="65" rx="3"/>
-    <rect x="135" y="145" width="25" height="45" rx="3"/>
-    <rect x="170" y="110" width="25" height="80" rx="3"/>
-  </g>
-  <text x="650" y="185" fill="#FFD166" font-size="25" text-anchor="end">09</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="230" viewBox="0 0 900 230">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#172A20"/><stop offset="1" stop-color="#101A15"/></linearGradient><linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#39B98A"/><stop offset="1" stop-color="#C6A66A"/></linearGradient></defs>
+<rect width="900" height="230" rx="20" fill="url(#bg)"/><rect x="1" y="1" width="898" height="228" rx="19" fill="none" stroke="#355343" stroke-width="2"/>
+<rect x="28" y="28" width="5" height="174" rx="2" fill="url(#line)"/>
+<text x="55" y="55" fill="#C6A66A" font-size="17" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="2">09  /  PYTHON DEVELOPMENT</text>
+<text x="55" y="105" fill="#F4F0E6" font-size="34" font-family="Arial,sans-serif" font-weight="bold">CodeAlpha Python Projects</text>
+<text x="55" y="145" fill="#D4DED5" font-size="18" font-family="Arial,sans-serif">Python · Mini projects · Logic building</text>
+<text x="55" y="177" fill="#8FA398" font-size="15" font-family="Arial,sans-serif">Internship project work</text>
+<circle cx="820" cy="112" r="48" fill="none" stroke="#355343" stroke-width="2"/><circle cx="820" cy="112" r="34" fill="none" stroke="#39B98A" stroke-width="2" opacity=".75"/>
+<path d="M800 112h40M820 92v40" stroke="#C6A66A" stroke-width="2" opacity=".8"/>
+<text x="860" y="205" fill="#C6A66A" font-size="16" text-anchor="end" font-family="Arial,sans-serif">09</text>
 </svg>

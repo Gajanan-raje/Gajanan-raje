@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" viewBox="0 0 800 200">
-  <rect width="800" height="200" rx="20" fill="#101827"/>
-  <text x="40" y="90" fill="#55D6FF" font-size="38" font-family="Arial" font-weight="bold">GAJANAN RAJE</text>
-  <text x="40" y="135" fill="#FFFFFF" font-size="20" font-family="Arial">Aspiring Data Analyst | Python Developer</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<defs><linearGradient id="forest" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172A20"/><stop offset=".55" stop-color="#20372B"/><stop offset="1" stop-color="#101A15"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#39B98A"/><stop offset="1" stop-color="#D7BD83"/></linearGradient></defs>
+<rect width="1200" height="300" rx="24" fill="url(#forest)"/><rect x="2" y="2" width="1196" height="296" rx="22" fill="none" stroke="#496653" stroke-width="2"/>
+<circle cx="1030" cy="150" r="112" fill="none" stroke="#355343" stroke-width="2"/><circle cx="1030" cy="150" r="82" fill="none" stroke="#C6A66A" stroke-width="2" opacity=".7"/><circle cx="1030" cy="150" r="52" fill="none" stroke="#39B98A" stroke-width="2" opacity=".8"/>
+<path d="M970 150h120M1030 90v120" stroke="url(#gold)" stroke-width="2"/><circle cx="1030" cy="150" r="10" fill="#C6A66A"/>
+<rect x="55" y="55" width="58" height="5" rx="2" fill="url(#gold)"/>
+<text x="55" y="132" fill="#F4F0E6" font-size="54" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="1">GAJANAN RAJE</text>
+<text x="58" y="180" fill="#D4DED5" font-size="23" font-family="Arial,sans-serif">DATA ANALYTICS  ·  PYTHON  ·  EMERGING AI</text>
+<text x="58" y="226" fill="#C6A66A" font-size="17" font-family="Arial,sans-serif" letter-spacing="2">LEARN WITH INTENT. BUILD WITH PURPOSE.</text>
 </svg>
