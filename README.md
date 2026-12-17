@@ -9,8 +9,8 @@
 <a href="https://github.com/Gajanan-raje"><img src="cards/tile-learn.svg" width="32.5%" alt="LEARN: active contribution days."/></a>
 
 <!-- GENERATED_REPO_CARDS_START -->
-<!-- Pinned repository cards are refreshed from GitHub pinnedItems. -->
-<!-- GENERATED_REPO_CARDS_END -->
+
+<p>No public pinned repositories found. Pin up to six on GitHub.</p><!-- GENERATED_REPO_CARDS_END -->
 
 </div>
 

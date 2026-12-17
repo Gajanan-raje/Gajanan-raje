@@ -1,6 +1,5 @@
 {
-  "sample": true,
-  "reason": "Awaiting authenticated workflow refresh.",
-  "public_repos": 0,
+  "sample": false,
+  "public_repos": 16,
   "pinned": []
 }
