@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="220" viewBox="0 0 700 220">
+  <rect width="700" height="220" rx="18" fill="#172A45"/>
+  <text x="30" y="48" fill="#55C8FF" font-size="23" font-family="Arial" font-weight="bold">07 / AI SOFTWARE FACTORY</text>
+  <text x="30" y="88" fill="white" font-size="27" font-family="Arial" font-weight="bold">AgentForge OS</text>
+  <text x="30" y="125" fill="#C5DDF5" font-size="16" font-family="Arial">Multi-Agent AI · Automation · Software Development</text>
+  <g fill="#55C8FF">
+    <rect x="30" y="155" width="25" height="35" rx="3"/>
+    <rect x="65" y="140" width="25" height="50" rx="3"/>
+    <rect x="100" y="125" width="25" height="65" rx="3"/>
+    <rect x="135" y="145" width="25" height="45" rx="3"/>
+    <rect x="170" y="110" width="25" height="80" rx="3"/>
+  </g>
+  <text x="650" y="185" fill="#55C8FF" font-size="25" text-anchor="end">07</text>
+</svg>
