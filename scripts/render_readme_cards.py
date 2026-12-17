@@ -80,9 +80,7 @@ def main():
  for i,x in enumerate(pins,1):specs.append((f"repo-{i}.svg",repo(x,i,F,d['sample'])))
  import xml.etree.ElementTree as ET
  for fn,animated in specs:
-  outputs=[]
-  if not STATIC:outputs.append((C/fn,animated))
-  outputs.append((P/"cards"/fn,animated))
+  outputs=[(P/"cards"/fn,animated)] if STATIC else [(C/fn,animated),(P/"cards"/fn,animated)]
   for path,content in outputs:
    path.parent.mkdir(parents=True,exist_ok=True)
    path.write_text(content,encoding="utf-8");root=ET.parse(path).getroot()
