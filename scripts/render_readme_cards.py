@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-import os,json,base64,html,re
+import os,json,base64,html,re,subprocess
 from pathlib import Path
 from datetime import date
 from fontTools.ttLib import TTFont
-from fontTools.subset import Options,Subsetter
 R=Path(__file__).resolve().parents[1];D=R/"data";C=R/"cards";P=R/"preview"
 PAPER="#F5F1E8";INK="#15130F";BLUE="#1F4BFF";RED="#E5483B";YELLOW="#F4C430";STATIC=os.getenv("STATIC")=="1"
 def esc(x):return html.escape(str(x),quote=True)
@@ -13,18 +12,20 @@ def load(p,d):
 def font(key,path,family):
  f=TTFont(path);n=f["name"].names;fam=[x.toUnicode() for x in n if x.nameID==1];sub=[x.toUnicode() for x in n if x.nameID==2];italic=bool(f["OS/2"].fsSelection&1) or bool(f["post"].italicAngle)
  if family not in fam or f["OS/2"].usWeightClass!=400 or italic or not any(x.lower() in ("book","regular") for x in sub):raise RuntimeError(f"Wrong font metadata {path}: {fam}/{sub}")
- o=Options();o.flavor="woff";s=Subsetter(options=o);s.populate(unicodes=[ord(x) for x in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,;:!?@#&%+-_()/|[]{}'’“”<>éèêàùçÉÀ•→₹"]);s.subset(f);f.flavor="woff";out=C/f"{key}.woff";f.save(out);return "data:font/woff;base64,"+base64.b64encode(out.read_bytes()).decode()
+ out=C/f"{key}.woff";chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,;:!?@#&%+-_()/|[]{}'’“”<>éèêàùçÉÀ•→₹";unicodes=",".join(f"U+{ord(ch):04X}" for ch in sorted(set(chars)))
+ subprocess.run(["pyftsubset",path,"--output-file="+str(out),"--flavor=woff","--unicodes="+unicodes,"--layout-features=*","--name-IDs=*","--name-languages=*"],check=True)
+ return "data:font/woff;base64,"+base64.b64encode(out.read_bytes()).decode()
 def fonts():return {k:font(k,p,n) for k,p,n in [("serif","/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf","DejaVu Serif"),("sans","/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf","DejaVu Sans"),("mono","/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf","DejaVu Sans Mono")]}
-def style(F):return f"""@font-face{{font-family:S;src:url('{F['serif']}')}}@font-face{{font-family:B;src:url('{F['sans']}')}}@font-face{{font-family:M;src:url('{F['mono']}')}}.s{{font-family:S}}.b{{font-family:B}}.m{{font-family:M}}@keyframes shine{{0%,65%{{transform:translateX(-140%)}}90%,100%{{transform:translateX(140%)}}}}@keyframes rise{{from{{opacity:0;transform:translateY(40px) rotate(5deg)}}to{{opacity:1;transform:translateY(0) rotate(0)}}}}@keyframes pop{{from{{opacity:0;transform:scale(.2)}}to{{opacity:1;transform:scale(1)}}}}@keyframes grow{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}@keyframes pulse{{to{{opacity:0;transform:scale(2.4)}}}}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}"""
+def style(F):return f"""@font-face{{font-family:S;src:url('{F['serif']}')}}@font-face{{font-family:B;src:url('{F['sans']}')}}@font-face{{font-family:M;src:url('{F['mono']}')}}.s{{font-family:S}}.b{{font-family:B}}.m{{font-family:M}}@keyframes shine{{0%,65%{{transform:translateX(-140%)}}90%,100%{{transform:translateX(140%)}}}}@keyframes rise{{from{{opacity:0;transform:translateY(40px) rotate(5deg)}}to{{opacity:1;transform:translateY(0) rotate(0)}}}}@keyframes pop{{from{{opacity:0;transform:scale(.2)}}to{{opacity:1;transform:scale(1)}}}}@keyframes grow{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}@keyframes pulse{{to{{opacity:0;transform:scale(2.4)}}}}@keyframes nudge{{0%,80%,100%{{transform:translateX(0)}}88%{{transform:translateX(5px)}}94%{{transform:translateX(0)}}}}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}"""
 def svg(w,h,F):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style><![CDATA[{style(F)}]]></style><rect width="{w}" height="{h}" fill="{PAPER}"/>'
 def tag(sample):return f'<rect x="748" y="15" width="130" height="24" rx="12" fill="{RED}"/><text x="813" y="31" text-anchor="middle" class="b" font-size="11" fill="{PAPER}">SAMPLE DATA</text>' if sample else ""
 def num(x,y,v,delay,size=28,color=INK):
  v=max(0,int(v))
  if STATIC:return f'<text x="{x}" y="{y}" class="s" font-size="{size}" fill="{color}">{v:,}</text>'
- a=[];vals=sorted(set(int(v*i/24) for i in range(25)))
+ vals=sorted(set(int(v*i/24) for i in range(25)));a=[]
  for i,n in enumerate(vals):
-  t=delay+i*.045;a.append(f'<text x="{x}" y="{y}" class="s" font-size="{size}" fill="{color}" visibility="hidden">{n:,}<set attributeName="visibility" to="visible" begin="{t:.3f}s" dur=".001s" fill="freeze"/></text>')
-  if i<len(vals)-1:a.append(f'<set attributeName="visibility" to="hidden" begin="{t+.045:.3f}s" dur=".001s" fill="freeze"/>')
+  t=delay+i*.045;hide="" if i==len(vals)-1 else f'<set attributeName="visibility" to="hidden" begin="{t+.045:.3f}s" dur=".001s" fill="freeze"/>'
+  a.append(f'<text x="{x}" y="{y}" class="s" font-size="{size}" fill="{color}" visibility="hidden">{n:,}<set attributeName="visibility" to="visible" begin="{t:.3f}s" dur=".001s" fill="freeze"/>{hide}</text>')
  return "".join(a)
 def hero(d,F):
  a=[svg(900,350,F),'<text x="42" y="42" class="m" font-size="12" fill="#77736B">PERSONAL PROFILE / 2026</text>','<text x="42" y="126" class="s" font-size="68" fill="#15130F">Gajanan</text>','<text x="42" y="198" class="s" font-size="68" fill="#1F4BFF">Raje</text>']
@@ -59,7 +60,7 @@ def monthly(d,F):
   y=86+i*64;a += [f'<text x="755" y="{y}" class="m" font-size="10" fill="#77736B">{label}</text>',num(755,y+29,d.get(key,0),10.2+i*.3,23),f'<text x="812" y="{y+28}" class="b" font-size="11" fill="#77736B">days</text>']
  b=d.get("busiest_day") or {};a += ['<text x="755" y="292" class="m" font-size="10" fill="#77736B">BUSIEST DAY</text>',f'<text x="755" y="315" class="b" font-size="14" fill="{INK}">{esc(b.get("date","—"))} · {b.get("count",0)}</text>',tag(d.get("sample")),"</svg>"];return "".join(a)
 def tile(k,v,F,delay):
- c={"BUILD":BLUE,"DATA":RED,"LEARN":YELLOW}[k];label={"BUILD":"PUBLIC REPOSITORIES","DATA":"CONTRIBUTIONS THIS YEAR","LEARN":"ACTIVE DAYS"}[k];a=[svg(300,230,F),f'<g style="'+("" if STATIC else f'animation:rise .9s {delay}s both')+'">',f'<rect x="2" y="2" width="296" height="226" rx="12" fill="{PAPER}" stroke="{c}" stroke-width="2.5"/>',f'<circle cx="274" cy="30" r="13" fill="none" stroke="{c}" '+("" if STATIC else 'style="animation:pulse 2.3s infinite"')+'/>',f'<text x="24" y="48" class="m" font-size="13" fill="{c}">{k}</text>',f'<text x="24" y="78" class="b" font-size="10" fill="#77736B">{label}</text>',num(24,151,v,delay+.8,52),f'<path d="M24 180H270" stroke="{c}" stroke-width="2"/>','<text x="24" y="207" class="b" font-size="13" fill="#15130F">EXPLORE</text>',f'<path d="M258 199h12m-5 -5l5 5 -5 5" stroke="{c}" fill="none" '+("" if STATIC else 'style="animation:shine 3s infinite"')+'/>']
+ c={"BUILD":BLUE,"DATA":RED,"LEARN":YELLOW}[k];label={"BUILD":"PUBLIC REPOSITORIES","DATA":"CONTRIBUTIONS THIS YEAR","LEARN":"ACTIVE DAYS"}[k];a=[svg(300,230,F),f'<g style="'+("" if STATIC else f'animation:rise .9s {delay}s both')+'">',f'<rect x="2" y="2" width="296" height="226" rx="12" fill="{PAPER}" stroke="{c}" stroke-width="2.5"/>',f'<circle cx="274" cy="30" r="13" fill="none" stroke="{c}" '+("" if STATIC else 'style="animation:pulse 2.3s infinite"')+'/>',f'<text x="24" y="48" class="m" font-size="13" fill="{c}">{k}</text>',f'<text x="24" y="78" class="b" font-size="10" fill="#77736B">{label}</text>',num(24,151,v,delay+.8,52),f'<path d="M24 180H270" stroke="{c}" stroke-width="2"/>','<text x="24" y="207" class="b" font-size="13" fill="#15130F">EXPLORE</text>',f'<path d="M258 199h12m-5 -5l5 5 -5 5" stroke="{c}" fill="none" '+("" if STATIC else 'style="animation:nudge 3.8s infinite"')+'/>']
  if not STATIC:a.append('<rect width="300" height="230" fill="#fff" opacity=".2" style="animation:shine 5s infinite"/>')
  a+=['</g></svg>'];return "".join(a)
 def repo(r,i,F):
@@ -79,12 +80,14 @@ def main():
  for i,x in enumerate(pins,1):specs.append((f"repo-{i}.svg",repo(x,i,F)))
  import xml.etree.ElementTree as ET
  for fn,animated in specs:
-  for path,content in [(C/fn,animated),(P/"cards"/fn,animated)]:
+  outputs=[]
+  if not STATIC:outputs.append((C/fn,animated))
+  outputs.append((P/"cards"/fn,animated))
+  for path,content in outputs:
    path.parent.mkdir(parents=True,exist_ok=True)
-   if STATIC and path.parent==C:content=re.sub(r'animation:[^;"]+;?',"",content)
    path.write_text(content,encoding="utf-8");root=ET.parse(path).getroot()
-   if re.search(r"<\\s*script\\b|https?://",content,re.I):raise RuntimeError("External script or URL in "+str(path))
-   if any(k.endswith("href") for e in root.iter() for k in e.attrib):raise RuntimeError("External href in "+str(path))
+   if re.search(r"<\s*script\b",content,re.I):raise RuntimeError("Script element in "+str(path))
+   if any(k.endswith("href") and not v.startswith("data:") for e in root.iter() for k,v in e.attrib.items()):raise RuntimeError("External href in "+str(path))
  read=(R/"README.md").read_text();start="<!-- GENERATED_REPO_CARDS_START -->";end="<!-- GENERATED_REPO_CARDS_END -->";block=start+"\n"+"\n".join(f'<a href="{esc(x["url"])}"><img src="cards/repo-{i}.svg" width="49.5%" alt="{esc(x["name"])} repository card"/></a>' for i,x in enumerate(pins,1))+"\n"+( "" if pins else "<p>No public pinned repositories found. Pin up to six on GitHub.</p>")+end;(R/"README.md").write_text(re.sub(re.escape(start)+r".*?"+re.escape(end),block,read,flags=re.S))
  page=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Profile preview</title><style>body{background:#eee9df;margin:24px}.stack{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:18px}.tiles{display:flex;gap:1.25%}.tiles img{width:32.5%}.repos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.repos img{width:100%}img{height:auto;display:block}</style><main class="stack">']
  page += [f'<img src="cards/{f}" alt="{f}">' for f in ["hero.svg","contributions.svg","monthly.svg"]]+['<section class="tiles">']+[f'<img src="cards/tile-{k}.svg" alt="{k}">' for k in ["build","data","learn"]]+['</section><section class="repos">']+[f'<img src="cards/repo-{i}.svg" alt="{esc(x["name"])}">' for i,x in enumerate(pins,1)]+['</section></main>'];(P/"index.html").parent.mkdir(parents=True,exist_ok=True);(P/"index.html").write_text("".join(page))
