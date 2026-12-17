@@ -1,42 +1,33 @@
-<p align="center"><img src="hero.svg" width="100%" alt="Gajanan Raje, Aspiring Data Analyst and Python Developer, Nanded, India"></p>
-
-## About me
-
-I am a third-year **BCA** student from **Nanded, Maharashtra**, aiming to become a **Data Analyst**. I clean data, explore it, test ideas with statistics, and explain the results with clear charts.
-
-I work with **Python, SQL, Pandas, Excel and Power BI**, and I build small practical projects to learn by doing. Next, I am learning TensorFlow through Google's AI-ML course.
-
-## Tech stack
-
-<p align="center"><img src="stack.svg" width="100%" alt="Python, SQL, Pandas, NumPy, Excel, Power BI, Matplotlib, Seaborn, Git, GitHub, Jupyter, Colab, VS Code"></p>
-
-## Featured projects
-
 <p align="center">
-<a href="https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis"><img src="project-1.svg" width="49%" alt="Supermarket Sales Analysis"></a>
-<a href="https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis"><img src="project-2.svg" width="49%" alt="Seasonal Agriculture Analysis"></a>
-</p>
-<p align="center">
-<a href="https://github.com/Gajanan-raje/internnova_week_3_sql_excel_assignment"><img src="project-3.svg" width="49%" alt="SQL and Excel Analytics"></a>
-<a href="https://github.com/Gajanan-raje/InternNova-week4-EDA"><img src="project-4.svg" width="49%" alt="Statistics and EDA"></a>
+  <img src="./cards/hero.svg" width="100%" alt="Gajanan Harinarayan Raje — animated portfolio hero" />
 </p>
 
-## Learning journey
+<p align="center">
+  <img src="./cards/activity.svg" width="100%" alt="GitHub contribution activity" />
+</p>
 
-<p align="center"><img src="journey.svg" width="100%" alt="BCA, InternNova, VOIS for Tech, AICTE IBM SkillsBuild 2026 and Google AI-ML course"></p>
+<p align="center">
+  <img src="./cards/monthly.svg" width="100%" alt="Monthly contribution chart" />
+</p>
 
-## Currently learning
+<p align="center">
+  <a href="https://github.com/Gajanan-raje?tab=repositories"><img src="./cards/build.svg" width="32.5%" alt="Build" /></a>
+  <a href="https://linkedin.com/in/Gajanan-raje"><img src="./cards/brand.svg" width="32.5%" alt="Brand" /></a>
+  <a href="https://github.com/Gajanan-raje"><img src="./cards/learn.svg" width="32.5%" alt="Learn" /></a>
+</p>
 
-`Python` · `SQL` · `Power BI` · `Advanced Data Analytics` · `TensorFlow (beginner)`
+## Selected work
 
-## Connect with me
+<p align="center">
+  <a href="https://github.com/Gajanan-raje?tab=repositories"><img src="./cards/project-1.svg" width="49%" alt="BharatCares retail analytics" /></a>
+  <a href="https://github.com/Gajanan-raje?tab=repositories"><img src="./cards/project-2.svg" width="49%" alt="Seasonal agriculture analysis" /></a>
+  <a href="https://github.com/Gajanan-raje?tab=repositories"><img src="./cards/project-3.svg" width="49%" alt="HR analytics dashboard" /></a>
+  <a href="https://github.com/Gajanan-raje?tab=repositories"><img src="./cards/project-4.svg" width="49%" alt="Healthcare doctor visits analysis" /></a>
+</p>
 
-| | |
-|---|---|
-| Location | Nanded, Maharashtra, India |
-| LinkedIn | [linkedin.com/in/gajanan-raje](https://linkedin.com/in/gajanan-raje) |
-| GitHub | [github.com/Gajanan-raje](https://github.com/Gajanan-raje) |
+<p align="center">
+  <a href="https://github.com/Gajanan-raje">GitHub</a> ·
+  <a href="https://linkedin.com/in/Gajanan-raje">LinkedIn</a>
+</p>
 
-I am open to data analytics internships and entry-level roles.
-
-<p align="center"><img src="footer.svg" width="100%" alt="Thanks for visiting my digital space"></p>
+<p align="center"><sub>Made with Python, SVG and a little curiosity. Cards refresh automatically through GitHub Actions.</sub></p>
