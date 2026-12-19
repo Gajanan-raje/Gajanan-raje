@@ -1410,13 +1410,13 @@
     {
       "date": "2026-12-18",
       "count": 0
+    },
+    {
+      "date": "2026-12-19",
+      "count": 0
     }
   ],
   "recent_days": [
-    {
-      "date": "2025-12-19",
-      "count": 0
-    },
     {
       "date": "2025-12-20",
       "count": 0
@@ -2872,6 +2872,10 @@
     {
       "date": "2026-12-18",
       "count": 0
+    },
+    {
+      "date": "2026-12-19",
+      "count": 0
     }
   ],
   "months": [
@@ -2924,7 +2928,7 @@
       "count": 119
     }
   ],
-  "current_streak": 1,
+  "current_streak": 0,
   "longest_streak": 2,
   "active_days": 14,
   "busiest_day": {
