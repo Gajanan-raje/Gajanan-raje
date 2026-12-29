@@ -47,7 +47,7 @@ def graph(d,F):
  for v in days:
   try:dt=date.fromisoformat(v["date"])
   except:continue
-  if dt.day<=7:
+  if dt.day==1:
    col=(dt-date(dt.year,1,1)).days//7;a.append(f'<text x="{48+col*14}" y="67" class="m" font-size="10" fill="#77736B">{dt.strftime("%b")}</text>')
  a += [tag(d.get("sample")),"</svg>"];return "".join(a)
 def monthly(d,F):
@@ -71,7 +71,7 @@ def repo(r,i,F,sample=False):
  if cur:lines.append(cur)
  a=[svg(440,204,F),'<rect x="1" y="1" width="438" height="202" rx="10" fill="#F5F1E8" stroke="#D8D1C4" stroke-width="2"/>',f'<text x="22" y="28" class="m" font-size="10" fill="#77736B">PINNED REPOSITORY / {i:02d}</text>']
  for j,l in enumerate(lines[:2]):a.append(f'<text x="22" y="{68+j*27}" class="s" font-size="24" fill="{INK}">{esc(l)}</text>')
- a += [f'<text x="22" y="126" class="b" font-size="12" fill="#77736B">{esc(desc[:62])}</text>',f'<circle cx="27" cy="176" r="5" fill="{esc(r.get("language_color") or BLUE)}"/>',f'<text x="40" y="180" class="m" font-size="11" fill="{INK}">{esc(r.get("language") or "Not specified")}</text>',f'<text x="414" y="180" text-anchor="end" class="m" font-size="11" fill="{INK}">★ {int(r.get("stars",0))}</text>',tag(sample),"</svg>"];return "".join(a)
+ a += [f'<text x="22" y="126" class="b" font-size="12" fill="#77736B">{esc(desc if len(desc)<=52 else desc[:51].rstrip()+"…")}</text>',f'<circle cx="27" cy="176" r="5" fill="{esc(r.get("language_color") or BLUE)}"/>',f'<text x="40" y="180" class="m" font-size="11" fill="{INK}">{esc(r.get("language") or "Not specified")}</text>',f'<text x="414" y="180" text-anchor="end" class="m" font-size="11" fill="{INK}">★ {int(r.get("stars",0))}</text>',tag(sample),"</svg>"];return "".join(a)
 def main():
  C.mkdir(exist_ok=True);D.mkdir(exist_ok=True);d=load(D/"contributions.json",{"sample":True});r=load(D/"repos.json",{"sample":True,"pinned":[]});d["sample"]=r["sample"]=bool(d.get("sample",True) or r.get("sample",True));F=fonts()
  specs=[("hero.svg",hero(d,F)),("contributions.svg",graph(d,F)),("monthly.svg",monthly(d,F))]
