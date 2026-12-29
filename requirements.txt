@@ -1,0 +1,4 @@
+# Core SVG renderer & font subsetting dependencies
+fonttools>=4.40.0
+brotli>=1.1.0
+playwright>=1.40.0

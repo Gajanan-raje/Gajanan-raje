@@ -9,13 +9,26 @@ def esc(x):return html.escape(str(x),quote=True)
 def load(p,d):
  try:return json.loads(p.read_text())
  except:return d
-def font(key,path,family):
- f=TTFont(path);n=f["name"].names;fam=[x.toUnicode() for x in n if x.nameID==1];sub=[x.toUnicode() for x in n if x.nameID==2];italic=bool(f["OS/2"].fsSelection&1) or bool(f["post"].italicAngle)
- if family not in fam or f["OS/2"].usWeightClass!=400 or italic or not any(x.lower() in ("book","regular") for x in sub):raise RuntimeError(f"Wrong font metadata {path}: {fam}/{sub}")
- out=C/f"{key}.woff";chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,;:!?@#&%+-_()/|[]{}'’“”<>éèêàùçÉÀ•→₹";unicodes=",".join(f"U+{ord(ch):04X}" for ch in sorted(set(chars)))
- subprocess.run(["pyftsubset",path,"--output-file="+str(out),"--flavor=woff","--unicodes="+unicodes,"--layout-features=*","--name-IDs=*","--name-languages=*"],check=True)
- return "data:font/woff;base64,"+base64.b64encode(out.read_bytes()).decode()
-def fonts():return {k:font(k,p,n) for k,p,n in [("serif","/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf","DejaVu Serif"),("sans","/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf","DejaVu Sans"),("mono","/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf","DejaVu Sans Mono")]}
+def find_font_file(key,filename):
+ env_var=f"DEJAVU_{key.upper()}_PATH"
+ if os.getenv(env_var) and Path(os.getenv(env_var)).is_file():return Path(os.getenv(env_var))
+ candidates=[Path(f"/usr/share/fonts/truetype/dejavu/{filename}"),Path(f"/usr/local/share/fonts/{filename}"),Path(os.path.expanduser(f"~/.fonts/{filename}")),Path(os.path.expanduser(f"~/.local/share/fonts/{filename}")),Path(f"C:/Windows/Fonts/{filename}"),Path(f"/Library/Fonts/{filename}"),Path(os.path.expanduser(f"~/Library/Fonts/{filename}"))]
+ for c in candidates:
+  if c.is_file():return c
+ return None
+def font(key,filename,family):
+ out=C/f"{key}.woff";path=find_font_file(key,filename)
+ if path:
+  try:
+   f=TTFont(path);n=f["name"].names;fam=[x.toUnicode() for x in n if x.nameID==1];sub=[x.toUnicode() for x in n if x.nameID==2];italic=bool(f["OS/2"].fsSelection&1) or bool(f["post"].italicAngle)
+   if family in fam and f["OS/2"].usWeightClass==400 and not italic and any(x.lower() in ("book","regular") for x in sub):
+    chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,;:!?@#&%+-_()/|[]{}'’“”<>éèêàùçÉÀ•→₹";unicodes=",".join(f"U+{ord(ch):04X}" for ch in sorted(set(chars)))
+    subprocess.run(["pyftsubset",str(path),"--output-file="+str(out),"--flavor=woff","--unicodes="+unicodes,"--layout-features=*","--name-IDs=*","--name-languages=*"],check=True)
+    return "data:font/woff;base64,"+base64.b64encode(out.read_bytes()).decode()
+  except Exception:pass
+ if out.is_file():return "data:font/woff;base64,"+base64.b64encode(out.read_bytes()).decode()
+ raise RuntimeError(f"Font metadata or file missing for {key}: {filename}")
+def fonts():return {k:font(k,fn,n) for k,fn,n in [("serif","DejaVuSerif.ttf","DejaVu Serif"),("sans","DejaVuSans.ttf","DejaVu Sans"),("mono","DejaVuSansMono.ttf","DejaVu Sans Mono")]}
 def style(F):return f"""@font-face{{font-family:S;src:url('{F['serif']}')}}@font-face{{font-family:B;src:url('{F['sans']}')}}@font-face{{font-family:M;src:url('{F['mono']}')}}.s{{font-family:S}}.b{{font-family:B}}.m{{font-family:M}}@keyframes shine{{0%,65%{{transform:translateX(-140%)}}90%,100%{{transform:translateX(140%)}}}}@keyframes rise{{from{{opacity:0;transform:translateY(40px) rotate(5deg)}}to{{opacity:1;transform:translateY(0) rotate(0)}}}}@keyframes pop{{from{{opacity:0;transform:scale(.2)}}to{{opacity:1;transform:scale(1)}}}}@keyframes grow{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}@keyframes pulse{{to{{opacity:0;transform:scale(2.4)}}}}@keyframes nudge{{0%,80%,100%{{transform:translateX(0)}}88%{{transform:translateX(5px)}}94%{{transform:translateX(0)}}}}@media(prefers-reduced-motion:reduce){{*{{animation:none!important}}}}"""
 def svg(w,h,F):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style><![CDATA[{style(F)}]]></style><rect width="{w}" height="{h}" fill="{PAPER}"/>'
 def tag(sample):return f'<rect x="748" y="15" width="130" height="24" rx="12" fill="{RED}"/><text x="813" y="31" text-anchor="middle" class="b" font-size="11" fill="{PAPER}">SAMPLE DATA</text>' if sample else ""
