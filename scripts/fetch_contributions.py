@@ -5,7 +5,11 @@ from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.error import URLError,HTTPError
 R=Path(__file__).resolve().parents[1];D=R/"data";USER="Gajanan-raje"
+def has_live_data():
+ try:return all(json.loads((D/n).read_text()).get("sample") is False for n in ("contributions.json","repos.json"))
+ except (OSError,ValueError):return False
 def sample(reason):
+ if has_live_data():sys.exit(f"Refresh failed ({reason}). Keeping the last successful data and cards.")
  D.mkdir(exist_ok=True);today=date.today()
  c={"sample":True,"reason":reason,"year":today.year,"year_total":0,"year_days":[],"recent_days":[],"months":[],"current_streak":0,"longest_streak":0,"active_days":0,"busiest_day":None};r={"sample":True,"reason":reason,"public_repos":0,"pinned":[]}
  (D/"contributions.json").write_text(json.dumps(c,indent=2)+"\n");(D/"repos.json").write_text(json.dumps(r,indent=2)+"\n");print("Sample data: zero placeholders only.")

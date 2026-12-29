@@ -34,7 +34,7 @@ def hero(d,F):
  for s in ["Python","Pandas","Power BI","SQL","AI"]:
   w=max(62,len(s)*9+24);a += [f'<rect x="{x}" y="286" width="{w}" height="32" rx="16" fill="none" stroke="{BLUE}"/>',f'<text x="{x+w/2}" y="307" text-anchor="middle" class="b" font-size="13" fill="{BLUE}">{s}</text>'];x+=w+9
  a += [f'<rect x="548" y="34" width="310" height="282" rx="10" fill="{INK}"/>','<circle cx="570" cy="56" r="5" fill="#E5483B"/><circle cx="588" cy="56" r="5" fill="#F4C430"/><circle cx="606" cy="56" r="5" fill="#62B56A"/>','<text x="628" y="60" class="m" font-size="11" fill="#F5F1E8">gajanan@portfolio:~</text>']
- p=R/"assets/portrait.txt";lines=p.read_text().splitlines()[:12] if p.exists() else ["$ whoami","gajanan-raje","$ focus --now","AI / DATA ANALYTICS","$ tools","python  pandas  sql","power-bi  web","$ status","building &amp; learning"]
+ p=R/"assets/portrait.txt";lines=p.read_text().splitlines()[:12] if p.exists() else ["$ whoami","gajanan-raje","$ focus --now","AI / DATA ANALYTICS","$ tools","python  pandas  sql","power-bi  web","$ status","building & learning"]
  for i,line in enumerate(lines):a.append(f'<text x="570" y="{96+i*23}" class="m" font-size="13" fill="#F5F1E8" opacity="0">{esc(line[:42])}<set attributeName="opacity" to="1" begin="{"0" if STATIC else str(1+i*.36)}s" dur=".01s" fill="freeze"/></text>')
  a += [tag(d.get("sample")),"</svg>"];return "".join(a)
 def graph(d,F):

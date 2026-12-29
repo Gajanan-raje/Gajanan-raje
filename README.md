@@ -19,4 +19,4 @@
 
 </div>
 
-<sub>Live metrics are fetched daily. When GitHub data is unavailable, cards show SAMPLE DATA rather than invented activity.</sub>
+<sub>Live metrics are fetched daily. If a refresh fails, the last successful cards are kept. With no earlier data, cards show SAMPLE DATA rather than invented activity.</sub>
