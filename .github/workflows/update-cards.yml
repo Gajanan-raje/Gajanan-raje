@@ -27,12 +27,16 @@ jobs:
           python-version: "3.12"
       - name: Install renderer and Chromium
         run: |
-          python -m pip install --upgrade pip fonttools brotli playwright
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
           python -m playwright install --with-deps chromium
       - name: Fetch GitHub data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/fetch_contributions.py
+      - name: Verify Data integrity
+        run: |
+          python -c 'import json; data = json.load(open("data/contributions.json")); print("Sample mode:", data.get("sample")); assert not data.get("sample"), "Error: Workflow fell back to sample data (GITHUB_TOKEN missing or invalid)"'
       - name: Render and validate
         env:
           REQUIRE_BROWSER: "1"
