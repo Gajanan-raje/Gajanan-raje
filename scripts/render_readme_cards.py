@@ -39,7 +39,7 @@ def hero(d,F):
  a += [tag(d.get("sample")),"</svg>"];return "".join(a)
 THEME=".bg{fill:#FFFFFF;stroke:#D9DBE1}.tx{fill:#2C2E33}.mu{fill:#5C616B}.ik{fill:#B23A22}.ac{fill:#F06548}.c0{fill:#E8E9ED}.c1{fill:#FFC9BC}.c2{fill:#F06548}.c3{fill:#B23A22}@media(prefers-color-scheme:dark){.bg{fill:#2B2F36;stroke:#434954}.tx{fill:#E4E6EA}.mu{fill:#A7ADB8}.ik{fill:#FF8E75}.c0{fill:#3A404A}.c1{fill:#7A4035}.c2{fill:#F06548}.c3{fill:#FFB4A3}}"
 def card(w,h,F,label):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}"><style><![CDATA[{style(F)}{THEME}]]></style><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" class="bg" stroke-width="1.5"/>'
-def badge(w,sample):return f'<rect x="{w-126}" y="{10}" width="112" height="20" rx="10" class="c3"/><text x="{w-70}" y="24" text-anchor="middle" class="b bg" font-size="10">SAMPLE DATA</text>' if sample else ""
+def badge(w,sample):return f'<rect x="{w-126}" y="{10}" width="112" height="20" rx="10" fill="#B23A22"/><text x="{w-70}" y="24" text-anchor="middle" class="b" fill="#FFFFFF" font-size="10">SAMPLE DATA</text>' if sample else ""
 def graph(d,F):
  total=f'{d.get("year_total",0):,} contributions this year'
  a=[card(900,196,F,"Contribution graph: "+total),'<rect x="34" y="20" width="32" height="4" class="ac"/>','<text x="34" y="50" class="b tx" font-size="20" font-weight="700">Contributions</text>',f'<text x="866" y="50" text-anchor="end" class="b ik" font-size="14">{total}</text>'];days=d.get("year_days",[])
