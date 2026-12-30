@@ -1,29 +1,55 @@
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/hero-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-wide-dark.svg"><img src="assets/hero-wide-light.svg" width="100%" alt="Gajanan Raje. TYBCA student at MGM&#x27;s College of Computer Science and IT, Nanded. Interests: Software Development, AI Engineering (currently learning), Data Analytics."></picture>
+<img src="assets/accent.svg" width="40" alt="">
 
-I study computer applications and work with data: cleaning it, questioning it and explaining what it shows.
+# Gajanan Raje
 
-**[LinkedIn](https://www.linkedin.com/in/gajanan-raje/)** &nbsp;·&nbsp; **[Repositories](https://github.com/Gajanan-raje?tab=repositories)**
+**TYBCA student** at MGM's College of Computer Science & IT, Nanded
+
+I study computer applications and work with data: cleaning it, questioning it and explaining what it shows. I am working towards a data analyst role.
+
+**Software Development** · Python tools<br>
+**AI Engineering** · currently learning<br>
+**Data Analytics** · Python, SQL, Power BI
+
+[LinkedIn](https://www.linkedin.com/in/gajanan-raje/) &nbsp;/&nbsp; [All repositories](https://github.com/Gajanan-raje?tab=repositories)
 
 <br>
 
-### Selected work
+## Selected work
 
-<a href="https://github.com/Gajanan-raje/Superstore-Sales-Analysis"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-superstore-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/work-superstore-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-superstore-wide-dark.svg"><img src="assets/work-superstore-wide-light.svg" width="100%" alt="Superstore Sales. Profit and loss across categories, regions and discounts. Python · pandas · Seaborn."></picture></a>
-<a href="https://github.com/Gajanan-raje/HR-Analytics-Dashboard-PowerBI"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-attrition-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/work-attrition-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-attrition-wide-dark.svg"><img src="assets/work-attrition-wide-light.svg" width="100%" alt="HR Attrition Dashboard. An interactive view of where employees are leaving. Power BI · DAX."></picture></a>
-<a href="https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-agriculture-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/work-agriculture-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-agriculture-wide-dark.svg"><img src="assets/work-agriculture-wide-light.svg" width="100%" alt="Seasonal Agriculture. Yield, profit and resource use compared across seasons. Python · pandas · Seaborn."></picture></a>
-<a href="https://github.com/Gajanan-raje/CodeAlpha_TaskAutomation"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/work-automation-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/work-automation-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-automation-wide-dark.svg"><img src="assets/work-automation-wide-light.svg" width="100%" alt="Task Automation Toolkit. Six everyday file and web chores in one command-line menu. Python."></picture></a>
+### 01&ensp;[Superstore Sales](https://github.com/Gajanan-raje/Superstore-Sales-Analysis)
+
+Where profit is made and lost across categories, regions and discount levels.<br>
+<sub>Python · pandas · Seaborn</sub>
+
+### 02&ensp;[HR Attrition Dashboard](https://github.com/Gajanan-raje/HR-Analytics-Dashboard-PowerBI)
+
+An interactive view of employee attrition by age, salary, job role and overtime.<br>
+<sub>Power BI · DAX</sub>
+
+### 03&ensp;[Seasonal Agriculture](https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis)
+
+How yield, profit and resource use differ across the Kharif, Rabi and Zaid seasons.<br>
+<sub>Python · pandas · Seaborn</sub>
+
+### 04&ensp;[Task Automation Toolkit](https://github.com/Gajanan-raje/CodeAlpha_TaskAutomation)
+
+Six file and web chores, such as bulk renaming and folder backup, in one command-line menu.<br>
+<sub>Python</sub>
 
 Also: [Doctor visits](https://github.com/Gajanan-raje/healthcare-analytics-doctor-visits) · [Used car market](https://github.com/Gajanan-raje/Car-Market-Analysis) · [Supermarket sales](https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis) · [Stock tracker](https://github.com/Gajanan-raje/CodeAlpha_StockPortfolioTracker) · [Rule-based chatbot](https://github.com/Gajanan-raje/CodeAlpha_BasicChatbot) · [Hangman](https://github.com/Gajanan-raje/CodeAlpha_HangmanGame)
 
 <br>
 
-### Toolkit
+## Toolkit
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/skills-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/skills-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/skills-wide-dark.svg"><img src="assets/skills-wide-light.svg" width="100%" alt="Technical skills. Languages: Python, SQL. Analysis: pandas, NumPy, EDA, ANOVA. Visualisation: Power BI, Matplotlib, Seaborn. Tools: SQLite, Excel, Git, GitHub, Jupyter, Google Colab."></picture>
+**Languages**&ensp;Python, SQL<br>
+**Analysis**&ensp;pandas, NumPy, EDA, ANOVA<br>
+**Visualisation**&ensp;Power BI, Matplotlib, Seaborn<br>
+**Tools**&ensp;SQLite, Excel, Git, GitHub, Jupyter, Google Colab
 
 <br>
 
-### Education
+## Education
 
 **Bachelor of Computer Applications**, third year<br>
 MGM's College of Computer Science & IT, Nanded · SRTMU · expected 2027
