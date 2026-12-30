@@ -1,22 +1,66 @@
-<div align="center">
+<picture><img src="assets/accent.svg" width="40" alt=""></picture>
 
-<img src="cards/hero.svg" width="900" alt="Gajanan Raje. BCA student focused on AI and data analytics, based in Nanded, Maharashtra." />
-<img src="cards/contributions.svg" width="900" alt="Current-year GitHub contribution heatmap and yearly total." />
-<img src="cards/monthly.svg" width="900" alt="Monthly GitHub contributions for the last 12 months, streaks, active days and busiest date." />
+# Gajanan Raje
 
-<a href="https://github.com/Gajanan-raje?tab=repositories"><img src="cards/tile-build.svg" width="32.5%" alt="BUILD: public repository count."/></a>
-<a href="https://github.com/Gajanan-raje"><img src="cards/tile-data.svg" width="32.5%" alt="DATA: contributions this year."/></a>
-<a href="https://github.com/Gajanan-raje"><img src="cards/tile-learn.svg" width="32.5%" alt="LEARN: active contribution days."/></a>
+**TYBCA student** at MGM's College of Computer Science & IT, Nanded
 
-<!-- GENERATED_REPO_CARDS_START -->
-<a href="https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis"><img src="cards/repo-1.svg" width="49.5%" alt="Seasonal-Agriculture-Performance-Analysis repository card"/></a>
-<a href="https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis"><img src="cards/repo-2.svg" width="49.5%" alt="BharatCares-Supermarket-Sales-Analysis repository card"/></a>
-<a href="https://github.com/Gajanan-raje/InternNova-week4-EDA"><img src="cards/repo-3.svg" width="49.5%" alt="InternNova-week4-EDA repository card"/></a>
-<a href="https://github.com/Gajanan-raje/Internnova_Week_2_numpy_pandas"><img src="cards/repo-4.svg" width="49.5%" alt="Internnova_Week_2_numpy_pandas repository card"/></a>
-<a href="https://github.com/Gajanan-raje/internnova_week_3_sql_excel_assignment"><img src="cards/repo-5.svg" width="49.5%" alt="internnova_week_3_sql_excel_assignment repository card"/></a>
-<a href="https://github.com/Gajanan-raje/week-1-Python-Fundamentals-Assignment"><img src="cards/repo-6.svg" width="49.5%" alt="week-1-Python-Fundamentals-Assignment repository card"/></a>
-<!-- GENERATED_REPO_CARDS_END -->
+I analyse data in Python, build Power BI dashboards and write small Python tools. I am working towards a data analyst role.
 
-</div>
+**Interests:** Data Analytics · Software Development<br>
+AI Engineering *(currently learning)*
 
-<sub>Live metrics are fetched daily. When GitHub data is unavailable, cards show SAMPLE DATA rather than invented activity.</sub>
+**[LinkedIn](https://www.linkedin.com/in/gajanan-raje/)** &nbsp;·&nbsp; **[All repositories](https://github.com/Gajanan-raje?tab=repositories)**
+
+<br>
+
+## Selected work
+
+### 01&ensp;[Superstore Sales Analysis](https://github.com/Gajanan-raje/Superstore-Sales-Analysis)
+
+Which categories, products and regions make or lose money, and how discounts affect profit.<br>
+*Python · pandas · Seaborn · Power BI*
+
+### 02&ensp;[HR Attrition Dashboard](https://github.com/Gajanan-raje/HR-Analytics-Dashboard-PowerBI)
+
+Employee attrition by age, salary, job role and overtime, filterable by role and department.<br>
+*Power BI*
+
+### 03&ensp;[Seasonal Agriculture Performance](https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis)
+
+Yield, profit and resource use compared across Kharif, Rabi and Zaid, with ANOVA tests.<br>
+*Python · pandas · SciPy · Seaborn*
+
+### 04&ensp;[Task Automation Toolkit](https://github.com/Gajanan-raje/CodeAlpha_TaskAutomation)
+
+Six file and web tasks, including bulk renaming and folder backup, in one command-line menu.<br>
+*Python · requests*
+
+<br>
+
+**More data work:** [Doctor visits](https://github.com/Gajanan-raje/healthcare-analytics-doctor-visits) · [Used car market](https://github.com/Gajanan-raje/Car-Market-Analysis) · [Supermarket sales](https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis) · [SQL and Excel exercises](https://github.com/Gajanan-raje/internnova_week_3_sql_excel_assignment)
+
+**More Python:** [Stock portfolio tracker](https://github.com/Gajanan-raje/CodeAlpha_StockPortfolioTracker) · [Rule-based chatbot](https://github.com/Gajanan-raje/CodeAlpha_BasicChatbot) · [Hangman game](https://github.com/Gajanan-raje/CodeAlpha_HangmanGame)
+
+<br>
+
+## Toolkit
+
+**Languages**<br>
+Python, SQL
+
+**Data analysis**<br>
+pandas, NumPy, SciPy, exploratory data analysis
+
+**Visualisation**<br>
+Power BI, Matplotlib, Seaborn
+
+**Tools**<br>
+Jupyter, Google Colab, SQLite, Excel, Git
+
+<br>
+
+## Education
+
+**TYBCA** (Bachelor of Computer Applications, third year)<br>
+MGM's College of Computer Science & IT, Nanded · SRTMU<br>
+Expected graduation: 2027
