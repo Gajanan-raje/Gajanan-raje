@@ -37,19 +37,20 @@ def hero(d,F):
  p=R/"assets/portrait.txt";lines=p.read_text().splitlines()[:12] if p.exists() else ["$ whoami","gajanan-raje","$ focus --now","AI / DATA ANALYTICS","$ tools","python  pandas  sql","power-bi  web","$ status","building &amp; learning"]
  for i,line in enumerate(lines):a.append(f'<text x="570" y="{96+i*23}" class="m" font-size="13" fill="#F5F1E8" opacity="0">{esc(line[:42])}<set attributeName="opacity" to="1" begin="{"0" if STATIC else str(1+i*.36)}s" dur=".01s" fill="freeze"/></text>')
  a += [tag(d.get("sample")),"</svg>"];return "".join(a)
+THEME=".bg{fill:#FFFFFF;stroke:#D9DBE1}.tx{fill:#2C2E33}.mu{fill:#5C616B}.ik{fill:#B23A22}.ac{fill:#F06548}.c0{fill:#E8E9ED}.c1{fill:#FFC9BC}.c2{fill:#F06548}.c3{fill:#B23A22}@media(prefers-color-scheme:dark){.bg{fill:#2B2F36;stroke:#434954}.tx{fill:#E4E6EA}.mu{fill:#A7ADB8}.ik{fill:#FF8E75}.c0{fill:#3A404A}.c1{fill:#7A4035}.c2{fill:#F06548}.c3{fill:#FFB4A3}}"
+def card(w,h,F,label):return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}"><style><![CDATA[{style(F)}{THEME}]]></style><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="10" class="bg" stroke-width="1.5"/>'
+def badge(w,sample):return f'<rect x="{w-126}" y="{10}" width="112" height="20" rx="10" class="c3"/><text x="{w-70}" y="24" text-anchor="middle" class="b bg" font-size="10">SAMPLE DATA</text>' if sample else ""
 def graph(d,F):
- a=[svg(900,250,F),'<text x="34" y="42" class="s" font-size="29" fill="#15130F">Contribution graph</text>',f'<text x="865" y="42" text-anchor="end" class="m" font-size="13" fill="{BLUE}">{d.get("year_total",0):,} contributions this year</text>'];days=d.get("year_days",[])
- for z,v in enumerate(days):
-  try:dt=date.fromisoformat(v["date"])
-  except:continue
-  col=(dt-date(dt.year,1,1)).days//7;row=dt.weekday();n=v["count"];c="#E3DED4" if n==0 else "#B8C7FF" if n<3 else "#6F8DFF" if n<6 else BLUE;anim="" if STATIC else f'opacity="0" style="animation:pop .2s {4.4+z*.008:.3f}s both"'
-  a.append(f'<rect x="{48+col*14}" y="{76+row*14}" width="10" height="10" rx="2" fill="{c}" {anim}/>')
+ total=f'{d.get("year_total",0):,} contributions this year'
+ a=[card(900,196,F,"Contribution graph: "+total),'<rect x="34" y="20" width="32" height="4" class="ac"/>','<text x="34" y="50" class="b tx" font-size="20" font-weight="700">Contributions</text>',f'<text x="866" y="50" text-anchor="end" class="b ik" font-size="14">{total}</text>'];days=d.get("year_days",[])
  for v in days:
   try:dt=date.fromisoformat(v["date"])
   except:continue
-  if dt.day==1:
-   col=(dt-date(dt.year,1,1)).days//7;a.append(f'<text x="{48+col*14}" y="67" class="m" font-size="10" fill="#77736B">{dt.strftime("%b")}</text>')
- a += [tag(d.get("sample")),"</svg>"];return "".join(a)
+  col=(dt-date(dt.year,1,1)).days//7;row=dt.weekday();n=v["count"];c="c0" if n==0 else "c1" if n<3 else "c2" if n<6 else "c3"
+  a.append(f'<rect x="{48+col*15}" y="{80+row*14}" width="11" height="11" rx="2" class="{c}"/>')
+  if dt.day==1:a.append(f'<text x="{48+col*15}" y="72" class="m mu" font-size="10">{dt.strftime("%b")}</text>')
+ # badge sits left of the total so both stay readable
+ a += [f'<g transform="translate(-260,28)">{badge(900,d.get("sample"))}</g>',"</svg>"];return "".join(a)
 def monthly(d,F):
  ms=d.get("months",[])[-12:];ms=[{"month":"—","count":0}]*(12-len(ms))+ms;vals=[int(x.get("count",0)) for x in ms];best=max(vals or [0]);bi=vals.index(best) if vals else 0;a=[svg(900,340,F),'<text x="34" y="42" class="s" font-size="29" fill="#15130F">Monthly activity</text>'];mx=max(vals+[1])
  for i,m in enumerate(ms):
@@ -69,9 +70,9 @@ def repo(r,i,F,sample=False):
   if cur and len(cur+p)>25:lines.append(cur);cur=p
   else:cur+=p
  if cur:lines.append(cur)
- a=[svg(440,204,F),'<rect x="1" y="1" width="438" height="202" rx="10" fill="#F5F1E8" stroke="#D8D1C4" stroke-width="2"/>',f'<text x="22" y="28" class="m" font-size="10" fill="#77736B">PINNED REPOSITORY / {i:02d}</text>']
- for j,l in enumerate(lines[:2]):a.append(f'<text x="22" y="{68+j*27}" class="s" font-size="24" fill="{INK}">{esc(l)}</text>')
- a += [f'<text x="22" y="126" class="b" font-size="12" fill="#77736B">{esc(desc if len(desc)<=52 else desc[:51].rstrip()+"…")}</text>',f'<circle cx="27" cy="176" r="5" fill="{esc(r.get("language_color") or BLUE)}"/>',f'<text x="40" y="180" class="m" font-size="11" fill="{INK}">{esc(r.get("language") or "Not specified")}</text>',f'<text x="414" y="180" text-anchor="end" class="m" font-size="11" fill="{INK}">★ {int(r.get("stars",0))}</text>',tag(sample),"</svg>"];return "".join(a)
+ a=[card(440,180,F,name),'<rect x="22" y="20" width="24" height="4" class="ac"/>',f'<text x="414" y="28" text-anchor="end" class="m mu" font-size="10">PINNED {i:02d}</text>']
+ for j,l in enumerate(lines[:2]):a.append(f'<text x="22" y="{62+j*26}" class="b tx" font-size="20" font-weight="700">{esc(l)}</text>')
+ a += [f'<text x="22" y="122" class="b mu" font-size="12">{esc(desc if len(desc)<=52 else desc[:51].rstrip()+"…")}</text>',f'<circle cx="27" cy="152" r="5" fill="{esc(r.get("language_color") or "#8A8F98")}"/>',f'<text x="40" y="156" class="m tx" font-size="11">{esc(r.get("language") or "Not specified")}</text>',f'<text x="414" y="156" text-anchor="end" class="m tx" font-size="11">★ {int(r.get("stars",0))}</text>',f'<g transform="translate(-70,2)">{badge(440,sample)}</g>',"</svg>"];return "".join(a)
 def main():
  C.mkdir(exist_ok=True);D.mkdir(exist_ok=True);d=load(D/"contributions.json",{"sample":True});r=load(D/"repos.json",{"sample":True,"pinned":[]});d["sample"]=r["sample"]=bool(d.get("sample",True) or r.get("sample",True));F=fonts()
  specs=[("hero.svg",hero(d,F)),("contributions.svg",graph(d,F)),("monthly.svg",monthly(d,F))]
