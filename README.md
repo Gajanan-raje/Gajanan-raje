@@ -42,14 +42,22 @@ Also: [Doctor visits](https://github.com/Gajanan-raje/healthcare-analytics-docto
 
 ## Toolkit
 
-**Languages**&ensp;Python, SQL<br>
-**Analysis**&ensp;pandas, NumPy, EDA, ANOVA<br>
-**Visualisation**&ensp;Power BI, Matplotlib, Seaborn<br>
-**Tools**&ensp;SQLite, Excel, Git, GitHub, Jupyter, Google Colab
+**Languages**<br>
+Python, SQL
+
+**Analysis**<br>
+pandas, NumPy, EDA, ANOVA
+
+**Visualisation**<br>
+Power BI, Matplotlib, Seaborn
+
+**Tools**<br>
+SQLite, Excel, Git, GitHub, Jupyter, Google Colab
 
 <br>
 
 ## Education
 
-**Bachelor of Computer Applications**, third year<br>
-MGM's College of Computer Science & IT, Nanded · SRTMU · expected 2027
+**Bachelor of Computer Applications**<br>
+Third year, expected 2027<br>
+MGM's College of Computer Science & IT, Nanded (SRTMU)
