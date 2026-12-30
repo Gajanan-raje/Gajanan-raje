@@ -1,12 +1,48 @@
-<div align="center">
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/header-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/header-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-wide-dark.svg">
+  <img src="assets/header-wide-light.svg" width="100%" alt="Gajanan Raje: Software Development, AI Engineering and Data Analytics">
+</picture>
 
-<img src="cards/hero.svg" width="900" alt="Gajanan Raje. BCA student focused on AI and data analytics, based in Nanded, Maharashtra." />
-<img src="cards/contributions.svg" width="900" alt="Current-year GitHub contribution heatmap and yearly total." />
-<img src="cards/monthly.svg" width="900" alt="Monthly GitHub contributions for the last 12 months, streaks, active days and busiest date." />
+<img src="https://github.com/Gajanan-raje.png" width="88" align="right" alt="Gajanan Raje">
 
-<a href="https://github.com/Gajanan-raje?tab=repositories"><img src="cards/tile-build.svg" width="32.5%" alt="BUILD: public repository count."/></a>
-<a href="https://github.com/Gajanan-raje"><img src="cards/tile-data.svg" width="32.5%" alt="DATA: contributions this year."/></a>
-<a href="https://github.com/Gajanan-raje"><img src="cards/tile-learn.svg" width="32.5%" alt="LEARN: active contribution days."/></a>
+TYBCA student at MGM's College of Computer Science & IT, Nanded. I analyse data with Python, SQL and Power BI, and build small Python tools. Working towards a data analyst role.
+
+**[LinkedIn](https://www.linkedin.com/in/gajanan-raje/)** · **[All repositories](https://github.com/Gajanan-raje?tab=repositories)**
+
+## Data analytics
+
+**[Superstore Sales Analysis](https://github.com/Gajanan-raje/Superstore-Sales-Analysis)** · Python · pandas · Seaborn<br>
+Furniture sells almost as much as other categories but earns far less profit; the Tables sub-category loses money.
+
+<a href="https://github.com/Gajanan-raje/Superstore-Sales-Analysis"><img src="assets/project-0.png" width="100%" alt="Bar chart of profit by sub-category. Copiers and Phones earn most; Tables, Bookcases and Supplies lose money."></a>
+
+**[HR Attrition Dashboard](https://github.com/Gajanan-raje/HR-Analytics-Dashboard-PowerBI)** · Power BI · DAX<br>
+237 of 1,473 employees left, a 16.1% attrition rate.
+
+<a href="https://github.com/Gajanan-raje/HR-Analytics-Dashboard-PowerBI"><img src="assets/project-1.png" width="100%" alt="Power BI dashboard: 1,473 employees, 237 left, 16.1% attrition, with breakdowns by age, salary, role and more."></a>
+
+**[Seasonal Agriculture Performance](https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis)** · Python · pandas · Seaborn<br>
+Average profit is highest in Kharif and negative in Zaid.
+
+**[Doctor Visits Analysis](https://github.com/Gajanan-raje/healthcare-analytics-doctor-visits)** · Python · pandas · Matplotlib<br>
+Average visits rise with the number of recent illnesses.
+
+More: [Used car market](https://github.com/Gajanan-raje/Car-Market-Analysis) · [Supermarket sales](https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis)
+
+## Software development
+
+- **[Task Automation Toolkit](https://github.com/Gajanan-raje/CodeAlpha_TaskAutomation)**: One menu-driven script with six tools: moving images, extracting emails, reading page titles, bulk renaming, duplicate finding and folder backup.
+- **[Stock Portfolio Tracker](https://github.com/Gajanan-raje/CodeAlpha_StockPortfolioTracker)**: Command-line profit and loss tracker with TXT and CSV export. Prices are preset or typed in, not live market data.
+- **[Rule-based Chatbot](https://github.com/Gajanan-raje/CodeAlpha_BasicChatbot)**: Regex pattern-matching chatbot with a small calculator and saved chat history. It does not use a machine-learning model.
+- **[Hangman Game](https://github.com/Gajanan-raje/CodeAlpha_HangmanGame)**: Terminal word game with difficulty levels, categories, hints and score tracking.
+
+## AI engineering
+
+Currently learning. No public AI project yet.
+
+## Pinned repositories
 
 <!-- GENERATED_REPO_CARDS_START -->
 <a href="https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis"><img src="cards/repo-1.svg" width="49.5%" alt="Seasonal-Agriculture-Performance-Analysis repository card"/></a>
@@ -17,6 +53,19 @@
 <a href="https://github.com/Gajanan-raje/week-1-Python-Fundamentals-Assignment"><img src="cards/repo-6.svg" width="49.5%" alt="week-1-Python-Fundamentals-Assignment repository card"/></a>
 <!-- GENERATED_REPO_CARDS_END -->
 
-</div>
+## Skills
 
-<sub>Live metrics are fetched daily. When GitHub data is unavailable, cards show SAMPLE DATA rather than invented activity.</sub>
+- **Languages:** Python, SQL
+- **Analysis:** pandas, NumPy, EDA, ANOVA
+- **Visualisation:** Power BI, Matplotlib, Seaborn
+- **Data & tools:** SQLite, Excel, Git, GitHub, Jupyter, Google Colab
+
+## Education
+
+Bachelor of Computer Applications (third year), MGM's College of Computer Science & IT, Nanded (SRTMU). Expected 2027.
+
+## GitHub activity
+
+<img src="cards/contributions.svg" width="100%" alt="Current-year GitHub contribution heatmap and yearly total">
+
+<sub>Activity and pinned cards refresh daily. When GitHub data is unavailable, cards show SAMPLE DATA rather than invented activity.</sub>
