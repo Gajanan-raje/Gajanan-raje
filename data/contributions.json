@@ -1,7 +1,7 @@
 {
   "sample": false,
   "year": 2026,
-  "year_total": 212,
+  "year_total": 214,
   "year_days": [
     {
       "date": "2026-01-01",
@@ -1457,14 +1457,14 @@
     },
     {
       "date": "2026-12-30",
-      "count": 1
+      "count": 3
+    },
+    {
+      "date": "2026-12-31",
+      "count": 0
     }
   ],
   "recent_days": [
-    {
-      "date": "2025-12-31",
-      "count": 0
-    },
     {
       "date": "2026-01-01",
       "count": 0
@@ -2919,7 +2919,11 @@
     },
     {
       "date": "2026-12-30",
-      "count": 1
+      "count": 3
+    },
+    {
+      "date": "2026-12-31",
+      "count": 0
     }
   ],
   "months": [
@@ -2969,7 +2973,7 @@
     },
     {
       "month": "Dec",
-      "count": 121
+      "count": 123
     }
   ],
   "current_streak": 2,
