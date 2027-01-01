@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Render Editorial Paper & Ink animated SVG profile cards for GitHub README.
+"""Render FORMA — Human-Crafted Developer Portfolio SVG cards for GitHub README.
 
-Reads live metrics from data/contributions.json and data/repos.json.
-Produces GitHub-safe SVGs (no <script>, no external hrefs, reduced-motion support).
-All essential data is visible immediately at frame 0 — animations are strictly
-decorative and never hide content even when embedded in <img> tags.
+Color system:
+  Warm Ivory       #F4F0E8
+  Charcoal         #202522
+  Forest Green     #315B4C
+  Muted Sage       #A8B9A5
+  Burnt Terracotta #C47758
+
+Reads real metrics from data/contributions.json and data/repos.json.
+Produces GitHub-safe SVGs (no <script>, no external hrefs, reduced-motion support,
+frame-0 visibility even when embedded in <img> tags).
 """
 import base64
 import html
@@ -21,17 +27,19 @@ DATA_DIR = ROOT / "data"
 CARDS_DIR = ROOT / "cards"
 PREVIEW_DIR = ROOT / "preview"
 
-# Editorial Paper & Ink palette
-PAPER = "#F5F1E8"
-PAPER_ALT = "#EFEAE0"
-INK = "#15130F"
-MUTED = "#6D685E"
-RULE = "#D8D1C4"
-EMPTY_CELL = "#E4DED2"
-BLUE = "#1F4BFF"
-RED = "#E5483B"
-YELLOW = "#F4C430"
-GREEN = "#62B56A"
+# FORMA Palette
+IVORY = "#F4F0E8"
+IVORY_DEEP = "#EAE4D8"
+CHARCOAL = "#202522"
+FOREST = "#315B4C"
+FOREST_DEEP = "#1D3B30"
+SAGE = "#A8B9A5"
+SAGE_DARK = "#5E7560"
+SAGE_LIGHT = "#D5DFD2"
+TERRACOTTA = "#C47758"
+MUTED = "#5A605B"
+RULE = "#D6CFC1"
+EMPTY_CELL = "#E5DFD3"
 
 STATIC = os.getenv("STATIC") == "1"
 
@@ -47,7 +55,7 @@ def load_json(path, default):
         return default
 
 
-def wrap_text(text, max_chars, max_lines=2):
+def wrap_text(text, max_chars, max_lines=3):
     """Wrap text cleanly on word boundaries without breaking words mid-letter."""
     text = " ".join(str(text or "").split())
     if not text:
@@ -77,7 +85,7 @@ def wrap_text(text, max_chars, max_lines=2):
     ]
 
 
-def wrap_repo_name(name, max_chars=24, max_lines=2):
+def wrap_repo_name(name, max_chars=26, max_lines=2):
     """Wrap repository names cleanly at '-' and '_' boundaries."""
     parts = [p for p in re.split(r"([-_])", str(name or "")) if p]
     lines = []
@@ -176,30 +184,22 @@ def style_block(fonts, font_keys=("serif", "sans", "mono")):
         rules.append(f"{cls}{{font-family:{stack}}}")
     if not STATIC:
         rules += [
-            "@keyframes shine{0%,62%{transform:translateX(-160%)}88%,100%{transform:translateX(220%)}}",
-            "@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.05)}}",
-            "@keyframes blink{0%,48%{opacity:1}50%,100%{opacity:0}}",
-            "@keyframes nudge{0%,78%,100%{transform:translateX(0)}86%{transform:translateX(4px)}92%{transform:translateX(0)}}",
-            "@keyframes breathe{0%,100%{opacity:1}50%{opacity:.65}}",
+            "@keyframes breathe{0%,100%{opacity:1}50%{opacity:.6}}",
+            "@keyframes nudge{0%,80%,100%{transform:translateX(0)}88%{transform:translateX(3px)}94%{transform:translateX(0)}}",
             "@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
         ]
     return "".join(rules)
 
 
-def svg_open(w, h, fonts=None, bg=PAPER, radius=0, title=None, decorative=False, font_keys=("serif", "sans", "mono")):
+def svg_open(w, h, fonts=None, bg=IVORY, radius=0, title=None, decorative=False, font_keys=("serif", "sans", "mono")):
     rx = f' rx="{radius}"' if radius else ""
     if decorative:
         a11y = ' aria-hidden="true"'
         title_el = ""
     else:
         a11y = ' role="img" aria-labelledby="svg-title"'
-        title_el = f"<title id=\"svg-title\">{esc(title or 'Profile card')}</title>"
-    style_el = ""
-    if font_keys and fonts:
-        style_el = f"<style><![CDATA[{style_block(fonts, font_keys)}]]></style>"
-    elif not STATIC and font_keys == ():
-        # Minimal style only for decorative SVGs when animated (none needed here)
-        style_el = ""
+        title_el = f'<title id="svg-title">{esc(title or "Profile card")}</title>'
+    style_el = f"<style><![CDATA[{style_block(fonts, font_keys)}]]></style>" if (font_keys and fonts) else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"{a11y}>'
         f"{title_el}"
@@ -212,8 +212,8 @@ def sample_badge(sample, x=748, y=14):
     if not sample:
         return ""
     return (
-        f'<rect x="{x}" y="{y}" width="128" height="22" rx="11" fill="{RED}"/>'
-        f'<text x="{x + 64}" y="{y + 15}" text-anchor="middle" class="m" font-size="10" fill="{PAPER}">SAMPLE DATA</text>'
+        f'<rect x="{x}" y="{y}" width="128" height="22" rx="11" fill="{TERRACOTTA}"/>'
+        f'<text x="{x + 64}" y="{y + 15}" text-anchor="middle" class="m" font-size="10" fill="{IVORY}">SAMPLE DATA</text>'
     )
 
 
@@ -224,83 +224,148 @@ def get_recent_total(contrib):
     return int(contrib.get("year_total", 0))
 
 
+def detect_repo_techs(repo_data):
+    """Detect ONLY verified technologies from repo language + description."""
+    text = f"{repo_data.get('name', '')} {repo_data.get('language', '')} {repo_data.get('description', '')}".lower()
+    techs = []
+    checks = [
+        ("python", "python"),
+        ("sql", "sql"),
+        ("pandas", "pandas"),
+        ("numpy", "numpy"),
+        ("excel", "excel"),
+        ("matplotlib", "matplotlib"),
+        ("seaborn", "seaborn"),
+        ("power bi", "powerbi"),
+        ("powerbi", "powerbi"),
+    ]
+    for needle, key in checks:
+        if needle in text and key not in techs:
+            techs.append(key)
+    return techs[:4]
+
+
+def mini_tech_icon(key, x, y):
+    """Draw a restrained 14x14 vector logo mark at (x, y) inside project cards."""
+    paths = {
+        "python": (
+            '<path fill="#3776AB" d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v1.9h4v.6H6.5S3 5.9 3 10.1s3 4 3 4h1.8v-2s-.1-3 3-3h5.1s2.9.1 2.9-2.8V4.8S19.2 2 11.9 2z"/>'
+            '<path fill="#D4A63A" d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-1.9h-4v-.6h5.6S21 18.1 21 13.9s-3-4-3-4h-1.8v2s.1 3-3 3H8.1s-2.9-.1-2.9 2.8v1.5S4.8 22 12.1 22z"/>'
+        ),
+        "sql": (
+            f'<ellipse cx="12" cy="6" rx="7.5" ry="3" fill="none" stroke="{FOREST}" stroke-width="2"/>'
+            f'<path fill="none" stroke="{FOREST}" stroke-width="2" d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/>'
+            f'<path fill="none" stroke="{FOREST}" stroke-width="2" d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>'
+        ),
+        "pandas": (
+            '<rect x="5" y="3" width="3" height="6" rx="1" fill="#150458"/>'
+            '<rect x="5" y="10.5" width="3" height="3" rx="0.8" fill="#D4A63A"/>'
+            '<rect x="5" y="15" width="3" height="6" rx="1" fill="#150458"/>'
+            '<rect x="10.5" y="2" width="3" height="14" rx="1" fill="#150458"/>'
+            '<rect x="16" y="3" width="3" height="6" rx="1" fill="#150458"/>'
+            f'<rect x="16" y="10.5" width="3" height="3" rx="0.8" fill="{TERRACOTTA}"/>'
+            '<rect x="16" y="15" width="3" height="6" rx="1" fill="#150458"/>'
+        ),
+        "numpy": (
+            '<path fill="#4D77CF" d="M12 2L3.5 6.8v10.4L12 22l8.5-4.8V6.8L12 2z"/>'
+            '<path fill="#4DABCF" d="M12 10.6L6.8 7.6 12 4.5l5.2 3.1-5.2 3z"/>'
+        ),
+        "excel": (
+            '<rect x="3" y="4" width="18" height="16" rx="2" fill="#217346"/>'
+            f'<path fill="none" stroke="{IVORY}" stroke-width="2.2" stroke-linecap="round" d="M7.5 8.5l5 7M12.5 8.5l-5 7"/>'
+        ),
+        "matplotlib": (
+            f'<circle cx="12" cy="12" r="9" fill="{IVORY}" stroke="{FOREST}" stroke-width="1.8"/>'
+            f'<path fill="{TERRACOTTA}" d="M12 12L12 4.5A7.5 7.5 0 0 1 18.8 8.8Z"/>'
+            f'<path fill="{FOREST}" d="M12 12L18.8 8.8A7.5 7.5 0 0 1 15.5 18.6Z"/>'
+            f'<path fill="{SAGE}" d="M12 12L15.5 18.6A7.5 7.5 0 0 1 5.2 14.5Z"/>'
+        ),
+        "seaborn": (
+            '<path fill="#4C72B0" fill-opacity="0.35" stroke="#4C72B0" stroke-width="1.8" d="M3 17c2.5-6 5-9 9-9s6.5 3 9 9Z"/>'
+            f'<path fill="none" stroke="{TERRACOTTA}" stroke-width="1.8" d="M3 18c2-3.5 4.5-6 8.5-6s6 2.5 9.5 6"/>'
+        ),
+        "powerbi": (
+            '<rect x="4" y="12.5" width="4.2" height="8.5" rx="1" fill="#B88B1D"/>'
+            '<rect x="9.9" y="8" width="4.2" height="13" rx="1" fill="#D4A63A"/>'
+            '<rect x="15.8" y="3" width="4.2" height="18" rx="1" fill="#E8C252"/>'
+        ),
+    }
+    body = paths.get(key)
+    if not body:
+        return ""
+    return f'<g transform="translate({x},{y}) scale(0.62)">{body}</g>'
+
+
 def render_hero(contrib, repos, fonts):
+    """Two-column FORMA editorial hero with subtle frosted glass and portrait-ready placeholder."""
     year = contrib.get("year", date.today().year)
     recent_total = get_recent_total(contrib)
     pub_repos = int(repos.get("public_repos", 0))
-    title = f"Gajanan Raje — TYBCA Student, Data Analytics & Web Development ({pub_repos} public repos, {recent_total} contributions in last 12 months)"
-    dot_anim = "" if STATIC else ' style="animation:breathe 2.8s ease-in-out infinite"'
-    out = [
-        svg_open(900, 368, fonts, title=title, font_keys=("serif", "sans", "mono")),
-        f'<rect x="1" y="1" width="898" height="366" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1.5"/>',
-        f'<rect x="1" y="1" width="600" height="5" rx="2" fill="{INK}"/>',
-        f'<rect x="601" y="1" width="120" height="5" fill="{BLUE}"/>',
-        f'<rect x="721" y="1" width="90" height="5" fill="{RED}"/>',
-        f'<rect x="811" y="1" width="88" height="5" rx="2" fill="{YELLOW}"/>',
-        f'<line x1="42" y1="60" x2="508" y2="60" stroke="{RULE}" stroke-width="1"/>',
-        f'<circle cx="48" cy="40" r="4" fill="{BLUE}"{dot_anim}/>',
-        f'<text x="60" y="44" class="m" font-size="11" fill="{MUTED}">ISSUE 01 / {year}  ·  NANDED, MAHARASHTRA</text>',
-        f'<text x="40" y="138" class="s" font-size="70" fill="{INK}">Gajanan</text>',
-        f'<text x="40" y="210" class="s" font-size="70" fill="{BLUE}">Raje</text>',
-    ]
-    if not STATIC:
-        out.append(
-            '<defs><clipPath id="rajeClip"><rect x="38" y="148" width="230" height="78"/></clipPath></defs>'
-            '<g clip-path="url(#rajeClip)">'
-            '<rect x="38" y="148" width="90" height="78" fill="#FFFFFF" opacity="0.32" '
-            'transform="skewX(-18)" style="animation:shine 5.5s ease-in-out infinite"/>'
-            '</g>'
-        )
-    out += [
-        f'<rect x="44" y="226" width="88" height="4" rx="2" fill="{RED}"/>',
-        f'<rect x="138" y="226" width="32" height="4" rx="2" fill="{YELLOW}"/>',
-        f'<text x="44" y="262" class="b" font-size="18" fill="{INK}">TYBCA Student  ·  Data Analytics &amp; Web Dev</text>',
-        f'<text x="44" y="286" class="m" font-size="11.5" fill="{MUTED}">MGM&#x27;s College of Computer Science &amp; IT, Nanded</text>',
-    ]
-    x = 44
-    for label, color in [("Python", BLUE), ("SQL", INK), ("Pandas", BLUE), ("Power BI", RED), ("Excel", INK)]:
-        w = max(58, len(label) * 8 + 24)
-        out.append(
-            f'<rect x="{x}" y="308" width="{w}" height="28" rx="14" fill="{PAPER_ALT}" stroke="{color}" stroke-width="1.2"/>'
-            f'<text x="{x + w / 2:.1f}" y="326" text-anchor="middle" class="m" font-size="11" fill="{color}">{esc(label)}</text>'
-        )
-        x += w + 8
+    title = (
+        f"Gajanan Harinarayan Raje — TYBCA student focused on data analytics, "
+        f"business intelligence, and web development ({pub_repos} public repos, {recent_total} contributions in last 12 months)"
+    )
+    dot_anim = "" if STATIC else ' style="animation:breathe 3.4s ease-in-out infinite"'
 
-    out += [
-        f'<rect x="536" y="34" width="326" height="300" rx="12" fill="{INK}"/>',
-        '<rect x="536" y="34" width="326" height="38" rx="12" fill="#1F1C16"/>',
-        '<rect x="536" y="60" width="326" height="12" fill="#1F1C16"/>',
-        f'<circle cx="558" cy="53" r="5" fill="{RED}"/>',
-        f'<circle cx="576" cy="53" r="5" fill="{YELLOW}"/>',
-        f'<circle cx="594" cy="53" r="5" fill="{GREEN}"/>',
-        '<text x="616" y="57" class="m" font-size="10.5" fill="#B7B1A6">gajanan@portfolio:~</text>',
-    ]
-    lines = [
-        ("$ whoami", YELLOW),
-        ("Gajanan Harinarayan Raje", PAPER),
-        ("$ focus --primary", YELLOW),
-        ("Data Analytics / BI / Web", "#9FB4FF"),
-        ("$ stack --core", YELLOW),
-        ("Python · SQL · Pandas · NumPy", PAPER),
-        ("Power BI · Excel · HTML/CSS/JS", PAPER),
-        ("$ status --live", YELLOW),
-        (f"{pub_repos} public repos · {recent_total} contribs/12m", GREEN),
-    ]
-    # All terminal lines are immediately visible; only the cursor blinks.
-    for i, (text, color) in enumerate(lines):
-        out.append(f'<text x="558" y="{104 + i * 24}" class="m" font-size="12" fill="{color}">{esc(text)}</text>')
-    cursor_style = "" if STATIC else ' style="animation:blink 1.1s steps(1) infinite"'
-    out += [
-        f'<text x="558" y="320" class="m" font-size="12" fill="{YELLOW}">$</text>'
-        f'<rect x="572" y="309" width="8" height="14" rx="1" fill="{PAPER}"{cursor_style}/>',
-        sample_badge(contrib.get("sample"), x=734, y=14),
+    out = [
+        svg_open(900, 392, fonts, title=title, font_keys=("serif", "sans", "mono")),
+        '<defs>'
+        '<pattern id="paperDots" width="18" height="18" patternUnits="userSpaceOnUse">'
+        f'<circle cx="2" cy="2" r="0.8" fill="{SAGE}" fill-opacity="0.32"/>'
+        '</pattern>'
+        f'<linearGradient id="portraitWash" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0%" stop-color="{SAGE_LIGHT}" stop-opacity="0.85"/>'
+        f'<stop offset="55%" stop-color="{IVORY_DEEP}" stop-opacity="0.9"/>'
+        f'<stop offset="100%" stop-color="{TERRACOTTA}" stop-opacity="0.22"/>'
+        '</linearGradient>'
+        '</defs>',
+        # Outer warm ivory sheet & subtle dot paper texture
+        f'<rect x="1" y="1" width="898" height="390" rx="16" fill="{IVORY}" stroke="{RULE}" stroke-width="1.2"/>',
+        '<rect x="2" y="2" width="896" height="388" rx="15" fill="url(#paperDots)"/>',
+        # Top editorial hairline accent (Forest Green + Terracotta + Sage)
+        f'<line x1="44" y1="30" x2="544" y2="30" stroke="{RULE}" stroke-width="1"/>',
+        f'<circle cx="48" cy="54" r="3.5" fill="{TERRACOTTA}"{dot_anim}/>',
+        f'<text x="60" y="58" class="m" font-size="10.5" fill="{FOREST}" letter-spacing="1.2">FORMA  ·  PORTFOLIO  ·  {year}</text>',
+        # Left column: Serif name & restrained editorial hierarchy
+        f'<text x="44" y="128" class="s" font-size="52" fill="{CHARCOAL}">Gajanan</text>',
+        f'<text x="44" y="182" class="s" font-size="40" fill="{FOREST}">Harinarayan Raje</text>',
+        f'<rect x="46" y="200" width="56" height="3" rx="1.5" fill="{TERRACOTTA}"/>',
+        f'<rect x="108" y="200" width="22" height="3" rx="1.5" fill="{SAGE}"/>',
+        # Short human professional intro
+        f'<text x="46" y="236" class="b" font-size="15.5" fill="{CHARCOAL}">TYBCA student working with data, dashboards, and Python.</text>',
+        f'<text x="46" y="260" class="b" font-size="14" fill="{MUTED}">Turning raw datasets into clear, honest insights and</text>',
+        f'<text x="46" y="280" class="b" font-size="14" fill="{MUTED}">practical tools — built carefully and documented publicly.</text>',
+        # Frosted-glass metadata strip
+        f'<rect x="44" y="306" width="500" height="52" rx="10" fill="#FFFFFF" fill-opacity="0.54" stroke="{SAGE}" stroke-width="1"/>',
+        f'<text x="62" y="328" class="m" font-size="9.5" fill="{MUTED}">EDUCATION &amp; LOCATION</text>',
+        f'<text x="62" y="346" class="b" font-size="11.5" fill="{CHARCOAL}">MGM&#x27;s College of CS &amp; IT, Nanded  ·  SRTMUN  ·  2027</text>',
+        f'<line x1="426" y1="318" x2="426" y2="348" stroke="{RULE}" stroke-width="1"/>',
+        f'<text x="442" y="328" class="m" font-size="9.5" fill="{MUTED}">PUBLIC REPOS</text>',
+        f'<text x="442" y="347" class="s" font-size="15" fill="{FOREST}">{pub_repos}</text>',
+        # Right column: Portrait-ready editorial frame placeholder (NO invented face/photo!)
+        f'<rect x="578" y="30" width="278" height="328" rx="14" fill="url(#portraitWash)" stroke="{SAGE}" stroke-width="1.2"/>',
+        # Inner frosted-glass mat frame
+        '<rect x="596" y="48" width="242" height="248" rx="8" fill="#FFFFFF" fill-opacity="0.46" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2"/>',
+        # Subtle editorial crop/registration marks
+        f'<path d="M590 62v-14h14M844 62v-14h-14M590 282v14h14M844 282v14h-14" fill="none" stroke="{FOREST}" stroke-opacity="0.55" stroke-width="1.2"/>',
+        # Abstract editorial painted shapes inside placeholder (NOT a face or person!)
+        f'<circle cx="717" cy="148" r="56" fill="{SAGE}" fill-opacity="0.28"/>',
+        f'<path d="M645 262 Q717 176 789 262 Z" fill="{TERRACOTTA}" fill-opacity="0.22"/>',
+        f'<path d="M666 262 Q717 204 768 262 Z" fill="{FOREST}" fill-opacity="0.22"/>',
+        f'<rect x="652" y="138" width="130" height="58" rx="8" fill="{IVORY}" fill-opacity="0.88" stroke="{RULE}" stroke-width="1"/>',
+        f'<text x="717" y="162" text-anchor="middle" class="m" font-size="10" fill="{FOREST}" letter-spacing="1.1">PORTRAIT FRAME</text>',
+        f'<text x="717" y="180" text-anchor="middle" class="b" font-size="10.5" fill="{MUTED}">Photo not yet supplied</text>',
+        # Caption under mat
+        f'<text x="717" y="320" text-anchor="middle" class="s" font-size="13.5" fill="{CHARCOAL}">Gajanan Raje</text>',
+        f'<text x="717" y="338" text-anchor="middle" class="m" font-size="9.5" fill="{MUTED}">REPLACE: assets/portrait.jpg</text>',
+        sample_badge(contrib.get("sample"), x=728, y=12),
         "</svg>",
     ]
     return "".join(out)
 
 
 def render_contributions(contrib, fonts):
-    """Render rolling 52-week heatmap from recent_days (falls back to year_days)."""
+    """Rolling 52-week heatmap in FORMA Forest Green scale (100% real data)."""
     days = contrib.get("recent_days") or contrib.get("year_days") or []
     is_rolling = bool(contrib.get("recent_days"))
     recent_total = sum(int(d.get("count", 0)) for d in days)
@@ -314,13 +379,14 @@ def render_contributions(contrib, fonts):
 
     out = [
         svg_open(900, 268, fonts, title=title, font_keys=("serif", "mono")),
-        f'<rect x="1" y="1" width="898" height="266" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1.5"/>',
-        f'<text x="34" y="42" class="s" font-size="27" fill="{INK}">Contribution graph</text>',
-        f'<text x="34" y="61" class="m" font-size="10.5" fill="{MUTED}">'
+        f'<rect x="1" y="1" width="898" height="266" rx="14" fill="#FFFFFF" fill-opacity="0.46" stroke="{RULE}" stroke-width="1.2"/>',
+        f'<rect x="1" y="1" width="898" height="266" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="0.8"/>',
+        f'<text x="34" y="42" class="s" font-size="25" fill="{CHARCOAL}">Contribution rhythm</text>',
+        f'<text x="34" y="61" class="m" font-size="10" fill="{MUTED}">'
         + (f"ROLLING 12 MONTHS  ·  {year} YTD: {year_total:,}" if is_rolling else f"CALENDAR YEAR {year}")
         + "</text>",
-        f'<text x="866" y="44" text-anchor="end" class="s" font-size="24" fill="{BLUE}">{recent_total:,}</text>',
-        f'<text x="866" y="61" text-anchor="end" class="m" font-size="10.5" fill="{MUTED}">'
+        f'<text x="866" y="43" text-anchor="end" class="s" font-size="24" fill="{FOREST}">{recent_total:,}</text>',
+        f'<text x="866" y="60" text-anchor="end" class="m" font-size="10" fill="{MUTED}">'
         + ("contributions (last 12 mo)" if is_rolling else "contributions this year")
         + "</text>",
         f'<line x1="34" y1="74" x2="866" y2="74" stroke="{RULE}" stroke-width="1"/>',
@@ -361,7 +427,7 @@ def render_contributions(contrib, fonts):
                     last_label_x = mx
                     seen_months.add(ym)
 
-        # All cells rendered at full opacity immediately for <img> & reduced-motion safety.
+        # Forest Green heatmap scale
         for dt, count in parsed:
             col = (dt - week_start).days // 7
             row = dt.weekday()
@@ -372,20 +438,20 @@ def render_contributions(contrib, fonts):
             if count == 0:
                 color = EMPTY_CELL
             elif count <= 2:
-                color = "#C3D0FF"
+                color = SAGE_LIGHT
             elif count <= 5:
-                color = "#7B96FF"
+                color = SAGE
             elif count <= 15:
-                color = BLUE
+                color = FOREST
             else:
-                color = "#0D2BA8"
+                color = FOREST_DEEP
             out.append(f'<rect x="{cx}" y="{cy}" width="{cell_size}" height="{cell_size}" rx="2.5" fill="{color}"/>')
 
         range_label = f"{parsed[0][0].strftime('%b %d, %Y')}  →  {parsed[-1][0].strftime('%b %d, %Y')}"
         out.append(f'<text x="64" y="238" class="m" font-size="10" fill="{MUTED}">{esc(range_label)}</text>')
         lx = 708
         out.append(f'<text x="{lx - 10}" y="238" text-anchor="end" class="m" font-size="10" fill="{MUTED}">Less</text>')
-        for i, swatch in enumerate([EMPTY_CELL, "#C3D0FF", "#7B96FF", BLUE, "#0D2BA8"]):
+        for i, swatch in enumerate([EMPTY_CELL, SAGE_LIGHT, SAGE, FOREST, FOREST_DEEP]):
             out.append(f'<rect x="{lx + i * 16}" y="227" width="12" height="12" rx="2.5" fill="{swatch}"/>')
         out.append(f'<text x="{lx + 5 * 16 + 4}" y="238" class="m" font-size="10" fill="{MUTED}">More</text>')
     else:
@@ -417,167 +483,169 @@ def render_monthly(contrib, fonts):
     )
 
     out = [
-        svg_open(900, 340, fonts, title=title, font_keys=("serif", "mono")),
-        f'<rect x="1" y="1" width="898" height="338" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1.5"/>',
-        f'<text x="34" y="42" class="s" font-size="27" fill="{INK}">Monthly activity</text>',
-        f'<text x="34" y="61" class="m" font-size="10.5" fill="{MUTED}">LAST 12 MONTHS  ·  REAL GITHUB COMMITS &amp; EVENTS</text>',
+        svg_open(900, 336, fonts, title=title, font_keys=("serif", "mono")),
+        f'<rect x="1" y="1" width="898" height="334" rx="14" fill="#FFFFFF" fill-opacity="0.46" stroke="{RULE}" stroke-width="1.2"/>',
+        f'<text x="34" y="42" class="s" font-size="25" fill="{CHARCOAL}">Monthly activity</text>',
+        f'<text x="34" y="61" class="m" font-size="10" fill="{MUTED}">LAST 12 MONTHS  ·  VERIFIED GITHUB EVENTS</text>',
         f'<line x1="34" y1="74" x2="866" y2="74" stroke="{RULE}" stroke-width="1"/>',
     ]
 
-    base_y = 266
-    max_h = 152
+    base_y = 264
+    max_h = 150
     for frac in (0.25, 0.5, 0.75, 1.0):
         gy = base_y - max_h * frac
         out.append(
             f'<line x1="40" y1="{gy:.1f}" x2="678" y2="{gy:.1f}" stroke="{EMPTY_CELL}" stroke-width="1" stroke-dasharray="3,4"/>'
         )
-    out.append(f'<line x1="40" y1="{base_y}" x2="678" y2="{base_y}" stroke="{INK}" stroke-width="1.2"/>')
+    out.append(f'<line x1="40" y1="{base_y}" x2="678" y2="{base_y}" stroke="{CHARCOAL}" stroke-width="1.2"/>')
 
     for i, m in enumerate(months):
         v = int(m.get("count", 0))
         x = 50 + i * 52
         h = max(3, max_h * v / mx) if v > 0 else 3
         y = base_y - h
-        color = BLUE if (i == best_idx and best > 0) else (INK if v > 0 else "#D8D1C4")
+        color = FOREST if (i == best_idx and best > 0) else (CHARCOAL if v > 0 else "#DFD9CD")
         out.append(
             f'<rect x="{x}" y="{y:.1f}" width="32" height="{h:.1f}" rx="4" fill="{color}"/>'
-            f'<text x="{x + 16}" y="286" text-anchor="middle" class="m" font-size="10" fill="{MUTED}">{esc(str(m.get("month", ""))[-3:])}</text>'
+            f'<text x="{x + 16}" y="284" text-anchor="middle" class="m" font-size="10" fill="{MUTED}">{esc(str(m.get("month", ""))[-3:])}</text>'
         )
         if v > 0:
-            label_color = BLUE if i == best_idx else MUTED
-            label_size = 13 if i == best_idx else 10
+            label_color = FOREST if i == best_idx else MUTED
+            label_size = 12.5 if i == best_idx else 10
             out.append(
                 f'<text x="{x + 16}" y="{max(92, y - 7):.1f}" text-anchor="middle" class="m" font-size="{label_size}" fill="{label_color}">{v}</text>'
             )
 
-    out.append(f'<line x1="706" y1="90" x2="706" y2="306" stroke="{RULE}" stroke-width="1"/>')
+    out.append(f'<line x1="706" y1="90" x2="706" y2="304" stroke="{RULE}" stroke-width="1"/>')
 
     metrics = [
-        ("12-MO TOTAL", total_12m, "events", BLUE),
-        ("ACTIVE DAYS", int(contrib.get("active_days", 0)), "days", INK),
-        ("LONGEST STREAK", int(contrib.get("longest_streak", 0)), "days", INK),
-        ("CURRENT STREAK", int(contrib.get("current_streak", 0)), "days", RED if contrib.get("current_streak", 0) else MUTED),
+        ("12-MO TOTAL", total_12m, "events", FOREST),
+        ("ACTIVE DAYS", int(contrib.get("active_days", 0)), "days", CHARCOAL),
+        ("LONGEST STREAK", int(contrib.get("longest_streak", 0)), "days", CHARCOAL),
+        ("CURRENT STREAK", int(contrib.get("current_streak", 0)), "days", TERRACOTTA if contrib.get("current_streak", 0) else MUTED),
     ]
     for i, (label, val, unit, color) in enumerate(metrics):
-        my = 108 + i * 48
+        my = 108 + i * 47
         out += [
             f'<text x="728" y="{my}" class="m" font-size="9.5" fill="{MUTED}">{label}</text>',
-            f'<text x="728" y="{my + 24}" class="s" font-size="22" fill="{color}">{val:,}</text>',
-            f'<text x="794" y="{my + 23}" class="m" font-size="10.5" fill="{MUTED}">{unit}</text>',
+            f'<text x="728" y="{my + 23}" class="s" font-size="22" fill="{color}">{val:,}</text>',
+            f'<text x="794" y="{my + 22}" class="m" font-size="10.5" fill="{MUTED}">{unit}</text>',
         ]
 
     out += [
-        f'<line x1="728" y1="286" x2="862" y2="286" stroke="{RULE}" stroke-width="1"/>',
-        f'<text x="728" y="303" class="m" font-size="9.5" fill="{MUTED}">BUSIEST DAY</text>',
-        f'<text x="728" y="320" class="m" font-size="11.5" fill="{INK}">{esc(b_date)}  ·  {b_count}</text>',
+        f'<line x1="728" y1="284" x2="862" y2="284" stroke="{RULE}" stroke-width="1"/>',
+        f'<circle cx="732" cy="298" r="3" fill="{TERRACOTTA}"/>',
+        f'<text x="742" y="301" class="m" font-size="9.5" fill="{MUTED}">BUSIEST DAY</text>',
+        f'<text x="728" y="318" class="m" font-size="11.5" fill="{CHARCOAL}">{esc(b_date)}  ·  {b_count}</text>',
         sample_badge(contrib.get("sample")),
         "</svg>",
     ]
     return "".join(out)
 
 
-def render_tile(kind, value, subtitle, fonts, delay=0.2, sample=False):
-    colors = {"BUILD": BLUE, "DATA": RED, "LEARN": YELLOW}
-    label_colors = {"BUILD": BLUE, "DATA": RED, "LEARN": "#A67C00"}
+def render_tile(kind, value, subtitle, fonts, sample=False):
+    colors = {"BUILD": FOREST, "DATA": TERRACOTTA, "LEARN": SAGE_DARK}
     color = colors[kind]
-    lcolor = label_colors[kind]
-    cta = {"BUILD": "VIEW REPOS", "DATA": "ACTIVITY LOG", "LEARN": "EXPLORE WORK"}[kind]
+    cta = {"BUILD": "VIEW REPOS", "DATA": "CONTRIBUTION LOG", "LEARN": "EXPLORE WORK"}[kind]
     v = max(0, int(value))
     title = f"{kind}: {v:,} {subtitle.lower()}"
 
-    out = [
-        svg_open(300, 224, fonts, title=title, font_keys=("serif", "mono")),
-        f'<defs><clipPath id="tileClip-{kind}"><rect x="1.5" y="1.5" width="297" height="221" rx="14"/></clipPath></defs>',
-        f'<rect x="1.5" y="1.5" width="297" height="221" rx="14" fill="{PAPER}" stroke="{RULE}" stroke-width="1.5"/>',
-        f'<g clip-path="url(#tileClip-{kind})">'
-        f'<rect x="0" y="0" width="300" height="8" fill="{color}"/>'
-        + ("" if STATIC else f'<rect width="120" height="224" fill="#FFFFFF" opacity="0.22" style="animation:shine 6s ease-in-out {delay:.2f}s infinite"/>')
-        + "</g>",
-        f'<circle cx="268" cy="36" r="10" fill="none" stroke="{color}" stroke-width="1.5"'
-        + ("" if STATIC else ' style="transform-origin:268px 36px;animation:pulse 2.4s ease-out infinite"')
-        + "/>",
-        f'<circle cx="268" cy="36" r="4" fill="{color}"/>',
-        f'<text x="24" y="42" class="m" font-size="12" fill="{lcolor}">{kind}</text>',
-        f'<text x="24" y="68" class="m" font-size="10" fill="{MUTED}">{esc(subtitle)}</text>',
-        f'<text x="24" y="140" class="s" font-size="50" fill="{INK}">{v:,}</text>',
-        f'<line x1="24" y1="168" x2="276" y2="168" stroke="{RULE}" stroke-width="1"/>',
-        f'<text x="24" y="196" class="m" font-size="11.5" fill="{INK}">{cta}</text>',
-        f'<path d="M256 192h16m-5 -5l5 5 -5 5" stroke="{lcolor}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"'
-        + ("" if STATIC else ' style="animation:nudge 3.4s infinite"')
+    return "".join([
+        svg_open(300, 214, fonts, title=title, font_keys=("serif", "mono")),
+        f'<defs><clipPath id="tileClip-{kind}"><rect x="1" y="1" width="298" height="212" rx="14"/></clipPath></defs>',
+        f'<rect x="1" y="1" width="298" height="212" rx="14" fill="#FFFFFF" fill-opacity="0.5" stroke="{RULE}" stroke-width="1.2"/>',
+        f'<g clip-path="url(#tileClip-{kind})"><rect x="0" y="0" width="300" height="5" fill="{color}"/></g>',
+        f'<text x="24" y="40" class="m" font-size="11.5" fill="{color}" letter-spacing="1.2">{kind}</text>',
+        f'<text x="24" y="64" class="m" font-size="9.5" fill="{MUTED}">{esc(subtitle)}</text>',
+        f'<text x="24" y="132" class="s" font-size="48" fill="{CHARCOAL}">{v:,}</text>',
+        f'<line x1="24" y1="160" x2="276" y2="160" stroke="{RULE}" stroke-width="1"/>',
+        f'<text x="24" y="188" class="m" font-size="10.5" fill="{CHARCOAL}">{cta}</text>',
+        f'<path d="M256 184h15m-4 -4l4 4 -4 4" stroke="{color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+        + ("" if STATIC else ' style="animation:nudge 4s infinite"')
         + "/>",
         sample_badge(sample, x=156, y=14),
         "</svg>",
-    ]
-    return "".join(out)
+    ])
 
 
 def render_repo(repo_data, index, fonts, sample=False):
-    accent_cycle = [BLUE, RED, YELLOW, INK, BLUE, RED]
+    accent_cycle = [FOREST, TERRACOTTA, SAGE_DARK, CHARCOAL, FOREST, TERRACOTTA]
     accent = accent_cycle[(index - 1) % len(accent_cycle)]
-    accent_text = "#9E7700" if accent == YELLOW else accent
 
     name = repo_data.get("name", "Repository")
     desc = repo_data.get("description") or "No description provided on GitHub."
     lang = repo_data.get("language") or "Not specified"
-    lang_color = repo_data.get("language_color") or BLUE
+    lang_color = repo_data.get("language_color") or FOREST
     stars = int(repo_data.get("stars", 0))
+    techs = detect_repo_techs(repo_data)
     title = f"Project {index:02d}: {name} — {lang}, {stars} stars"
 
-    title_lines = wrap_repo_name(name, max_chars=26, max_lines=2)
+    title_lines = wrap_repo_name(name, max_chars=27, max_lines=2)
     desc_lines = wrap_text(desc, max_chars=52, max_lines=3)
 
     out = [
-        svg_open(440, 224, fonts, title=title, font_keys=("serif", "sans", "mono")),
-        f'<rect x="1" y="1" width="438" height="222" rx="12" fill="{PAPER}" stroke="{RULE}" stroke-width="1.5"/>',
-        f'<rect x="1" y="1" width="7" height="222" rx="3" fill="{accent}"/>',
-        f'<text x="26" y="30" class="m" font-size="10" fill="{accent_text}">PROJECT / {index:02d}</text>',
-        f'<line x1="26" y1="40" x2="416" y2="40" stroke="{EMPTY_CELL}" stroke-width="1"/>',
+        svg_open(440, 228, fonts, title=title, font_keys=("serif", "sans", "mono")),
+        f'<defs><clipPath id="repoClip-{index}"><rect x="1" y="1" width="438" height="226" rx="12"/></clipPath></defs>',
+        f'<rect x="1" y="1" width="438" height="226" rx="12" fill="#FFFFFF" fill-opacity="0.54" stroke="{RULE}" stroke-width="1.2"/>',
+        f'<g clip-path="url(#repoClip-{index})"><rect x="0" y="0" width="440" height="4" fill="{accent}"/></g>',
+        f'<text x="24" y="29" class="m" font-size="10" fill="{accent}" letter-spacing="1.0">PROJECT {index:02d}</text>',
+        f'<circle cx="310" cy="25" r="3.5" fill="{esc(lang_color)}"/>',
+        f'<text x="320" y="29" class="m" font-size="9.5" fill="{MUTED}">{esc(lang[:18])}</text>',
+        f'<line x1="24" y1="40" x2="416" y2="40" stroke="{EMPTY_CELL}" stroke-width="1"/>',
     ]
 
     for j, line in enumerate(title_lines):
-        out.append(f'<text x="26" y="{70 + j * 24}" class="s" font-size="19.5" fill="{INK}">{esc(line)}</text>')
+        out.append(f'<text x="24" y="{68 + j * 23}" class="s" font-size="18.5" fill="{CHARCOAL}">{esc(line)}</text>')
 
-    desc_start_y = 70 + len(title_lines) * 24 + 8
+    desc_start_y = 68 + len(title_lines) * 23 + 8
     for j, line in enumerate(desc_lines):
-        out.append(f'<text x="26" y="{desc_start_y + j * 17}" class="b" font-size="12" fill="{MUTED}">{esc(line)}</text>')
+        out.append(f'<text x="24" y="{desc_start_y + j * 17}" class="b" font-size="11.8" fill="{MUTED}">{esc(line)}</text>')
+
+    out.append(f'<line x1="24" y1="180" x2="416" y2="180" stroke="{RULE}" stroke-width="1"/>')
+
+    # Verified mini technology logo marks
+    ix = 24
+    for tech in techs:
+        out.append(mini_tech_icon(tech, ix, 193))
+        ix += 22
+
+    if not techs:
+        out.append(f'<text x="24" y="205" class="m" font-size="10" fill="{MUTED}">{esc(lang)}</text>')
 
     out += [
-        f'<line x1="26" y1="176" x2="416" y2="176" stroke="{RULE}" stroke-width="1"/>',
-        f'<circle cx="32" cy="197" r="5" fill="{esc(lang_color)}"/>',
-        f'<text x="45" y="201" class="m" font-size="11" fill="{INK}">{esc(lang)}</text>',
-        f'<text x="382" y="201" text-anchor="end" class="m" font-size="11" fill="{MUTED}">★ {stars}</text>',
-        f'<path d="M398 197h14m-4 -4l4 4 -4 4" stroke="{accent_text}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
-        sample_badge(sample, x=290, y=12),
+        f'<text x="382" y="205" text-anchor="end" class="m" font-size="10.5" fill="{MUTED}">★ {stars}</text>',
+        f'<path d="M398 201h14m-4 -4l4 4 -4 4" stroke="{accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+        sample_badge(sample, x=290, y=10),
         "</svg>",
     ]
     return "".join(out)
 
 
 def render_divider():
-    """Purely decorative divider — zero embedded fonts (< 1 KB)."""
+    """Purely decorative FORMA hairline divider — zero embedded fonts (< 500 B)."""
     return "".join([
-        svg_open(900, 28, fonts=None, bg=PAPER, decorative=True, font_keys=()),
-        f'<line x1="12" y1="14" x2="414" y2="14" stroke="{RULE}" stroke-width="1.5"/>',
-        f'<circle cx="432" cy="14" r="3.5" fill="{BLUE}"/>',
-        f'<circle cx="450" cy="14" r="3.5" fill="{RED}"/>',
-        f'<circle cx="468" cy="14" r="3.5" fill="{YELLOW}"/>',
-        f'<line x1="486" y1="14" x2="888" y2="14" stroke="{RULE}" stroke-width="1.5"/>',
+        svg_open(900, 24, fonts=None, bg=IVORY, decorative=True, font_keys=()),
+        f'<line x1="8" y1="12" x2="420" y2="12" stroke="{RULE}" stroke-width="1"/>',
+        f'<circle cx="436" cy="12" r="2.8" fill="{SAGE}"/>',
+        f'<circle cx="450" cy="12" r="3" fill="{TERRACOTTA}"/>',
+        f'<circle cx="464" cy="12" r="2.8" fill="{FOREST}"/>',
+        f'<line x1="480" y1="12" x2="892" y2="12" stroke="{RULE}" stroke-width="1"/>',
         "</svg>",
     ])
 
 
 def render_footer(contrib, fonts):
     year = contrib.get("year", date.today().year)
-    title = f"Gajanan Raje — Editorial Paper & Ink Portfolio, Nanded, Maharashtra, India ({year})"
+    title = f"Gajanan Harinarayan Raje — FORMA Portfolio, Nanded, Maharashtra, India ({year})"
     return "".join([
-        svg_open(900, 124, fonts, bg=INK, radius=14, title=title, font_keys=("serif", "mono")),
-        f'<rect x="0" y="116" width="540" height="8" rx="2" fill="{BLUE}"/>',
-        f'<rect x="540" y="116" width="200" height="8" fill="{RED}"/>',
-        f'<rect x="740" y="116" width="160" height="8" rx="2" fill="{YELLOW}"/>',
-        f'<text x="40" y="54" class="s" font-size="26" fill="{PAPER}">Gajanan Raje</text>',
-        '<text x="40" y="80" class="m" font-size="11" fill="#BDB7AA">Editorial Paper &amp; Ink Portfolio  ·  Nanded, Maharashtra, India</text>',
-        f'<text x="860" y="52" text-anchor="end" class="m" font-size="11" fill="{YELLOW}">DATA · ANALYTICS · WEB</text>',
-        f'<text x="860" y="80" text-anchor="end" class="m" font-size="10.5" fill="#9E988B">Build with curiosity. Analyze with clarity.  © {year}</text>',
+        svg_open(900, 118, fonts, bg=CHARCOAL, radius=14, title=title, font_keys=("serif", "mono")),
+        f'<rect x="0" y="112" width="520" height="6" rx="2" fill="{FOREST}"/>',
+        f'<rect x="520" y="112" width="220" height="6" fill="{SAGE}"/>',
+        f'<rect x="740" y="112" width="160" height="6" rx="2" fill="{TERRACOTTA}"/>',
+        f'<text x="40" y="52" class="s" font-size="24" fill="{IVORY}">Gajanan Raje</text>',
+        f'<text x="40" y="76" class="m" font-size="10.5" fill="{SAGE}">FORMA  ·  Thoughtful data &amp; calm interfaces</text>',
+        f'<text x="860" y="50" text-anchor="end" class="m" font-size="10.5" fill="{TERRACOTTA}">NANDED, MAHARASHTRA, INDIA</text>',
+        f'<text x="860" y="76" text-anchor="end" class="m" font-size="10" fill="#B5BDB7">Human-crafted portfolio  ·  © {year}</text>',
         "</svg>",
     ])
 
@@ -629,9 +697,9 @@ def main():
         ("hero.svg", render_hero(contrib, repos, fonts)),
         ("contributions.svg", render_contributions(contrib, fonts)),
         ("monthly.svg", render_monthly(contrib, fonts)),
-        ("tile-build.svg", render_tile("BUILD", repos.get("public_repos", 0), "PUBLIC REPOSITORIES", fonts, delay=0.2, sample=is_sample)),
-        ("tile-data.svg", render_tile("DATA", recent_total, "CONTRIBUTIONS (12 MO)", fonts, delay=1.1, sample=is_sample)),
-        ("tile-learn.svg", render_tile("LEARN", contrib.get("active_days", 0), "ACTIVE DAYS (12 MO)", fonts, delay=2.0, sample=is_sample)),
+        ("tile-build.svg", render_tile("BUILD", repos.get("public_repos", 0), "PUBLIC REPOSITORIES", fonts, sample=is_sample)),
+        ("tile-data.svg", render_tile("DATA", recent_total, "CONTRIBUTIONS (12 MO)", fonts, sample=is_sample)),
+        ("tile-learn.svg", render_tile("LEARN", contrib.get("active_days", 0), "ACTIVE DAYS (12 MO)", fonts, sample=is_sample)),
         ("divider.svg", render_divider()),
         ("footer.svg", render_footer(contrib, fonts)),
     ]
@@ -656,8 +724,8 @@ def main():
 
     page = [
         '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>Gajanan Raje — Profile Preview</title>"
-        "<style>body{background:#E9E3D6;margin:24px;font-family:sans-serif}.stack{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:18px}"
+        "<title>Gajanan Raje — FORMA Profile Preview</title>"
+        f"<style>body{{background:#E9E3D7;margin:24px;font-family:sans-serif}}.stack{{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:18px}}"
         ".tiles{display:flex;gap:1.25%}.tiles img{width:32.5%}.repos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.repos img{width:100%}"
         "img{max-width:100%;height:auto;display:block}@media(max-width:640px){.repos{grid-template-columns:1fr}.tiles{flex-direction:column}.tiles img{width:100%}}</style>"
         '<main class="stack">'
@@ -689,7 +757,7 @@ def main():
 
             with sync_playwright() as p:
                 browser = p.chromium.launch()
-                pg = browser.new_page(viewport={"width": 1000, "height": 2300})
+                pg = browser.new_page(viewport={"width": 1000, "height": 2400})
                 pg.goto((PREVIEW_DIR / "index.html").resolve().as_uri())
                 shots = PREVIEW_DIR / "screenshots"
                 shots.mkdir(exist_ok=True)
@@ -697,7 +765,7 @@ def main():
                 pg.screenshot(path=str(shots / "animated-1s.png"), full_page=True)
                 pg.wait_for_timeout(3800)
                 pg.screenshot(path=str(shots / "animated-5s.png"), full_page=True)
-                rm = browser.new_page(viewport={"width": 1000, "height": 2300}, reduced_motion="reduce")
+                rm = browser.new_page(viewport={"width": 1000, "height": 2400}, reduced_motion="reduce")
                 rm.goto((PREVIEW_DIR / "index.html").resolve().as_uri())
                 rm.wait_for_timeout(400)
                 rm.screenshot(path=str(shots / "reduced-motion.png"), full_page=True)

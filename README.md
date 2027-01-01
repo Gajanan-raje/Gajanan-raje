@@ -1,53 +1,89 @@
 <div align="center">
 
-<img src="cards/hero.svg" width="900" alt="Gajanan Raje — TYBCA Student, Data Analytics and Web Development, based in Nanded, Maharashtra, India" />
+<img src="cards/hero.svg" width="900" alt="Gajanan Harinarayan Raje — TYBCA student focused on data analytics, business intelligence, and web development, with a portrait-ready editorial frame placeholder." />
 
 <br />
 
 <sub>
-<a href="#01--about-me"><strong>About</strong></a> &nbsp;·&nbsp;
-<a href="#02--technical-skills"><strong>Skills</strong></a> &nbsp;·&nbsp;
-<a href="#03--featured-projects"><strong>Projects</strong></a> &nbsp;·&nbsp;
+<a href="#01--about"><strong>About</strong></a> &nbsp;·&nbsp;
+<a href="#02--skills"><strong>Skills</strong></a> &nbsp;·&nbsp;
+<a href="#03--projects"><strong>Projects</strong></a> &nbsp;·&nbsp;
 <a href="#04--github-activity"><strong>Activity</strong></a> &nbsp;·&nbsp;
-<a href="#05--certifications--learning-journey"><strong>Certifications</strong></a> &nbsp;·&nbsp;
-<a href="#07--connect-with-me"><strong>Connect</strong></a>
+<a href="#05--certifications--learning"><strong>Certifications</strong></a> &nbsp;·&nbsp;
+<a href="#06--connect"><strong>Connect</strong></a>
 </sub>
 
 </div>
 
 <p align="center"><img src="cards/divider.svg" width="900" alt="" /></p>
 
-## 01 / About Me
+## 01 / About
 
-I'm **Gajanan Harinarayan Raje**, a **TYBCA** (Third-Year Bachelor of Computer Applications) student at **MGM's College of Computer Science & IT, Nanded** (SRTMUN · Expected graduation: 2027).
+I am **Gajanan Harinarayan Raje**, a **TYBCA** (Third-Year Bachelor of Computer Applications) student at **MGM's College of Computer Science & IT, Nanded** (SRTMUN · Expected graduation: 2027).
 
-I enjoy turning raw, messy datasets into clear stories, designing practical dashboards, and building clean tools with Python and the web.
+I focus on turning raw, everyday datasets into structured analyses, clear Power BI dashboards, and small Python tools — while sharpening my fundamentals in web development.
 
-| Focus | Details |
+| | |
 | :--- | :--- |
 | **Education** | TYBCA · MGM's College of Computer Science & IT, Nanded |
-| **Core Direction** | Data Analytics, Business Intelligence &amp; Web Development |
-| **Approach** | Learn by building, analyzing real datasets, and documenting work publicly |
+| **Focus** | Data Analytics, Business Intelligence &amp; Web Development |
+| **Method** | Work on real datasets, document clearly, and improve steadily |
 | **Location** | Nanded, Maharashtra, India |
 
 ---
 
-## 02 / Technical Skills
+## 02 / Skills
 
-| Domain | Technologies &amp; Methods |
-| :--- | :--- |
-| **Languages** | Python, SQL |
-| **Data &amp; Analysis** | Pandas, NumPy, SciPy, Data Analytics, Exploratory Data Analysis (EDA), Data Cleaning |
-| **BI &amp; Spreadsheets** | Power BI, Excel (Lookups, Pivot Tables, Charts) |
-| **Visualization** | Matplotlib, Seaborn |
-| **Web Development** | HTML, CSS, JavaScript, Responsive Layouts |
-| **Tools** | Jupyter Notebook, Google Colab, SQLite, Git &amp; GitHub |
+<table>
+  <tr>
+    <th align="left">Category</th>
+    <th align="left">Technologies</th>
+  </tr>
+  <tr>
+    <td><strong>Programming</strong></td>
+    <td>
+      <img src="assets/icons/python.svg" width="18" height="18" align="absmiddle" alt="Python" /> Python &nbsp;&nbsp;&nbsp;
+      <img src="assets/icons/sql.svg" width="18" height="18" align="absmiddle" alt="SQL" /> SQL
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Data Analytics</strong></td>
+    <td>
+      <img src="assets/icons/pandas.svg" width="18" height="18" align="absmiddle" alt="Pandas" /> Pandas &nbsp;&nbsp;&nbsp;
+      <img src="assets/icons/numpy.svg" width="18" height="18" align="absmiddle" alt="NumPy" /> NumPy
+    </td>
+  </tr>
+  <tr>
+    <td><strong>BI &amp; Visualization</strong></td>
+    <td>
+      <img src="assets/icons/powerbi.svg" width="18" height="18" align="absmiddle" alt="Power BI" /> Power BI &nbsp;&nbsp;&nbsp;
+      <img src="assets/icons/excel.svg" width="18" height="18" align="absmiddle" alt="Excel" /> Excel &nbsp;&nbsp;&nbsp;
+      <img src="assets/icons/matplotlib.svg" width="18" height="18" align="absmiddle" alt="Matplotlib" /> Matplotlib &nbsp;&nbsp;&nbsp;
+      <img src="assets/icons/seaborn.svg" width="18" height="18" align="absmiddle" alt="Seaborn" /> Seaborn
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Web Development</strong></td>
+    <td>
+      <img src="assets/icons/html5.svg" width="18" height="18" align="absmiddle" alt="HTML" /> HTML &nbsp;&nbsp;&nbsp;
+      <img src="assets/icons/css3.svg" width="18" height="18" align="absmiddle" alt="CSS" /> CSS &nbsp;&nbsp;&nbsp;
+      <img src="assets/icons/javascript.svg" width="18" height="18" align="absmiddle" alt="JavaScript" /> JavaScript
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Tools</strong></td>
+    <td>
+      <img src="assets/icons/git.svg" width="18" height="18" align="absmiddle" alt="Git" /> Git &nbsp;&nbsp;&nbsp;
+      <img src="assets/icons/github.svg" width="18" height="18" align="absmiddle" alt="GitHub" /> GitHub
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 03 / Featured Projects
+## 03 / Projects
 
-<sub>Curated pinned repositories synced automatically from GitHub. Click any card to inspect the code, notebooks, and documentation.</sub>
+<sub>Verified pinned repositories synced from GitHub. Technology marks reflect only the verified language and description of each repository.</sub>
 
 <div align="center">
 
@@ -62,7 +98,7 @@ I enjoy turning raw, messy datasets into clear stories, designing practical dash
 
 <br />
 
-<sub><a href="https://github.com/Gajanan-raje?tab=repositories"><strong>Explore all public repositories →</strong></a></sub>
+<sub><a href="https://github.com/Gajanan-raje?tab=repositories"><strong>View all public repositories →</strong></a></sub>
 
 </div>
 
@@ -70,7 +106,7 @@ I enjoy turning raw, messy datasets into clear stories, designing practical dash
 
 ## 04 / GitHub Activity
 
-<sub>Real contribution history fetched directly from the GitHub GraphQL API. Cards display the rolling 12-month window alongside year-to-date totals.</sub>
+<sub>Real contribution history fetched daily from the GitHub GraphQL API. Rolling 12-month totals appear alongside year-to-date counts.</sub>
 
 <div align="center">
 
@@ -78,7 +114,7 @@ I enjoy turning raw, messy datasets into clear stories, designing practical dash
 
 <br />
 
-<img src="cards/monthly.svg" width="900" alt="Monthly GitHub contribution bar chart with streaks, active days, and busiest day." />
+<img src="cards/monthly.svg" width="900" alt="Monthly GitHub activity bar chart with streaks, active days, and busiest day." />
 
 <br />
 
@@ -90,7 +126,7 @@ I enjoy turning raw, messy datasets into clear stories, designing practical dash
 
 ---
 
-## 05 / Certifications & Learning Journey
+## 05 / Certifications & Learning
 
 | Program / Certificate | Provider / Platform |
 | :--- | :--- |
@@ -103,29 +139,26 @@ I enjoy turning raw, messy datasets into clear stories, designing practical dash
 | Generative AI Literacy | Simplilearn |
 | Python Internship Certificate | CodeAlpha |
 
----
-
-## 06 / Currently Learning
-
-- Deepening **Python**, **SQL**, and statistical thinking for end-to-end data analysis
-- Building cleaner, decision-focused **Power BI** and **Excel** dashboards
-- Exploring practical **Web Development** fundamentals to present data work interactively
-- Strengthening fundamentals of **AI Engineering** and workflow automation
+**Currently focusing on:** Python & SQL problem solving, decision-oriented Power BI & Excel reporting, and clean web fundamentals.
 
 ---
 
-## 07 / Connect With Me
+## 06 / Connect
 
 <div align="center">
 
-**[GitHub · @Gajanan-raje](https://github.com/Gajanan-raje)** &nbsp;&nbsp;·&nbsp;&nbsp; **[LinkedIn · /in/gajanan-raje](https://www.linkedin.com/in/gajanan-raje/)**
+<a href="https://github.com/Gajanan-raje"><img src="assets/icons/github.svg" width="18" height="18" align="absmiddle" alt="GitHub" /> <strong>GitHub</strong></a>
+&nbsp;&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/gajanan-raje/"><img src="assets/icons/linkedin.svg" width="18" height="18" align="absmiddle" alt="LinkedIn" /> <strong>LinkedIn</strong></a>
 
-<sub>Open to learning collaborations, data analytics projects, and internship opportunities.</sub>
+<br />
+
+<sub>Open to data analytics collaborations, learning projects, and internship opportunities.</sub>
 
 <br /><br />
 
-<img src="cards/footer.svg" width="900" alt="Gajanan Raje — Editorial Paper & Ink Portfolio" />
+<img src="cards/footer.svg" width="900" alt="Gajanan Raje — FORMA Portfolio, Nanded, Maharashtra, India" />
 
-<sub>Live GitHub metrics are refreshed automatically via GitHub Actions. If GitHub API data is unavailable, cards display <strong>SAMPLE DATA</strong> rather than fabricated numbers.</sub>
+<sub>Metrics refresh automatically via GitHub Actions. If GitHub API data is unavailable, cards show <strong>SAMPLE DATA</strong> rather than fabricated numbers.</sub>
 
 </div>
