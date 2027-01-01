@@ -1,11 +1,11 @@
 {
   "sample": false,
   "year": 2027,
-  "year_total": 1,
+  "year_total": 2,
   "year_days": [
     {
       "date": "2027-01-01",
-      "count": 1
+      "count": 2
     }
   ],
   "recent_days": [
@@ -1467,7 +1467,7 @@
     },
     {
       "date": "2027-01-01",
-      "count": 1
+      "count": 2
     }
   ],
   "months": [
@@ -1517,7 +1517,7 @@
     },
     {
       "month": "Jan",
-      "count": 1
+      "count": 2
     }
   ],
   "current_streak": 1,
