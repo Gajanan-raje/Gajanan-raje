@@ -1,0 +1,6 @@
+# Generated local preview files and screenshots (uploaded as CI artifact instead)
+preview/
+
+# Python bytecode cache
+__pycache__/
+*.py[cod]

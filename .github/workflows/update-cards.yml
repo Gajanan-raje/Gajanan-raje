@@ -4,8 +4,8 @@ on:
     - cron: "17 0 * * *"
   workflow_dispatch:
   push:
-    branches: [main, feature/animated-paper-cards]
-    paths: ["README.md","scripts/**","data/**",".github/workflows/update-cards.yml"]
+    branches: [main]
+    paths: ["README.md", "scripts/**", "data/**", ".github/workflows/update-cards.yml"]
 permissions:
   contents: write
 concurrency:
@@ -15,19 +15,19 @@ jobs:
   render:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: Install system fonts
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-dejavu-core
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - name: Install renderer and Chromium
         run: |
-          python -m pip install --upgrade pip fonttools brotli playwright
+          python -m pip install fonttools==4.69.1 brotli==1.2.1 playwright==1.65.2
           python -m playwright install --with-deps chromium
       - name: Fetch GitHub data
         env:
@@ -43,12 +43,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/ cards/ README.md preview/
+          git add data/ cards/ README.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh profile cards and contribution data"
             git push
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: profile-card-preview
