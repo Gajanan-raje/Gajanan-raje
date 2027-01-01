@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "AURA v3 Editorial Data Analyst Design System",
+  "version": "3.0.0",
+  "description": "Single source of truth for AURA v3 — mature editorial/enterprise Data Analytics identity using the 60/30/10 rule, locked font pairing, strict 8-point spacing grid, consistent radii, shadows, and icon sizing.",
+  "color": {
+    "rule_60_base": {
+      "bg_canvas": "#F7F5F0",
+      "bg_surface": "#FFFFFF",
+      "bg_subtle": "#EFECE5",
+      "usage": "60% — warm alabaster paper foundation, report card surfaces, and recessed chart wells"
+    },
+    "rule_30_ink_structure": {
+      "ink_primary": "#1C2120",
+      "ink_secondary": "#4A5452",
+      "ink_tertiary": "#6E7875",
+      "border_rule": "#DDD9CF",
+      "border_strong": "#C5BFB2",
+      "usage": "30% — deep graphite typography, slate metadata, and crisp hairline rules"
+    },
+    "rule_10_accent": {
+      "accent_primary": "#0F5C5C",
+      "accent_mid": "#1E7E7C",
+      "accent_light": "#5CA3A0",
+      "accent_soft": "#DCE9E7",
+      "accent_highlight": "#C27A2C",
+      "accent_highlight_soft": "#F6E9D8",
+      "usage": "10% — deep spruce teal analytical accent and restrained warm ochre peak highlight"
+    },
+    "heatmap_scale": [
+      "#E8E4DA",
+      "#B8D6D3",
+      "#5CA3A0",
+      "#1E7E7C",
+      "#0F5C5C"
+    ]
+  },
+  "typography": {
+    "display_family": "DejaVu Serif",
+    "display_stack": "S,Georgia,'Times New Roman',serif",
+    "body_family": "DejaVu Sans",
+    "body_stack": "B,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
+    "mono_family": "DejaVu Sans Mono",
+    "mono_stack": "M,ui-monospace,SFMono-Regular,monospace",
+    "scale_px": {
+      "micro": 9,
+      "caption": 10,
+      "label": 11,
+      "body": 12.5,
+      "lead": 15,
+      "card_title": 16,
+      "section_title": 24,
+      "hero_display": 56
+    },
+    "weights": {
+      "regular": 400,
+      "semibold": 600,
+      "bold": 700
+    },
+    "letter_spacing": {
+      "eyebrow": "1.6",
+      "badge": "0.8",
+      "tight": "-0.015em"
+    }
+  },
+  "spacing_8pt_px": {
+    "1": 8,
+    "2": 16,
+    "3": 24,
+    "4": 32,
+    "5": 40,
+    "6": 48,
+    "7": 56,
+    "8": 64
+  },
+  "radius_px": {
+    "none": 0,
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16
+  },
+  "icon_sizes_px": {
+    "inline": 20,
+    "toolkit": 28,
+    "skill_tile": 36,
+    "connect": 40
+  },
+  "border": {
+    "hairline_width": 1,
+    "accent_rule_width": 2,
+    "top_bar_height": 3
+  },
+  "shadow": {
+    "card_opacity": 0.04,
+    "portrait_opacity": 0.1
+  },
+  "brand_icons_exception": "Authentic technology and AI brand marks preserve their official recognizable brand colours."
+}

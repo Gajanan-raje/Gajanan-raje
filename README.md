@@ -1,208 +1,167 @@
 <div align="center">
 
-<img src="cards/hero.svg" width="900" alt="Gajanan Raje — animated ASCII portrait derived from real photograph inside a frosted glass frame." />
+<img src="cards/v3-hero.svg" width="900" alt="Gajanan Raje — Aspiring Data Analyst specializing in Python, SQL, Power BI, and Applied AI, with natural studio portrait." />
 
 <br />
 
 <sub>
-<a href="#02--about-me"><strong>About</strong></a> &nbsp;·&nbsp;
-<a href="#03--what-i-do"><strong>What I Do</strong></a> &nbsp;·&nbsp;
-<a href="#04--tech-stack"><strong>Tech Stack</strong></a> &nbsp;·&nbsp;
-<a href="#06--my-toolkit"><strong>Toolkit</strong></a> &nbsp;·&nbsp;
-<a href="#07--featured-projects"><strong>Projects</strong></a> &nbsp;·&nbsp;
-<a href="#08--from-idea-to-production"><strong>Workflow</strong></a> &nbsp;·&nbsp;
-<a href="#09--3d-developer-city"><strong>City</strong></a> &nbsp;·&nbsp;
-<a href="#10--github-activity--contribution-snake"><strong>Activity</strong></a> &nbsp;·&nbsp;
-<a href="#11--connect"><strong>Connect</strong></a>
+<a href="#about-me"><strong>About</strong></a> &nbsp;·&nbsp;
+<a href="#core-analytics-expertise"><strong>Expertise</strong></a> &nbsp;·&nbsp;
+<a href="#technical-skills"><strong>Skills</strong></a> &nbsp;·&nbsp;
+<a href="#ai-tools"><strong>AI Tools</strong></a> &nbsp;·&nbsp;
+<a href="#featured-data-projects"><strong>Projects</strong></a> &nbsp;·&nbsp;
+<a href="#analytics-workflow"><strong>Workflow</strong></a> &nbsp;·&nbsp;
+<a href="#contributing-activity"><strong>Activity</strong></a> &nbsp;·&nbsp;
+<a href="#connect"><strong>Connect</strong></a>
 </sub>
 
 </div>
 
-<p align="center"><img src="cards/divider.svg" width="900" alt="" /></p>
+<p align="center"><img src="cards/v3-divider.svg" width="900" alt="" /></p>
 
-## 02 / About Me
+## About Me
 
-I am **Gajanan Raje**, a TYBCA student focused on turning raw datasets into clear, honest insights using **Python**, **SQL**, **Pandas**, **Power BI**, and **Excel** — while exploring practical AI workflows and building clean web interfaces in public.
+I am **Gajanan Raje**, a TYBCA student at **MGM's College of Computer Science & IT, Nanded**. My primary focus is **Data Analytics** — cleaning datasets, running exploratory data analysis, writing SQL queries, and building clear visualizations that answer real business questions. My secondary interest is **Applied AI**, exploring practical AI workflows that support analysis without replacing statistical rigor.
 
 ---
 
-## 03 / What I Do
+## Core Analytics Expertise
 
 <div align="center">
 
-<img src="cards/mod-analyze.svg" width="24%" alt="ANALYZE: SQL, Pandas and EDA" />
-<img src="cards/mod-ai.svg" width="24%" alt="EXPLORE AI: Applied AI Workflows" />
-<img src="cards/mod-build.svg" width="24%" alt="BUILD: Python Tools and Web" />
-<img src="cards/mod-visualize.svg" width="24%" alt="VISUALIZE: Power BI and Charts" />
+<img src="cards/v3-pillars.svg" width="900" alt="Four core focus areas: Data Analytics, Technical Toolkit, 16 Public Repositories (6 featured), and Applied AI Interests." />
 
 </div>
 
 ---
 
-## 04 / Tech Stack
+## Technical Skills
 
 <div align="center">
 
-<img src="cards/skills-iso.svg" width="900" alt="Floating 3D isometric technology platforms for Python, Pandas, NumPy, SQL, Excel, Power BI, Matplotlib, Seaborn, Git, GitHub, HTML, and CSS." />
+<img src="cards/v3-skills.svg" width="900" alt="Official brand logos for Python, SQL, Pandas, NumPy, Excel, Power BI, Matplotlib, Seaborn, Jupyter, Git, and GitHub." />
 
 </div>
 
 ---
 
-## 05 / AI Tools Universe
+## AI Tools
+
+<sub>The three AI tools I actually use in my learning and project workflows.</sub>
 
 <div align="center">
-
-<img src="cards/ai-tools.svg" width="900" alt="Floating isometric AI tools platform featuring ChatGPT, Claude, Gemini, and Google Antigravity." />
-
-</div>
-
----
-
-## 06 / My Toolkit
 
 <table>
   <tr>
-    <th align="left">Category</th>
-    <th align="left">Tools &amp; Technologies</th>
-  </tr>
-  <tr>
-    <td><strong>Programming</strong></td>
-    <td>
-      <img src="assets/icons/python.svg" width="22" height="22" align="absmiddle" alt="Python" /> Python &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/sql.svg" width="22" height="22" align="absmiddle" alt="SQL" /> SQL
+    <td align="center" width="290" valign="top">
+      <a href="https://chatgpt.com/"><img src="assets/icons/chatgpt.svg" width="44" height="44" alt="ChatGPT / OpenAI" /></a><br />
+      <a href="https://chatgpt.com/"><strong>ChatGPT / OpenAI</strong></a><br />
+      <sub>Understanding data analytics concepts, practicing SQL &amp; Python logic, and drafting clear project notes.</sub>
     </td>
-  </tr>
-  <tr>
-    <td><strong>Data Analytics</strong></td>
-    <td>
-      <img src="assets/icons/pandas.svg" width="22" height="22" align="absmiddle" alt="Pandas" /> Pandas &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/numpy.svg" width="22" height="22" align="absmiddle" alt="NumPy" /> NumPy
+    <td align="center" width="290" valign="top">
+      <a href="https://claude.ai/"><img src="assets/icons/claude.svg" width="44" height="44" alt="Claude" /></a><br />
+      <a href="https://claude.ai/"><strong>Claude</strong></a><br />
+      <sub>Code review, debugging analysis scripts, and refining technical documentation for readability.</sub>
     </td>
-  </tr>
-  <tr>
-    <td><strong>BI &amp; Visualization</strong></td>
-    <td>
-      <img src="assets/icons/powerbi.svg" width="22" height="22" align="absmiddle" alt="Power BI" /> Power BI &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/excel.svg" width="22" height="22" align="absmiddle" alt="Excel" /> Excel &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/matplotlib.svg" width="22" height="22" align="absmiddle" alt="Matplotlib" /> Matplotlib &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/seaborn.svg" width="22" height="22" align="absmiddle" alt="Seaborn" /> Seaborn
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Web Development</strong></td>
-    <td>
-      <img src="assets/icons/html5.svg" width="22" height="22" align="absmiddle" alt="HTML" /> HTML &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/css3.svg" width="22" height="22" align="absmiddle" alt="CSS" /> CSS
-    </td>
-  </tr>
-  <tr>
-    <td><strong>AI Tools</strong></td>
-    <td>
-      <img src="assets/icons/chatgpt.svg" width="22" height="22" align="absmiddle" alt="ChatGPT" /> ChatGPT &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/claude.svg" width="22" height="22" align="absmiddle" alt="Claude" /> Claude &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/gemini.svg" width="22" height="22" align="absmiddle" alt="Gemini" /> Gemini &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/antigravity.svg" width="22" height="22" align="absmiddle" alt="Google Antigravity" /> Google Antigravity
-    </td>
-  </tr>
-  <tr>
-    <td><strong>Developer Tools</strong></td>
-    <td>
-      <img src="assets/icons/git.svg" width="22" height="22" align="absmiddle" alt="Git" /> Git &nbsp;&nbsp;&nbsp;
-      <img src="assets/icons/github.svg" width="22" height="22" align="absmiddle" alt="GitHub" /> GitHub
+    <td align="center" width="290" valign="top">
+      <a href="https://antigravity.google/"><img src="assets/icons/antigravity.svg" width="44" height="44" alt="Google Antigravity" /></a><br />
+      <a href="https://antigravity.google/"><strong>Google Antigravity</strong></a><br />
+      <sub>Agentic coding workflows used to build, validate, and maintain this GitHub profile README.</sub>
     </td>
   </tr>
 </table>
 
+</div>
+
 ---
 
-## 07 / Featured Projects
+## Featured Data Projects
+
+<sub>Showing **6 selected featured projects** out of **16 public repositories**.</sub>
 
 <div align="center">
 
 <!-- GENERATED_REPO_CARDS_START -->
-<a href="https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis"><img src="cards/repo-1.svg" width="49%" alt="Seasonal-Agriculture-Performance-Analysis repository card"/></a>
-<a href="https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis"><img src="cards/repo-2.svg" width="49%" alt="BharatCares-Supermarket-Sales-Analysis repository card"/></a>
-<a href="https://github.com/Gajanan-raje/InternNova-week4-EDA"><img src="cards/repo-3.svg" width="49%" alt="InternNova-week4-EDA repository card"/></a>
-<a href="https://github.com/Gajanan-raje/Internnova_Week_2_numpy_pandas"><img src="cards/repo-4.svg" width="49%" alt="Internnova_Week_2_numpy_pandas repository card"/></a>
-<a href="https://github.com/Gajanan-raje/internnova_week_3_sql_excel_assignment"><img src="cards/repo-5.svg" width="49%" alt="internnova_week_3_sql_excel_assignment repository card"/></a>
-<a href="https://github.com/Gajanan-raje/week-1-Python-Fundamentals-Assignment"><img src="cards/repo-6.svg" width="49%" alt="week-1-Python-Fundamentals-Assignment repository card"/></a>
+<a href="https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis"><img src="cards/v3-repo-1.svg" width="49%" alt="Seasonal-Agriculture-Performance-Analysis project card"/></a>
+<a href="https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis"><img src="cards/v3-repo-2.svg" width="49%" alt="BharatCares-Supermarket-Sales-Analysis project card"/></a>
+<a href="https://github.com/Gajanan-raje/InternNova-week4-EDA"><img src="cards/v3-repo-3.svg" width="49%" alt="InternNova-week4-EDA project card"/></a>
+<a href="https://github.com/Gajanan-raje/Internnova_Week_2_numpy_pandas"><img src="cards/v3-repo-4.svg" width="49%" alt="Internnova_Week_2_numpy_pandas project card"/></a>
+<a href="https://github.com/Gajanan-raje/internnova_week_3_sql_excel_assignment"><img src="cards/v3-repo-5.svg" width="49%" alt="internnova_week_3_sql_excel_assignment project card"/></a>
+<a href="https://github.com/Gajanan-raje/week-1-Python-Fundamentals-Assignment"><img src="cards/v3-repo-6.svg" width="49%" alt="week-1-Python-Fundamentals-Assignment project card"/></a>
 <!-- GENERATED_REPO_CARDS_END -->
 
 <br />
 
-<sub><a href="https://github.com/Gajanan-raje?tab=repositories"><strong>Explore all public repositories →</strong></a></sub>
+<sub><a href="https://github.com/Gajanan-raje?tab=repositories"><strong>View all 16 public repositories →</strong></a></sub>
 
 </div>
 
-<p align="center"><img src="cards/divider.svg" width="900" alt="" /></p>
+<p align="center"><img src="cards/v3-divider.svg" width="900" alt="" /></p>
 
-## 08 / From Idea to Production
-
-<div align="center">
-
-<img src="cards/workflow.svg" width="900" alt="Animated workflow: IDEA to RESEARCH to DATA / DESIGN to BUILD to TEST to VISUALIZE to SHARE." />
-
-</div>
-
----
-
-## 09 / 3D Developer City
+## Analytics Workflow
 
 <div align="center">
 
-<img src="cards/developer-city.svg" width="900" alt="Original isometric 3D Developer City at night representing Data Analytics, AI Exploration, Python Dev, Web Dev, and Projects." />
-
-<sub>
-<a href="https://github.com/Gajanan-raje/Seasonal-Agriculture-Performance-Analysis">Data Analytics</a> &nbsp;·&nbsp;
-<a href="https://github.com/Gajanan-raje/InternNova-week4-EDA">EDA</a> &nbsp;·&nbsp;
-<a href="https://github.com/Gajanan-raje/week-1-Python-Fundamentals-Assignment">Python Dev</a> &nbsp;·&nbsp;
-<a href="https://github.com/Gajanan-raje/BharatCares-Supermarket-Sales-Analysis">Sales Analysis</a> &nbsp;·&nbsp;
-<a href="https://github.com/Gajanan-raje?tab=repositories">All Projects</a>
-</sub>
-
-</div>
-
-<p align="center"><img src="cards/divider.svg" width="900" alt="" /></p>
-
-## 10 / GitHub Activity & Contribution Snake
-
-<sub>Real contribution data fetched daily from the GitHub GraphQL API. Rolling 12-month totals appear alongside year-to-date counts.</sub>
-
-<div align="center">
-
-<img src="cards/snake.svg" width="900" alt="Animated contribution snake traversing the real rolling 12-month GitHub contribution grid." />
-
-<br />
-
-<img src="cards/contributions.svg" width="900" alt="Rolling 12-month GitHub contribution graph." />
-
-<br />
-
-<img src="cards/monthly.svg" width="900" alt="Monthly GitHub activity bar chart with current streak, longest streak, active days, and busiest date." />
+<img src="cards/v3-workflow.svg" width="900" alt="Data analytics workflow: Business Question to Data Collection to Data Cleaning to EDA and Statistics to SQL Analysis to Visualization to Insights and Reporting." />
 
 </div>
 
 ---
 
-## 11 / Connect
+## Learning &amp; Applied AI Interests
+
+I am strengthening my foundation in **SQL query optimization**, **statistical hypothesis testing**, **Power BI data modeling**, and **practical AI-assisted data exploration** — documenting coursework and projects publicly as I learn.
 
 <div align="center">
 
-<img src="assets/icons/gmail.svg" width="44" height="44" align="absmiddle" alt="Gmail (public email link coming soon)" />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/gajanan-raje/"><img src="assets/icons/linkedin.svg" width="44" height="44" align="absmiddle" alt="LinkedIn — gajanan-raje" /></a>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<a href="https://github.com/Gajanan-raje"><img src="assets/icons/github.svg" width="44" height="44" align="absmiddle" alt="GitHub — Gajanan-raje" /></a>
+<img src="cards/v3-city.svg" width="900" alt="Daylight architectural visualization representing core analytics focus areas: Data Analysis, Agriculture and Retail, EDA and Statistics, SQL and BI, and Applied AI." />
+
+</div>
+
+<p align="center"><img src="cards/v3-divider.svg" width="900" alt="" /></p>
+
+## Contributing Activity
+
+<sub>Last fetched from the GitHub GraphQL API by GitHub Actions (`2026-01-02` to `2027-01-01`, commit `9ff48f8`). Existing verified data is preserved when live API credentials are unavailable.</sub>
+
+<div align="center">
+
+<img src="cards/v3-monthly.svg" width="900" alt="Monthly GitHub activity bar chart highlighting the peak month with real contribution counts." />
 
 <br />
 
-<sub>Gmail (public link coming soon) &nbsp;&nbsp;·&nbsp;&nbsp; <a href="https://www.linkedin.com/in/gajanan-raje/">LinkedIn</a> &nbsp;&nbsp;·&nbsp;&nbsp; <a href="https://github.com/Gajanan-raje">GitHub</a></sub>
+<img src="cards/v3-dashboard.svg" width="900" alt="GitHub Activity Summary: 214 rolling 12-month contributions, 2 year-to-date, 17 active days, 1-day current streak (longest 2 days), busiest day 2026-09-05 (45)." />
 
-<br /><br />
+<br />
 
-<img src="cards/footer-web.svg" width="900" alt="Gajanan Raje — animated connected network web linking Python, SQL, Pandas, Power BI, AI Tools, Projects, Web, GitHub, and LinkedIn." />
+<img src="cards/v3-contributions.svg" width="900" alt="Rolling 12-month square-cell GitHub contribution graph showing 214 contributions (2027 YTD: 2)." />
 
-<sub>Metrics refresh automatically via GitHub Actions. If GitHub API data is unavailable, cards show <strong>SAMPLE DATA</strong> rather than fabricated numbers.</sub>
+</div>
+
+---
+
+## Connect
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center" width="220">
+      <a href="https://github.com/Gajanan-raje"><img src="assets/icons/github.svg" width="44" height="44" alt="GitHub" /></a><br />
+      <a href="https://github.com/Gajanan-raje"><strong>GitHub</strong></a><br />
+      <sub>github.com/Gajanan-raje</sub>
+    </td>
+    <td align="center" width="220">
+      <a href="https://www.linkedin.com/in/gajanan-raje/"><img src="assets/icons/linkedin.svg" width="44" height="44" alt="LinkedIn" /></a><br />
+      <a href="https://www.linkedin.com/in/gajanan-raje/"><strong>LinkedIn</strong></a><br />
+      <sub>linkedin.com/in/gajanan-raje</sub>
+    </td>
+    <td align="center" width="220">
+      <a href="mailto:rajegajanan5@gmail.com"><img src="assets/icons/gmail.svg" width="44" height="44" alt="Gmail" /></a><br />
+      <a href="mailto:rajegajanan5@gmail.com"><strong>Gmail</strong></a><br />
+      <sub>rajegajanan5@gmail.com</sub>
+    </td>
+  </tr>
+</table>
 
 </div>
