@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Render FORMA — Human-Crafted Developer Portfolio SVG cards for GitHub README.
+"""Render AURA — Apple-Inspired Liquid Glass SVG portfolio cards.
 
 Color system:
-  Warm Ivory       #F4F0E8
-  Charcoal         #202522
-  Forest Green     #315B4C
-  Muted Sage       #A8B9A5
-  Burnt Terracotta #C47758
+  Midnight Blue   #090F1E / #111B36
+  Ivory           #F4F1EA
+  Soft Slate      #B6C2DA
+  Electric Blue   #4F8BFF
+  Subtle Violet   #9B87F5
 
 Reads real metrics from data/contributions.json and data/repos.json.
-Produces GitHub-safe SVGs (no <script>, no external hrefs, reduced-motion support,
-frame-0 visibility even when embedded in <img> tags).
+Embeds the user's real portrait photo from assets/portrait.jpg as a data URI
+(no external hrefs, no generated portrait, GitHub-safe XML).
 """
 import base64
 import html
@@ -25,21 +25,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 CARDS_DIR = ROOT / "cards"
+ASSETS_DIR = ROOT / "assets"
 PREVIEW_DIR = ROOT / "preview"
 
-# FORMA Palette
-IVORY = "#F4F0E8"
-IVORY_DEEP = "#EAE4D8"
-CHARCOAL = "#202522"
-FOREST = "#315B4C"
-FOREST_DEEP = "#1D3B30"
-SAGE = "#A8B9A5"
-SAGE_DARK = "#5E7560"
-SAGE_LIGHT = "#D5DFD2"
-TERRACOTTA = "#C47758"
-MUTED = "#5A605B"
-RULE = "#D6CFC1"
-EMPTY_CELL = "#E5DFD3"
+# AURA Liquid Glass Palette
+MIDNIGHT = "#090F1E"
+MIDNIGHT_LIGHT = "#111B36"
+IVORY = "#F4F1EA"
+SLATE = "#B6C2DA"
+MUTED = "#7F8EA9"
+BLUE = "#4F8BFF"
+VIOLET = "#9B87F5"
+EMPTY_CELL = "#18233E"
+GLASS_STROKE = "#FFFFFF"
 
 STATIC = os.getenv("STATIC") == "1"
 
@@ -53,6 +51,15 @@ def load_json(path, default):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError, TypeError):
         return default
+
+
+def load_portrait_data_uri():
+    for name in ("portrait.jpg", "portrait.jpeg", "portrait.png"):
+        p = ASSETS_DIR / name
+        if p.exists():
+            mime = "image/png" if p.suffix.lower() == ".png" else "image/jpeg"
+            return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+    return None
 
 
 def wrap_text(text, max_chars, max_lines=3):
@@ -184,35 +191,60 @@ def style_block(fonts, font_keys=("serif", "sans", "mono")):
         rules.append(f"{cls}{{font-family:{stack}}}")
     if not STATIC:
         rules += [
-            "@keyframes breathe{0%,100%{opacity:1}50%{opacity:.6}}",
+            "@keyframes breathe{0%,100%{opacity:1}50%{opacity:.55}}",
             "@keyframes nudge{0%,80%,100%{transform:translateX(0)}88%{transform:translateX(3px)}94%{transform:translateX(0)}}",
             "@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
         ]
     return "".join(rules)
 
 
-def svg_open(w, h, fonts=None, bg=IVORY, radius=0, title=None, decorative=False, font_keys=("serif", "sans", "mono")):
-    rx = f' rx="{radius}"' if radius else ""
+def svg_open(w, h, fonts=None, title=None, decorative=False, font_keys=("serif", "sans", "mono")):
     if decorative:
         a11y = ' aria-hidden="true"'
         title_el = ""
     else:
         a11y = ' role="img" aria-labelledby="svg-title"'
-        title_el = f'<title id="svg-title">{esc(title or "Profile card")}</title>'
+        title_el = f'<title id="svg-title">{esc(title or "AURA profile card")}</title>'
     style_el = f"<style><![CDATA[{style_block(fonts, font_keys)}]]></style>" if (font_keys and fonts) else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"{a11y}>'
         f"{title_el}"
         f"{style_el}"
-        f'<rect width="{w}" height="{h}"{rx} fill="{bg}"/>'
     )
 
 
-def sample_badge(sample, x=748, y=14):
+def glass_defs(prefix="g"):
+    return (
+        f'<linearGradient id="{prefix}Bg" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0%" stop-color="{MIDNIGHT}"/>'
+        f'<stop offset="55%" stop-color="{MIDNIGHT_LIGHT}"/>'
+        '<stop offset="100%" stop-color="#0C1428"/>'
+        '</linearGradient>'
+        f'<radialGradient id="{prefix}OrbBlue" cx="18%" cy="18%" r="58%">'
+        f'<stop offset="0%" stop-color="{BLUE}" stop-opacity="0.26"/>'
+        f'<stop offset="100%" stop-color="{BLUE}" stop-opacity="0"/>'
+        '</radialGradient>'
+        f'<radialGradient id="{prefix}OrbViolet" cx="84%" cy="82%" r="54%">'
+        f'<stop offset="0%" stop-color="{VIOLET}" stop-opacity="0.22"/>'
+        f'<stop offset="100%" stop-color="{VIOLET}" stop-opacity="0"/>'
+        '</radialGradient>'
+        f'<linearGradient id="{prefix}Rim" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0%" stop-color="{GLASS_STROKE}" stop-opacity="0.34"/>'
+        f'<stop offset="50%" stop-color="{BLUE}" stop-opacity="0.16"/>'
+        f'<stop offset="100%" stop-color="{VIOLET}" stop-opacity="0.24"/>'
+        '</linearGradient>'
+        f'<linearGradient id="{prefix}Accent" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{BLUE}"/>'
+        f'<stop offset="100%" stop-color="{VIOLET}"/>'
+        '</linearGradient>'
+    )
+
+
+def sample_badge(sample, x=746, y=14):
     if not sample:
         return ""
     return (
-        f'<rect x="{x}" y="{y}" width="128" height="22" rx="11" fill="{TERRACOTTA}"/>'
+        f'<rect x="{x}" y="{y}" width="128" height="22" rx="11" fill="#3B2340" stroke="{VIOLET}" stroke-opacity="0.6"/>'
         f'<text x="{x + 64}" y="{y + 15}" text-anchor="middle" class="m" font-size="10" fill="{IVORY}">SAMPLE DATA</text>'
     )
 
@@ -246,126 +278,166 @@ def detect_repo_techs(repo_data):
 
 
 def mini_tech_icon(key, x, y):
-    """Draw a restrained 14x14 vector logo mark at (x, y) inside project cards."""
+    """High-contrast 14x14 vector logo mark tuned for Midnight Liquid Glass."""
     paths = {
         "python": (
-            '<path fill="#3776AB" d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v1.9h4v.6H6.5S3 5.9 3 10.1s3 4 3 4h1.8v-2s-.1-3 3-3h5.1s2.9.1 2.9-2.8V4.8S19.2 2 11.9 2z"/>'
-            '<path fill="#D4A63A" d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-1.9h-4v-.6h5.6S21 18.1 21 13.9s-3-4-3-4h-1.8v2s.1 3-3 3H8.1s-2.9-.1-2.9 2.8v1.5S4.8 22 12.1 22z"/>'
+            '<path fill="#5C9CE6" d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v1.9h4v.6H6.5S3 5.9 3 10.1s3 4 3 4h1.8v-2s-.1-3 3-3h5.1s2.9.1 2.9-2.8V4.8S19.2 2 11.9 2z"/>'
+            '<path fill="#F3C84B" d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-1.9h-4v-.6h5.6S21 18.1 21 13.9s-3-4-3-4h-1.8v2s.1 3-3 3H8.1s-2.9-.1-2.9 2.8v1.5S4.8 22 12.1 22z"/>'
         ),
         "sql": (
-            f'<ellipse cx="12" cy="6" rx="7.5" ry="3" fill="none" stroke="{FOREST}" stroke-width="2"/>'
-            f'<path fill="none" stroke="{FOREST}" stroke-width="2" d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/>'
-            f'<path fill="none" stroke="{FOREST}" stroke-width="2" d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>'
+            f'<ellipse cx="12" cy="6" rx="7.5" ry="3" fill="none" stroke="{BLUE}" stroke-width="2"/>'
+            f'<path fill="none" stroke="{BLUE}" stroke-width="2" d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/>'
+            f'<path fill="none" stroke="{VIOLET}" stroke-width="2" d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>'
         ),
         "pandas": (
-            '<rect x="5" y="3" width="3" height="6" rx="1" fill="#150458"/>'
-            '<rect x="5" y="10.5" width="3" height="3" rx="0.8" fill="#D4A63A"/>'
-            '<rect x="5" y="15" width="3" height="6" rx="1" fill="#150458"/>'
-            '<rect x="10.5" y="2" width="3" height="14" rx="1" fill="#150458"/>'
-            '<rect x="16" y="3" width="3" height="6" rx="1" fill="#150458"/>'
-            f'<rect x="16" y="10.5" width="3" height="3" rx="0.8" fill="{TERRACOTTA}"/>'
-            '<rect x="16" y="15" width="3" height="6" rx="1" fill="#150458"/>'
+            '<rect x="5" y="3" width="3" height="6" rx="1" fill="#E6ECFF"/>'
+            '<rect x="5" y="10.5" width="3" height="3" rx="0.8" fill="#F3C84B"/>'
+            '<rect x="5" y="15" width="3" height="6" rx="1" fill="#E6ECFF"/>'
+            '<rect x="10.5" y="2" width="3" height="14" rx="1" fill="#E6ECFF"/>'
+            '<rect x="16" y="3" width="3" height="6" rx="1" fill="#E6ECFF"/>'
+            f'<rect x="16" y="10.5" width="3" height="3" rx="0.8" fill="{VIOLET}"/>'
+            '<rect x="16" y="15" width="3" height="6" rx="1" fill="#E6ECFF"/>'
         ),
         "numpy": (
-            '<path fill="#4D77CF" d="M12 2L3.5 6.8v10.4L12 22l8.5-4.8V6.8L12 2z"/>'
-            '<path fill="#4DABCF" d="M12 10.6L6.8 7.6 12 4.5l5.2 3.1-5.2 3z"/>'
+            '<path fill="#5B8EFF" d="M12 2L3.5 6.8v10.4L12 22l8.5-4.8V6.8L12 2z"/>'
+            '<path fill="#7AC8FF" d="M12 10.6L6.8 7.6 12 4.5l5.2 3.1-5.2 3z"/>'
         ),
         "excel": (
-            '<rect x="3" y="4" width="18" height="16" rx="2" fill="#217346"/>'
+            '<rect x="3" y="4" width="18" height="16" rx="2" fill="#2E9D60"/>'
             f'<path fill="none" stroke="{IVORY}" stroke-width="2.2" stroke-linecap="round" d="M7.5 8.5l5 7M12.5 8.5l-5 7"/>'
         ),
         "matplotlib": (
-            f'<circle cx="12" cy="12" r="9" fill="{IVORY}" stroke="{FOREST}" stroke-width="1.8"/>'
-            f'<path fill="{TERRACOTTA}" d="M12 12L12 4.5A7.5 7.5 0 0 1 18.8 8.8Z"/>'
-            f'<path fill="{FOREST}" d="M12 12L18.8 8.8A7.5 7.5 0 0 1 15.5 18.6Z"/>'
-            f'<path fill="{SAGE}" d="M12 12L15.5 18.6A7.5 7.5 0 0 1 5.2 14.5Z"/>'
+            f'<circle cx="12" cy="12" r="9" fill="#18233E" stroke="{SLATE}" stroke-width="1.6"/>'
+            f'<path fill="{VIOLET}" d="M12 12L12 4.5A7.5 7.5 0 0 1 18.8 8.8Z"/>'
+            f'<path fill="{BLUE}" d="M12 12L18.8 8.8A7.5 7.5 0 0 1 15.5 18.6Z"/>'
+            '<path fill="#7AC8FF" d="M12 12L15.5 18.6A7.5 7.5 0 0 1 5.2 14.5Z"/>'
         ),
         "seaborn": (
-            '<path fill="#4C72B0" fill-opacity="0.35" stroke="#4C72B0" stroke-width="1.8" d="M3 17c2.5-6 5-9 9-9s6.5 3 9 9Z"/>'
-            f'<path fill="none" stroke="{TERRACOTTA}" stroke-width="1.8" d="M3 18c2-3.5 4.5-6 8.5-6s6 2.5 9.5 6"/>'
+            '<path fill="#4F8BFF" fill-opacity="0.38" stroke="#6CA4FF" stroke-width="1.8" d="M3 17c2.5-6 5-9 9-9s6.5 3 9 9Z"/>'
+            f'<path fill="none" stroke="{VIOLET}" stroke-width="1.8" d="M3 18c2-3.5 4.5-6 8.5-6s6 2.5 9.5 6"/>'
         ),
         "powerbi": (
-            '<rect x="4" y="12.5" width="4.2" height="8.5" rx="1" fill="#B88B1D"/>'
-            '<rect x="9.9" y="8" width="4.2" height="13" rx="1" fill="#D4A63A"/>'
-            '<rect x="15.8" y="3" width="4.2" height="18" rx="1" fill="#E8C252"/>'
+            '<rect x="4" y="12.5" width="4.2" height="8.5" rx="1" fill="#C99B24"/>'
+            '<rect x="9.9" y="8" width="4.2" height="13" rx="1" fill="#E6BC41"/>'
+            '<rect x="15.8" y="3" width="4.2" height="18" rx="1" fill="#F7D86B"/>'
         ),
     }
     body = paths.get(key)
     if not body:
         return ""
-    return f'<g transform="translate({x},{y}) scale(0.62)">{body}</g>'
+    return f'<g transform="translate({x},{y}) scale(0.66)">{body}</g>'
 
 
 def render_hero(contrib, repos, fonts):
-    """Two-column FORMA editorial hero with subtle frosted glass and portrait-ready placeholder."""
+    """AURA Apple-inspired Liquid Glass hero with real embedded portrait photo."""
     year = contrib.get("year", date.today().year)
     recent_total = get_recent_total(contrib)
     pub_repos = int(repos.get("public_repos", 0))
+    portrait_uri = load_portrait_data_uri()
     title = (
-        f"Gajanan Harinarayan Raje — TYBCA student focused on data analytics, "
+        f"Gajanan Harinarayan Raje — AURA Portfolio. TYBCA student focused on data analytics, "
         f"business intelligence, and web development ({pub_repos} public repos, {recent_total} contributions in last 12 months)"
     )
-    dot_anim = "" if STATIC else ' style="animation:breathe 3.4s ease-in-out infinite"'
+    dot_anim = "" if STATIC else ' style="animation:breathe 3.2s ease-in-out infinite"'
 
     out = [
-        svg_open(900, 392, fonts, title=title, font_keys=("serif", "sans", "mono")),
-        '<defs>'
-        '<pattern id="paperDots" width="18" height="18" patternUnits="userSpaceOnUse">'
-        f'<circle cx="2" cy="2" r="0.8" fill="{SAGE}" fill-opacity="0.32"/>'
-        '</pattern>'
-        f'<linearGradient id="portraitWash" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0%" stop-color="{SAGE_LIGHT}" stop-opacity="0.85"/>'
-        f'<stop offset="55%" stop-color="{IVORY_DEEP}" stop-opacity="0.9"/>'
-        f'<stop offset="100%" stop-color="{TERRACOTTA}" stop-opacity="0.22"/>'
-        '</linearGradient>'
-        '</defs>',
-        # Outer warm ivory sheet & subtle dot paper texture
-        f'<rect x="1" y="1" width="898" height="390" rx="16" fill="{IVORY}" stroke="{RULE}" stroke-width="1.2"/>',
-        '<rect x="2" y="2" width="896" height="388" rx="15" fill="url(#paperDots)"/>',
-        # Top editorial hairline accent (Forest Green + Terracotta + Sage)
-        f'<line x1="44" y1="30" x2="544" y2="30" stroke="{RULE}" stroke-width="1"/>',
-        f'<circle cx="48" cy="54" r="3.5" fill="{TERRACOTTA}"{dot_anim}/>',
-        f'<text x="60" y="58" class="m" font-size="10.5" fill="{FOREST}" letter-spacing="1.2">FORMA  ·  PORTFOLIO  ·  {year}</text>',
-        # Left column: Serif name & restrained editorial hierarchy
-        f'<text x="44" y="128" class="s" font-size="52" fill="{CHARCOAL}">Gajanan</text>',
-        f'<text x="44" y="182" class="s" font-size="40" fill="{FOREST}">Harinarayan Raje</text>',
-        f'<rect x="46" y="200" width="56" height="3" rx="1.5" fill="{TERRACOTTA}"/>',
-        f'<rect x="108" y="200" width="22" height="3" rx="1.5" fill="{SAGE}"/>',
-        # Short human professional intro
-        f'<text x="46" y="236" class="b" font-size="15.5" fill="{CHARCOAL}">TYBCA student working with data, dashboards, and Python.</text>',
-        f'<text x="46" y="260" class="b" font-size="14" fill="{MUTED}">Turning raw datasets into clear, honest insights and</text>',
-        f'<text x="46" y="280" class="b" font-size="14" fill="{MUTED}">practical tools — built carefully and documented publicly.</text>',
-        # Frosted-glass metadata strip
-        f'<rect x="44" y="306" width="500" height="52" rx="10" fill="#FFFFFF" fill-opacity="0.54" stroke="{SAGE}" stroke-width="1"/>',
-        f'<text x="62" y="328" class="m" font-size="9.5" fill="{MUTED}">EDUCATION &amp; LOCATION</text>',
-        f'<text x="62" y="346" class="b" font-size="11.5" fill="{CHARCOAL}">MGM&#x27;s College of CS &amp; IT, Nanded  ·  SRTMUN  ·  2027</text>',
-        f'<line x1="426" y1="318" x2="426" y2="348" stroke="{RULE}" stroke-width="1"/>',
-        f'<text x="442" y="328" class="m" font-size="9.5" fill="{MUTED}">PUBLIC REPOS</text>',
-        f'<text x="442" y="347" class="s" font-size="15" fill="{FOREST}">{pub_repos}</text>',
-        # Right column: Portrait-ready editorial frame placeholder (NO invented face/photo!)
-        f'<rect x="578" y="30" width="278" height="328" rx="14" fill="url(#portraitWash)" stroke="{SAGE}" stroke-width="1.2"/>',
-        # Inner frosted-glass mat frame
-        '<rect x="596" y="48" width="242" height="248" rx="8" fill="#FFFFFF" fill-opacity="0.46" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.2"/>',
-        # Subtle editorial crop/registration marks
-        f'<path d="M590 62v-14h14M844 62v-14h-14M590 282v14h14M844 282v14h-14" fill="none" stroke="{FOREST}" stroke-opacity="0.55" stroke-width="1.2"/>',
-        # Abstract editorial painted shapes inside placeholder (NOT a face or person!)
-        f'<circle cx="717" cy="148" r="56" fill="{SAGE}" fill-opacity="0.28"/>',
-        f'<path d="M645 262 Q717 176 789 262 Z" fill="{TERRACOTTA}" fill-opacity="0.22"/>',
-        f'<path d="M666 262 Q717 204 768 262 Z" fill="{FOREST}" fill-opacity="0.22"/>',
-        f'<rect x="652" y="138" width="130" height="58" rx="8" fill="{IVORY}" fill-opacity="0.88" stroke="{RULE}" stroke-width="1"/>',
-        f'<text x="717" y="162" text-anchor="middle" class="m" font-size="10" fill="{FOREST}" letter-spacing="1.1">PORTRAIT FRAME</text>',
-        f'<text x="717" y="180" text-anchor="middle" class="b" font-size="10.5" fill="{MUTED}">Photo not yet supplied</text>',
-        # Caption under mat
-        f'<text x="717" y="320" text-anchor="middle" class="s" font-size="13.5" fill="{CHARCOAL}">Gajanan Raje</text>',
-        f'<text x="717" y="338" text-anchor="middle" class="m" font-size="9.5" fill="{MUTED}">REPLACE: assets/portrait.jpg</text>',
-        sample_badge(contrib.get("sample"), x=728, y=12),
+        svg_open(900, 404, fonts, title=title, font_keys=("serif", "sans", "mono")),
+        "<defs>",
+        glass_defs("h"),
+        f'<linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{IVORY}"/>'
+        f'<stop offset="55%" stop-color="#9CC0FF"/>'
+        f'<stop offset="100%" stop-color="{VIOLET}"/>'
+        '</linearGradient>',
+        # Subtle painted feathered edge vignette gradients blending portrait naturally
+        '<clipPath id="portraitClip"><rect x="578" y="34" width="276" height="336" rx="22"/></clipPath>',
+        '<linearGradient id="edgeLeft" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="#0B1326" stop-opacity="0.72"/>'
+        '<stop offset="32%" stop-color="#0B1326" stop-opacity="0"/>'
+        '</linearGradient>',
+        '<linearGradient id="edgeBottom" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="52%" stop-color="#0A1020" stop-opacity="0"/>'
+        '<stop offset="100%" stop-color="#0A1020" stop-opacity="0.86"/>'
+        '</linearGradient>',
+        '<linearGradient id="edgeTop" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{BLUE}" stop-opacity="0.22"/>'
+        '<stop offset="28%" stop-color="#0A1020" stop-opacity="0"/>'
+        '</linearGradient>',
+        '<linearGradient id="edgeRight" x1="1" y1="0" x2="0" y2="0">'
+        f'<stop offset="0%" stop-color="{VIOLET}" stop-opacity="0.28"/>'
+        '<stop offset="24%" stop-color="#0A1020" stop-opacity="0"/>'
+        '</linearGradient>',
+        '<radialGradient id="edgeCorner" cx="50%" cy="42%" r="62%">'
+        '<stop offset="58%" stop-color="#0A1020" stop-opacity="0"/>'
+        '<stop offset="100%" stop-color="#0A1020" stop-opacity="0.58"/>'
+        '</radialGradient>',
+        "</defs>",
+        # Midnight base + soft blue/violet ambient light orbs
+        '<rect x="0" y="0" width="900" height="404" rx="20" fill="url(#hBg)"/>',
+        '<rect x="0" y="0" width="900" height="404" rx="20" fill="url(#hOrbBlue)"/>',
+        '<rect x="0" y="0" width="900" height="404" rx="20" fill="url(#hOrbViolet)"/>',
+        # Outer liquid glass specular rim
+        '<rect x="1" y="1" width="898" height="402" rx="19" fill="none" stroke="url(#hRim)" stroke-width="1.3"/>',
+        # Subtle top glass highlight streak
+        f'<rect x="28" y="1" width="320" height="1.5" rx="1" fill="{GLASS_STROKE}" fill-opacity="0.32"/>',
+        # Left column: frosted eyebrow capsule
+        f'<rect x="44" y="42" width="218" height="28" rx="14" fill="{GLASS_STROKE}" fill-opacity="0.07" stroke="{GLASS_STROKE}" stroke-opacity="0.16" stroke-width="1"/>',
+        f'<circle cx="60" cy="56" r="3.5" fill="{BLUE}"{dot_anim}/>',
+        f'<text x="72" y="60" class="m" font-size="10" fill="{SLATE}" letter-spacing="1.2">AURA · PORTFOLIO · {year}</text>',
+        # Name typography
+        f'<text x="44" y="138" class="s" font-size="56" fill="{IVORY}">Gajanan</text>',
+        '<text x="44" y="189" class="s" font-size="37" fill="url(#nameGrad)">Harinarayan Raje</text>',
+        # Electric blue → violet accent rule
+        '<rect x="46" y="208" width="82" height="3" rx="1.5" fill="url(#hAccent)"/>',
+        # Introduction
+        f'<text x="46" y="245" class="b" font-size="15.5" fill="{IVORY}" fill-opacity="0.95">TYBCA student working with data, dashboards, and Python.</text>',
+        f'<text x="46" y="270" class="b" font-size="13.8" fill="{SLATE}">Turning raw datasets into clear, honest insights and</text>',
+        f'<text x="46" y="290" class="b" font-size="13.8" fill="{SLATE}">practical tools — built carefully and documented publicly.</text>',
+        # Frosted Liquid Glass metadata capsule
+        f'<rect x="44" y="316" width="496" height="54" rx="14" fill="{GLASS_STROKE}" fill-opacity="0.065" stroke="url(#hRim)" stroke-width="1.1"/>',
+        f'<text x="64" y="338" class="m" font-size="9" fill="{MUTED}" letter-spacing="0.9">EDUCATION &amp; LOCATION</text>',
+        f'<text x="64" y="356" class="b" font-size="11.5" fill="{IVORY}">MGM&#x27;s College of CS &amp; IT, Nanded · SRTMUN · 2027</text>',
+        f'<line x1="422" y1="329" x2="422" y2="357" stroke="{GLASS_STROKE}" stroke-opacity="0.16" stroke-width="1"/>',
+        f'<text x="440" y="338" class="m" font-size="9" fill="{MUTED}" letter-spacing="0.9">PUBLIC REPOS</text>',
+        f'<text x="440" y="358" class="s" font-size="15.5" fill="{BLUE}">{pub_repos}</text>',
+        # Right column: ambient glow halo behind portrait
+        f'<rect x="570" y="26" width="292" height="352" rx="26" fill="{BLUE}" fill-opacity="0.09"/>',
+        f'<rect x="574" y="30" width="284" height="344" rx="24" fill="none" stroke="url(#hAccent)" stroke-opacity="0.32" stroke-width="1.2"/>',
+    ]
+
+    # Real uploaded portrait photo blended artistically with feathered/painted edges
+    if portrait_uri:
+        out += [
+            '<g clip-path="url(#portraitClip)">',
+            f'<image x="578" y="34" width="276" height="336" preserveAspectRatio="xMidYMin slice" href="{portrait_uri}"/>',
+            # Soft painted/feathered edge blend into the Midnight Blue glass hero
+            '<rect x="578" y="34" width="276" height="336" fill="url(#edgeLeft)"/>',
+            '<rect x="578" y="34" width="276" height="336" fill="url(#edgeRight)"/>',
+            '<rect x="578" y="34" width="276" height="336" fill="url(#edgeTop)"/>',
+            '<rect x="578" y="34" width="276" height="336" fill="url(#edgeBottom)"/>',
+            '<rect x="578" y="34" width="276" height="336" fill="url(#edgeCorner)"/>',
+            # Frosted bottom nameplate pill (clear of face & collar)
+            f'<rect x="598" y="320" width="236" height="34" rx="17" fill="#0B1326" fill-opacity="0.62" stroke="{GLASS_STROKE}" stroke-opacity="0.22" stroke-width="1"/>',
+            f'<text x="716" y="341" text-anchor="middle" class="m" font-size="10" fill="{IVORY}" letter-spacing="0.6">Gajanan Raje · Nanded, IN</text>',
+            '</g>',
+        ]
+    else:
+        out += [
+            f'<rect x="578" y="34" width="276" height="336" rx="22" fill="{GLASS_STROKE}" fill-opacity="0.06"/>',
+            f'<text x="716" y="206" text-anchor="middle" class="m" font-size="11" fill="{SLATE}">assets/portrait.jpg missing</text>',
+        ]
+
+    # Specular glass bezel frame around portrait
+    out += [
+        '<rect x="578" y="34" width="276" height="336" rx="22" fill="none" stroke="url(#hRim)" stroke-width="1.4"/>',
+        sample_badge(contrib.get("sample"), x=728, y=10),
         "</svg>",
     ]
     return "".join(out)
 
 
 def render_contributions(contrib, fonts):
-    """Rolling 52-week heatmap in FORMA Forest Green scale (100% real data)."""
+    """Rolling 52-week heatmap in AURA Midnight → Electric Blue → Violet scale."""
     days = contrib.get("recent_days") or contrib.get("year_days") or []
     is_rolling = bool(contrib.get("recent_days"))
     recent_total = sum(int(d.get("count", 0)) for d in days)
@@ -379,17 +451,19 @@ def render_contributions(contrib, fonts):
 
     out = [
         svg_open(900, 268, fonts, title=title, font_keys=("serif", "mono")),
-        f'<rect x="1" y="1" width="898" height="266" rx="14" fill="#FFFFFF" fill-opacity="0.46" stroke="{RULE}" stroke-width="1.2"/>',
-        f'<rect x="1" y="1" width="898" height="266" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="0.8"/>',
-        f'<text x="34" y="42" class="s" font-size="25" fill="{CHARCOAL}">Contribution rhythm</text>',
+        f'<defs>{glass_defs("c")}</defs>',
+        '<rect x="0" y="0" width="900" height="268" rx="18" fill="url(#cBg)"/>',
+        '<rect x="0" y="0" width="900" height="268" rx="18" fill="url(#cOrbBlue)"/>',
+        '<rect x="1" y="1" width="898" height="266" rx="17" fill="none" stroke="url(#cRim)" stroke-width="1.2"/>',
+        f'<text x="34" y="42" class="s" font-size="25" fill="{IVORY}">Contribution rhythm</text>',
         f'<text x="34" y="61" class="m" font-size="10" fill="{MUTED}">'
-        + (f"ROLLING 12 MONTHS  ·  {year} YTD: {year_total:,}" if is_rolling else f"CALENDAR YEAR {year}")
+        + (f"ROLLING 12 MONTHS · {year} YTD: {year_total:,}" if is_rolling else f"CALENDAR YEAR {year}")
         + "</text>",
-        f'<text x="866" y="43" text-anchor="end" class="s" font-size="24" fill="{FOREST}">{recent_total:,}</text>',
+        f'<text x="866" y="43" text-anchor="end" class="s" font-size="24" fill="{BLUE}">{recent_total:,}</text>',
         f'<text x="866" y="60" text-anchor="end" class="m" font-size="10" fill="{MUTED}">'
         + ("contributions (last 12 mo)" if is_rolling else "contributions this year")
         + "</text>",
-        f'<line x1="34" y1="74" x2="866" y2="74" stroke="{RULE}" stroke-width="1"/>',
+        f'<line x1="34" y1="74" x2="866" y2="74" stroke="{GLASS_STROKE}" stroke-opacity="0.12" stroke-width="1"/>',
     ]
 
     parsed = []
@@ -427,7 +501,6 @@ def render_contributions(contrib, fonts):
                     last_label_x = mx
                     seen_months.add(ym)
 
-        # Forest Green heatmap scale
         for dt, count in parsed:
             col = (dt - week_start).days // 7
             row = dt.weekday()
@@ -438,25 +511,25 @@ def render_contributions(contrib, fonts):
             if count == 0:
                 color = EMPTY_CELL
             elif count <= 2:
-                color = SAGE_LIGHT
+                color = "#264887"
             elif count <= 5:
-                color = SAGE
+                color = BLUE
             elif count <= 15:
-                color = FOREST
+                color = "#7486FF"
             else:
-                color = FOREST_DEEP
-            out.append(f'<rect x="{cx}" y="{cy}" width="{cell_size}" height="{cell_size}" rx="2.5" fill="{color}"/>')
+                color = VIOLET
+            out.append(f'<rect x="{cx}" y="{cy}" width="{cell_size}" height="{cell_size}" rx="3" fill="{color}"/>')
 
         range_label = f"{parsed[0][0].strftime('%b %d, %Y')}  →  {parsed[-1][0].strftime('%b %d, %Y')}"
         out.append(f'<text x="64" y="238" class="m" font-size="10" fill="{MUTED}">{esc(range_label)}</text>')
         lx = 708
         out.append(f'<text x="{lx - 10}" y="238" text-anchor="end" class="m" font-size="10" fill="{MUTED}">Less</text>')
-        for i, swatch in enumerate([EMPTY_CELL, SAGE_LIGHT, SAGE, FOREST, FOREST_DEEP]):
-            out.append(f'<rect x="{lx + i * 16}" y="227" width="12" height="12" rx="2.5" fill="{swatch}"/>')
+        for i, swatch in enumerate([EMPTY_CELL, "#264887", BLUE, "#7486FF", VIOLET]):
+            out.append(f'<rect x="{lx + i * 16}" y="227" width="12" height="12" rx="3" fill="{swatch}"/>')
         out.append(f'<text x="{lx + 5 * 16 + 4}" y="238" class="m" font-size="10" fill="{MUTED}">More</text>')
     else:
         out.append(
-            f'<text x="450" y="168" text-anchor="middle" class="m" font-size="13" fill="{MUTED}">'
+            f'<text x="450" y="168" text-anchor="middle" class="m" font-size="13" fill="{SLATE}">'
             "No contribution history available yet.</text>"
         )
 
@@ -484,10 +557,17 @@ def render_monthly(contrib, fonts):
 
     out = [
         svg_open(900, 336, fonts, title=title, font_keys=("serif", "mono")),
-        f'<rect x="1" y="1" width="898" height="334" rx="14" fill="#FFFFFF" fill-opacity="0.46" stroke="{RULE}" stroke-width="1.2"/>',
-        f'<text x="34" y="42" class="s" font-size="25" fill="{CHARCOAL}">Monthly activity</text>',
-        f'<text x="34" y="61" class="m" font-size="10" fill="{MUTED}">LAST 12 MONTHS  ·  VERIFIED GITHUB EVENTS</text>',
-        f'<line x1="34" y1="74" x2="866" y2="74" stroke="{RULE}" stroke-width="1"/>',
+        f'<defs>{glass_defs("m")}'
+        f'<linearGradient id="peakBar" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{VIOLET}"/>'
+        f'<stop offset="100%" stop-color="{BLUE}"/>'
+        '</linearGradient></defs>',
+        '<rect x="0" y="0" width="900" height="336" rx="18" fill="url(#mBg)"/>',
+        '<rect x="0" y="0" width="900" height="336" rx="18" fill="url(#mOrbViolet)"/>',
+        '<rect x="1" y="1" width="898" height="334" rx="17" fill="none" stroke="url(#mRim)" stroke-width="1.2"/>',
+        f'<text x="34" y="42" class="s" font-size="25" fill="{IVORY}">Monthly activity</text>',
+        f'<text x="34" y="61" class="m" font-size="10" fill="{MUTED}">LAST 12 MONTHS · VERIFIED GITHUB EVENTS</text>',
+        f'<line x1="34" y1="74" x2="866" y2="74" stroke="{GLASS_STROKE}" stroke-opacity="0.12" stroke-width="1"/>',
     ]
 
     base_y = 264
@@ -495,34 +575,34 @@ def render_monthly(contrib, fonts):
     for frac in (0.25, 0.5, 0.75, 1.0):
         gy = base_y - max_h * frac
         out.append(
-            f'<line x1="40" y1="{gy:.1f}" x2="678" y2="{gy:.1f}" stroke="{EMPTY_CELL}" stroke-width="1" stroke-dasharray="3,4"/>'
+            f'<line x1="40" y1="{gy:.1f}" x2="678" y2="{gy:.1f}" stroke="{GLASS_STROKE}" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="3,4"/>'
         )
-    out.append(f'<line x1="40" y1="{base_y}" x2="678" y2="{base_y}" stroke="{CHARCOAL}" stroke-width="1.2"/>')
+    out.append(f'<line x1="40" y1="{base_y}" x2="678" y2="{base_y}" stroke="{GLASS_STROKE}" stroke-opacity="0.22" stroke-width="1.2"/>')
 
     for i, m in enumerate(months):
         v = int(m.get("count", 0))
         x = 50 + i * 52
         h = max(3, max_h * v / mx) if v > 0 else 3
         y = base_y - h
-        color = FOREST if (i == best_idx and best > 0) else (CHARCOAL if v > 0 else "#DFD9CD")
+        fill = "url(#peakBar)" if (i == best_idx and best > 0) else ("#4B6BA8" if v > 0 else EMPTY_CELL)
         out.append(
-            f'<rect x="{x}" y="{y:.1f}" width="32" height="{h:.1f}" rx="4" fill="{color}"/>'
+            f'<rect x="{x}" y="{y:.1f}" width="32" height="{h:.1f}" rx="5" fill="{fill}"/>'
             f'<text x="{x + 16}" y="284" text-anchor="middle" class="m" font-size="10" fill="{MUTED}">{esc(str(m.get("month", ""))[-3:])}</text>'
         )
         if v > 0:
-            label_color = FOREST if i == best_idx else MUTED
+            label_color = VIOLET if i == best_idx else SLATE
             label_size = 12.5 if i == best_idx else 10
             out.append(
                 f'<text x="{x + 16}" y="{max(92, y - 7):.1f}" text-anchor="middle" class="m" font-size="{label_size}" fill="{label_color}">{v}</text>'
             )
 
-    out.append(f'<line x1="706" y1="90" x2="706" y2="304" stroke="{RULE}" stroke-width="1"/>')
+    out.append(f'<line x1="706" y1="90" x2="706" y2="304" stroke="{GLASS_STROKE}" stroke-opacity="0.12" stroke-width="1"/>')
 
     metrics = [
-        ("12-MO TOTAL", total_12m, "events", FOREST),
-        ("ACTIVE DAYS", int(contrib.get("active_days", 0)), "days", CHARCOAL),
-        ("LONGEST STREAK", int(contrib.get("longest_streak", 0)), "days", CHARCOAL),
-        ("CURRENT STREAK", int(contrib.get("current_streak", 0)), "days", TERRACOTTA if contrib.get("current_streak", 0) else MUTED),
+        ("12-MO TOTAL", total_12m, "events", BLUE),
+        ("ACTIVE DAYS", int(contrib.get("active_days", 0)), "days", IVORY),
+        ("LONGEST STREAK", int(contrib.get("longest_streak", 0)), "days", IVORY),
+        ("CURRENT STREAK", int(contrib.get("current_streak", 0)), "days", VIOLET if contrib.get("current_streak", 0) else SLATE),
     ]
     for i, (label, val, unit, color) in enumerate(metrics):
         my = 108 + i * 47
@@ -533,10 +613,10 @@ def render_monthly(contrib, fonts):
         ]
 
     out += [
-        f'<line x1="728" y1="284" x2="862" y2="284" stroke="{RULE}" stroke-width="1"/>',
-        f'<circle cx="732" cy="298" r="3" fill="{TERRACOTTA}"/>',
+        f'<line x1="728" y1="284" x2="862" y2="284" stroke="{GLASS_STROKE}" stroke-opacity="0.12" stroke-width="1"/>',
+        f'<circle cx="732" cy="298" r="3" fill="{VIOLET}"/>',
         f'<text x="742" y="301" class="m" font-size="9.5" fill="{MUTED}">BUSIEST DAY</text>',
-        f'<text x="728" y="318" class="m" font-size="11.5" fill="{CHARCOAL}">{esc(b_date)}  ·  {b_count}</text>',
+        f'<text x="728" y="318" class="m" font-size="11.5" fill="{IVORY}">{esc(b_date)} · {b_count}</text>',
         sample_badge(contrib.get("sample")),
         "</svg>",
     ]
@@ -544,22 +624,24 @@ def render_monthly(contrib, fonts):
 
 
 def render_tile(kind, value, subtitle, fonts, sample=False):
-    colors = {"BUILD": FOREST, "DATA": TERRACOTTA, "LEARN": SAGE_DARK}
+    colors = {"BUILD": BLUE, "DATA": VIOLET, "LEARN": "#7AC8FF"}
     color = colors[kind]
-    cta = {"BUILD": "VIEW REPOS", "DATA": "CONTRIBUTION LOG", "LEARN": "EXPLORE WORK"}[kind]
+    cta = {"BUILD": "VIEW REPOS", "DATA": "ACTIVITY LOG", "LEARN": "EXPLORE WORK"}[kind]
     v = max(0, int(value))
     title = f"{kind}: {v:,} {subtitle.lower()}"
 
     return "".join([
         svg_open(300, 214, fonts, title=title, font_keys=("serif", "mono")),
-        f'<defs><clipPath id="tileClip-{kind}"><rect x="1" y="1" width="298" height="212" rx="14"/></clipPath></defs>',
-        f'<rect x="1" y="1" width="298" height="212" rx="14" fill="#FFFFFF" fill-opacity="0.5" stroke="{RULE}" stroke-width="1.2"/>',
-        f'<g clip-path="url(#tileClip-{kind})"><rect x="0" y="0" width="300" height="5" fill="{color}"/></g>',
-        f'<text x="24" y="40" class="m" font-size="11.5" fill="{color}" letter-spacing="1.2">{kind}</text>',
-        f'<text x="24" y="64" class="m" font-size="9.5" fill="{MUTED}">{esc(subtitle)}</text>',
-        f'<text x="24" y="132" class="s" font-size="48" fill="{CHARCOAL}">{v:,}</text>',
-        f'<line x1="24" y1="160" x2="276" y2="160" stroke="{RULE}" stroke-width="1"/>',
-        f'<text x="24" y="188" class="m" font-size="10.5" fill="{CHARCOAL}">{cta}</text>',
+        f'<defs>{glass_defs("t" + kind)}</defs>',
+        f'<rect x="0" y="0" width="300" height="214" rx="18" fill="url(#t{kind}Bg)"/>',
+        f'<rect x="0" y="0" width="300" height="214" rx="18" fill="url(#t{kind}OrbBlue)"/>',
+        f'<rect x="1" y="1" width="298" height="212" rx="17" fill="{GLASS_STROKE}" fill-opacity="0.045" stroke="url(#t{kind}Rim)" stroke-width="1.2"/>',
+        f'<rect x="24" y="1" width="68" height="2.5" rx="1" fill="{color}"/>',
+        f'<text x="24" y="42" class="m" font-size="11" fill="{color}" letter-spacing="1.2">{kind}</text>',
+        f'<text x="24" y="65" class="m" font-size="9.5" fill="{MUTED}">{esc(subtitle)}</text>',
+        f'<text x="24" y="133" class="s" font-size="48" fill="{IVORY}">{v:,}</text>',
+        f'<line x1="24" y1="160" x2="276" y2="160" stroke="{GLASS_STROKE}" stroke-opacity="0.12" stroke-width="1"/>',
+        f'<text x="24" y="188" class="m" font-size="10.5" fill="{SLATE}">{cta}</text>',
         f'<path d="M256 184h15m-4 -4l4 4 -4 4" stroke="{color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"'
         + ("" if STATIC else ' style="animation:nudge 4s infinite"')
         + "/>",
@@ -569,52 +651,52 @@ def render_tile(kind, value, subtitle, fonts, sample=False):
 
 
 def render_repo(repo_data, index, fonts, sample=False):
-    accent_cycle = [FOREST, TERRACOTTA, SAGE_DARK, CHARCOAL, FOREST, TERRACOTTA]
-    accent = accent_cycle[(index - 1) % len(accent_cycle)]
-
+    accent = BLUE if index % 2 == 1 else VIOLET
     name = repo_data.get("name", "Repository")
     desc = repo_data.get("description") or "No description provided on GitHub."
     lang = repo_data.get("language") or "Not specified"
-    lang_color = repo_data.get("language_color") or FOREST
+    lang_color = repo_data.get("language_color") or BLUE
     stars = int(repo_data.get("stars", 0))
     techs = detect_repo_techs(repo_data)
     title = f"Project {index:02d}: {name} — {lang}, {stars} stars"
 
     title_lines = wrap_repo_name(name, max_chars=27, max_lines=2)
     desc_lines = wrap_text(desc, max_chars=52, max_lines=3)
+    p = f"r{index}"
 
     out = [
-        svg_open(440, 228, fonts, title=title, font_keys=("serif", "sans", "mono")),
-        f'<defs><clipPath id="repoClip-{index}"><rect x="1" y="1" width="438" height="226" rx="12"/></clipPath></defs>',
-        f'<rect x="1" y="1" width="438" height="226" rx="12" fill="#FFFFFF" fill-opacity="0.54" stroke="{RULE}" stroke-width="1.2"/>',
-        f'<g clip-path="url(#repoClip-{index})"><rect x="0" y="0" width="440" height="4" fill="{accent}"/></g>',
-        f'<text x="24" y="29" class="m" font-size="10" fill="{accent}" letter-spacing="1.0">PROJECT {index:02d}</text>',
-        f'<circle cx="310" cy="25" r="3.5" fill="{esc(lang_color)}"/>',
-        f'<text x="320" y="29" class="m" font-size="9.5" fill="{MUTED}">{esc(lang[:18])}</text>',
-        f'<line x1="24" y1="40" x2="416" y2="40" stroke="{EMPTY_CELL}" stroke-width="1"/>',
+        svg_open(440, 230, fonts, title=title, font_keys=("serif", "sans", "mono")),
+        f'<defs>{glass_defs(p)}</defs>',
+        f'<rect x="0" y="0" width="440" height="230" rx="16" fill="url(#{p}Bg)"/>',
+        f'<rect x="0" y="0" width="440" height="230" rx="16" fill="url(#{p}Orb{"Blue" if index % 2 == 1 else "Violet"})"/>',
+        f'<rect x="1" y="1" width="438" height="228" rx="15" fill="{GLASS_STROKE}" fill-opacity="0.045" stroke="url(#{p}Rim)" stroke-width="1.2"/>',
+        f'<rect x="24" y="1" width="60" height="2.5" rx="1" fill="{accent}"/>',
+        f'<text x="24" y="30" class="m" font-size="10" fill="{accent}" letter-spacing="1.0">PROJECT {index:02d}</text>',
+        f'<circle cx="308" cy="26" r="3.5" fill="{esc(lang_color)}"/>',
+        f'<text x="318" y="30" class="m" font-size="9.5" fill="{SLATE}">{esc(lang[:18])}</text>',
+        f'<line x1="24" y1="42" x2="416" y2="42" stroke="{GLASS_STROKE}" stroke-opacity="0.1" stroke-width="1"/>',
     ]
 
     for j, line in enumerate(title_lines):
-        out.append(f'<text x="24" y="{68 + j * 23}" class="s" font-size="18.5" fill="{CHARCOAL}">{esc(line)}</text>')
+        out.append(f'<text x="24" y="{70 + j * 23}" class="s" font-size="18.5" fill="{IVORY}">{esc(line)}</text>')
 
-    desc_start_y = 68 + len(title_lines) * 23 + 8
+    desc_start_y = 70 + len(title_lines) * 23 + 8
     for j, line in enumerate(desc_lines):
-        out.append(f'<text x="24" y="{desc_start_y + j * 17}" class="b" font-size="11.8" fill="{MUTED}">{esc(line)}</text>')
+        out.append(f'<text x="24" y="{desc_start_y + j * 17}" class="b" font-size="11.8" fill="{SLATE}">{esc(line)}</text>')
 
-    out.append(f'<line x1="24" y1="180" x2="416" y2="180" stroke="{RULE}" stroke-width="1"/>')
+    out.append(f'<line x1="24" y1="181" x2="416" y2="181" stroke="{GLASS_STROKE}" stroke-opacity="0.1" stroke-width="1"/>')
 
-    # Verified mini technology logo marks
     ix = 24
     for tech in techs:
-        out.append(mini_tech_icon(tech, ix, 193))
-        ix += 22
+        out.append(mini_tech_icon(tech, ix, 194))
+        ix += 23
 
     if not techs:
-        out.append(f'<text x="24" y="205" class="m" font-size="10" fill="{MUTED}">{esc(lang)}</text>')
+        out.append(f'<text x="24" y="206" class="m" font-size="10" fill="{MUTED}">{esc(lang)}</text>')
 
     out += [
-        f'<text x="382" y="205" text-anchor="end" class="m" font-size="10.5" fill="{MUTED}">★ {stars}</text>',
-        f'<path d="M398 201h14m-4 -4l4 4 -4 4" stroke="{accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+        f'<text x="382" y="206" text-anchor="end" class="m" font-size="10.5" fill="{SLATE}">★ {stars}</text>',
+        f'<path d="M398 202h14m-4 -4l4 4 -4 4" stroke="{accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
         sample_badge(sample, x=290, y=10),
         "</svg>",
     ]
@@ -622,30 +704,37 @@ def render_repo(repo_data, index, fonts, sample=False):
 
 
 def render_divider():
-    """Purely decorative FORMA hairline divider — zero embedded fonts (< 500 B)."""
+    """Purely decorative AURA hairline divider — zero embedded fonts (< 600 B)."""
     return "".join([
-        svg_open(900, 24, fonts=None, bg=IVORY, decorative=True, font_keys=()),
-        f'<line x1="8" y1="12" x2="420" y2="12" stroke="{RULE}" stroke-width="1"/>',
-        f'<circle cx="436" cy="12" r="2.8" fill="{SAGE}"/>',
-        f'<circle cx="450" cy="12" r="3" fill="{TERRACOTTA}"/>',
-        f'<circle cx="464" cy="12" r="2.8" fill="{FOREST}"/>',
-        f'<line x1="480" y1="12" x2="892" y2="12" stroke="{RULE}" stroke-width="1"/>',
+        svg_open(900, 22, fonts=None, decorative=True, font_keys=()),
+        '<defs><linearGradient id="divLine" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{BLUE}" stop-opacity="0"/>'
+        f'<stop offset="30%" stop-color="{BLUE}" stop-opacity="0.5"/>'
+        f'<stop offset="50%" stop-color="{VIOLET}" stop-opacity="0.8"/>'
+        f'<stop offset="70%" stop-color="{BLUE}" stop-opacity="0.5"/>'
+        f'<stop offset="100%" stop-color="{VIOLET}" stop-opacity="0"/>'
+        '</linearGradient></defs>',
+        '<line x1="16" y1="11" x2="884" y2="11" stroke="url(#divLine)" stroke-width="1.2"/>',
+        f'<circle cx="450" cy="11" r="3" fill="{IVORY}" fill-opacity="0.85"/>',
         "</svg>",
     ])
 
 
 def render_footer(contrib, fonts):
     year = contrib.get("year", date.today().year)
-    title = f"Gajanan Harinarayan Raje — FORMA Portfolio, Nanded, Maharashtra, India ({year})"
+    title = f"Gajanan Harinarayan Raje — AURA Liquid Glass Portfolio, Nanded, Maharashtra, India ({year})"
     return "".join([
-        svg_open(900, 118, fonts, bg=CHARCOAL, radius=14, title=title, font_keys=("serif", "mono")),
-        f'<rect x="0" y="112" width="520" height="6" rx="2" fill="{FOREST}"/>',
-        f'<rect x="520" y="112" width="220" height="6" fill="{SAGE}"/>',
-        f'<rect x="740" y="112" width="160" height="6" rx="2" fill="{TERRACOTTA}"/>',
+        svg_open(900, 118, fonts, title=title, font_keys=("serif", "mono")),
+        f'<defs>{glass_defs("f")}</defs>',
+        '<rect x="0" y="0" width="900" height="118" rx="18" fill="url(#fBg)"/>',
+        '<rect x="0" y="0" width="900" height="118" rx="18" fill="url(#fOrbBlue)"/>',
+        '<rect x="0" y="0" width="900" height="118" rx="18" fill="url(#fOrbViolet)"/>',
+        '<rect x="1" y="1" width="898" height="116" rx="17" fill="none" stroke="url(#fRim)" stroke-width="1.2"/>',
+        '<rect x="28" y="114" width="844" height="2.5" rx="1" fill="url(#fAccent)"/>',
         f'<text x="40" y="52" class="s" font-size="24" fill="{IVORY}">Gajanan Raje</text>',
-        f'<text x="40" y="76" class="m" font-size="10.5" fill="{SAGE}">FORMA  ·  Thoughtful data &amp; calm interfaces</text>',
-        f'<text x="860" y="50" text-anchor="end" class="m" font-size="10.5" fill="{TERRACOTTA}">NANDED, MAHARASHTRA, INDIA</text>',
-        f'<text x="860" y="76" text-anchor="end" class="m" font-size="10" fill="#B5BDB7">Human-crafted portfolio  ·  © {year}</text>',
+        f'<text x="40" y="76" class="m" font-size="10.5" fill="{SLATE}">AURA · Crafted data, calm clarity</text>',
+        f'<text x="860" y="50" text-anchor="end" class="m" font-size="10.5" fill="{VIOLET}">NANDED, MAHARASHTRA, INDIA</text>',
+        f'<text x="860" y="76" text-anchor="end" class="m" font-size="10" fill="{MUTED}">Liquid Glass portfolio · © {year}</text>',
         "</svg>",
     ])
 
@@ -724,8 +813,8 @@ def main():
 
     page = [
         '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>Gajanan Raje — FORMA Profile Preview</title>"
-        f"<style>body{{background:#E9E3D7;margin:24px;font-family:sans-serif}}.stack{{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:18px}}"
+        "<title>Gajanan Raje — AURA Portfolio Preview</title>"
+        "<style>body{background:#060A14;margin:24px;font-family:sans-serif}.stack{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:18px}"
         ".tiles{display:flex;gap:1.25%}.tiles img{width:32.5%}.repos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.repos img{width:100%}"
         "img{max-width:100%;height:auto;display:block}@media(max-width:640px){.repos{grid-template-columns:1fr}.tiles{flex-direction:column}.tiles img{width:100%}}</style>"
         '<main class="stack">'
@@ -757,6 +846,7 @@ def main():
 
             with sync_playwright() as p:
                 browser = p.chromium.launch()
+                # Desktop animated
                 pg = browser.new_page(viewport={"width": 1000, "height": 2400})
                 pg.goto((PREVIEW_DIR / "index.html").resolve().as_uri())
                 shots = PREVIEW_DIR / "screenshots"
@@ -765,12 +855,18 @@ def main():
                 pg.screenshot(path=str(shots / "animated-1s.png"), full_page=True)
                 pg.wait_for_timeout(3800)
                 pg.screenshot(path=str(shots / "animated-5s.png"), full_page=True)
+                # Desktop reduced motion
                 rm = browser.new_page(viewport={"width": 1000, "height": 2400}, reduced_motion="reduce")
                 rm.goto((PREVIEW_DIR / "index.html").resolve().as_uri())
                 rm.wait_for_timeout(400)
                 rm.screenshot(path=str(shots / "reduced-motion.png"), full_page=True)
+                # Mobile layout preview
+                mob = browser.new_page(viewport={"width": 390, "height": 1200})
+                mob.goto((PREVIEW_DIR / "index.html").resolve().as_uri())
+                mob.wait_for_timeout(500)
+                mob.screenshot(path=str(shots / "mobile.png"), full_page=True)
                 browser.close()
-                print("Captured Playwright preview screenshots.")
+                print("Captured desktop, reduced-motion, and mobile Playwright preview screenshots.")
         except ImportError:
             if os.getenv("REQUIRE_BROWSER") == "1":
                 raise RuntimeError("Playwright missing")

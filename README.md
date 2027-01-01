@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="cards/hero.svg" width="900" alt="Gajanan Harinarayan Raje — TYBCA student focused on data analytics, business intelligence, and web development, with a portrait-ready editorial frame placeholder." />
+<img src="cards/hero.svg" width="900" alt="Gajanan Harinarayan Raje — AURA Portfolio. TYBCA student focused on data analytics, business intelligence, and web development, featuring a real portrait photo framed in midnight Liquid Glass." />
 
 <br />
 
@@ -21,13 +21,13 @@
 
 I am **Gajanan Harinarayan Raje**, a **TYBCA** (Third-Year Bachelor of Computer Applications) student at **MGM's College of Computer Science & IT, Nanded** (SRTMUN · Expected graduation: 2027).
 
-I focus on turning raw, everyday datasets into structured analyses, clear Power BI dashboards, and small Python tools — while sharpening my fundamentals in web development.
+I focus on turning raw datasets into structured analyses, clear Power BI dashboards, and practical Python tools — while sharpening my fundamentals in web development.
 
 | | |
 | :--- | :--- |
 | **Education** | TYBCA · MGM's College of Computer Science & IT, Nanded |
 | **Focus** | Data Analytics, Business Intelligence &amp; Web Development |
-| **Method** | Work on real datasets, document clearly, and improve steadily |
+| **Method** | Analyze real datasets, document clearly, and build steadily |
 | **Location** | Nanded, Maharashtra, India |
 
 ---
@@ -83,7 +83,7 @@ I focus on turning raw, everyday datasets into structured analyses, clear Power 
 
 ## 03 / Projects
 
-<sub>Verified pinned repositories synced from GitHub. Technology marks reflect only the verified language and description of each repository.</sub>
+<sub>Verified pinned repositories synced from GitHub. Technology logos reflect only the verified language and description of each repository.</sub>
 
 <div align="center">
 
@@ -98,7 +98,7 @@ I focus on turning raw, everyday datasets into structured analyses, clear Power 
 
 <br />
 
-<sub><a href="https://github.com/Gajanan-raje?tab=repositories"><strong>View all public repositories →</strong></a></sub>
+<sub><a href="https://github.com/Gajanan-raje?tab=repositories"><strong>Explore all public repositories →</strong></a></sub>
 
 </div>
 
@@ -157,7 +157,7 @@ I focus on turning raw, everyday datasets into structured analyses, clear Power 
 
 <br /><br />
 
-<img src="cards/footer.svg" width="900" alt="Gajanan Raje — FORMA Portfolio, Nanded, Maharashtra, India" />
+<img src="cards/footer.svg" width="900" alt="Gajanan Raje — AURA Liquid Glass Portfolio, Nanded, Maharashtra, India" />
 
 <sub>Metrics refresh automatically via GitHub Actions. If GitHub API data is unavailable, cards show <strong>SAMPLE DATA</strong> rather than fabricated numbers.</sub>
 
