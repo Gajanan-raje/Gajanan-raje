@@ -21,7 +21,11 @@
 
 ## About Me
 
-I am **Gajanan Raje**, a TYBCA student at **MGM's College of Computer Science & IT, Nanded**. My primary focus is **Data Analytics** — cleaning datasets, running exploratory data analysis, writing SQL queries, and building clear visualizations that answer real business questions. My secondary interest is **Applied AI**, exploring practical AI workflows that support analysis without replacing statistical rigor.
+<div align="center">
+
+<img src="cards/v3-about.svg" width="900" alt="About Me: I am Gajanan Raje, a TYBCA student at MGM's College of Computer Science &amp; IT, Nanded. My primary focus is Data Analytics — cleaning datasets, running exploratory data analysis, writing SQL queries, and building clear visualizations that answer real business questions. My secondary interest is Applied AI, exploring practical AI workflows that support analysis without replacing statistical rigor." />
+
+</div>
 
 ---
 
@@ -47,26 +51,31 @@ I am **Gajanan Raje**, a TYBCA student at **MGM's College of Computer Science & 
 
 ## AI Tools
 
-<sub>The three AI tools I actually use in my learning and project workflows.</sub>
+<sub>The four AI tools I actually use in my learning and project workflows.</sub>
 
 <div align="center">
 
 <table>
   <tr>
-    <td align="center" width="290" valign="top">
+    <td align="center" width="220" valign="top">
       <a href="https://chatgpt.com/"><img src="assets/icons/chatgpt.svg" width="44" height="44" alt="ChatGPT / OpenAI" /></a><br />
       <a href="https://chatgpt.com/"><strong>ChatGPT / OpenAI</strong></a><br />
       <sub>Understanding data analytics concepts, practicing SQL &amp; Python logic, and drafting clear project notes.</sub>
     </td>
-    <td align="center" width="290" valign="top">
+    <td align="center" width="220" valign="top">
       <a href="https://claude.ai/"><img src="assets/icons/claude.svg" width="44" height="44" alt="Claude" /></a><br />
       <a href="https://claude.ai/"><strong>Claude</strong></a><br />
       <sub>Code review, debugging analysis scripts, and refining technical documentation for readability.</sub>
     </td>
-    <td align="center" width="290" valign="top">
+    <td align="center" width="220" valign="top">
       <a href="https://antigravity.google/"><img src="assets/icons/antigravity.svg" width="44" height="44" alt="Google Antigravity" /></a><br />
       <a href="https://antigravity.google/"><strong>Google Antigravity</strong></a><br />
       <sub>Agentic coding workflows used to build, validate, and maintain this GitHub profile README.</sub>
+    </td>
+    <td align="center" width="220" valign="top">
+      <a href="https://gemini.google.com/"><img src="assets/icons/gemini.svg" width="44" height="44" alt="Google Gemini" /></a><br />
+      <a href="https://gemini.google.com/"><strong>Google Gemini</strong></a><br />
+      <sub>Exploring analytical ideas, summarizing study material, and comparing approaches to data problems.</sub>
     </td>
   </tr>
 </table>
@@ -114,7 +123,7 @@ I am strengthening my foundation in **SQL query optimization**, **statistical hy
 
 <div align="center">
 
-<img src="cards/v3-city.svg" width="900" alt="Daylight architectural visualization representing core analytics focus areas: Data Analysis, Agriculture and Retail, EDA and Statistics, SQL and BI, and Applied AI." />
+<img src="cards/v3-learning-ai.svg" width="900" alt="Data analytics and applied AI workspace illustration featuring Python and Pandas notebooks, a data visualization dashboard, SQL exploration, and AI-assisted workflow nodes." />
 
 </div>
 

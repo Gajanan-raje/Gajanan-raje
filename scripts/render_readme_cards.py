@@ -241,7 +241,7 @@ def render_hero(contrib, fonts):
         card_3d_frame(900, 372, accent=TEAL, r=12, fill=CANVAS),
         f'<text x="48" y="64" class="m" font-size="10.5" fill="{TEAL}" letter-spacing="1.4">TYBCA · MGM&apos;S COLLEGE OF COMPUTER SCIENCE &amp; IT, NANDED</text>',
         f'<text x="46" y="134" class="d" font-size="56" fill="{INK}">Gajanan Raje</text>',
-        f'<rect x="48" y="154" width="60" height="3.5" fill="{OCHRE}"/>',
+        f'<line x1="48" y1="154" x2="558" y2="154" stroke="{TEAL}" stroke-width="2"/>',
         f'<text x="48" y="192" class="b" font-size="16" font-weight="700" fill="{TEAL}">Aspiring Data Analyst  |  Python  |  SQL  |  Power BI  |  Applied AI</text>',
         f'<text x="48" y="232" class="b" font-size="13.5" fill="{MUTED}">Turning raw datasets into clear, honest business insights through</text>',
         f'<text x="48" y="254" class="b" font-size="13.5" fill="{MUTED}">data cleaning, exploratory analysis, SQL querying, and readable</text>',
@@ -260,6 +260,28 @@ def render_hero(contrib, fonts):
         f'<rect x="614" y="42" width="236" height="264" fill="none" stroke="{INK}" stroke-opacity="0.1" stroke-width="1"/>',
         f'<text x="732" y="336" text-anchor="middle" class="m" font-size="9.5" fill="{DIM}" letter-spacing="1.2">PORTFOLIO · 2027</text>',
         sample_badge(contrib.get("sample"), x=748, y=12),
+        "</svg>",
+    ]
+    return "".join(out)
+
+
+def render_about(fonts):
+    """Clean editorial About Me card preserving the exact verified personal bio."""
+    out = [
+        svg_open(
+            900,
+            190,
+            fonts,
+            title="About Me — Gajanan Raje, TYBCA student at MGM's College of Computer Science & IT, Nanded",
+            font_keys=("sans", "mono"),
+        ),
+        card_3d_frame(900, 190, accent=TEAL, r=8, fill=SURFACE),
+        f'<text x="36" y="34" class="m" font-size="10.5" fill="{TEAL}" letter-spacing="1.2">ABOUT ME</text>',
+        f'<line x1="36" y1="48" x2="864" y2="48" stroke="{RULE}" stroke-width="1"/>',
+        f'<text x="36" y="80" class="b" font-size="14" fill="{MUTED}">I am <tspan font-weight="700" fill="{INK}">Gajanan Raje</tspan>, a TYBCA student at <tspan font-weight="700" fill="{INK}">MGM&apos;s College of Computer Science &amp; IT, Nanded</tspan>.</text>',
+        f'<text x="36" y="106" class="b" font-size="14" fill="{MUTED}">My primary focus is <tspan font-weight="700" fill="{INK}">Data Analytics</tspan> — cleaning datasets, running exploratory data analysis, writing</text>',
+        f'<text x="36" y="132" class="b" font-size="14" fill="{MUTED}">SQL queries, and building clear visualizations that answer real business questions. My secondary</text>',
+        f'<text x="36" y="158" class="b" font-size="14" fill="{MUTED}">interest is <tspan font-weight="700" fill="{INK}">Applied AI</tspan>, exploring practical AI workflows that support analysis without replacing statistical rigor.</text>',
         "</svg>",
     ]
     return "".join(out)
@@ -440,6 +462,192 @@ def render_city(fonts):
         out += [
             f'<circle cx="{cx-46}" cy="422" r="3.8" fill="{col}"/>',
             f'<text x="{cx-36}" y="426" class="m" font-size="10" fill="{MUTED}">{esc(lbl)}</text>',
+        ]
+    out.append("</svg>")
+    return "".join(out)
+
+
+def render_learning_ai(fonts):
+    """Editorial Data Analytics & Applied AI Workspace visual (zero buildings, zero fake stats/text)."""
+    focus_items = [
+        ("Data Analytics", TEAL),
+        ("Python & Pandas", TEAL_MID),
+        ("SQL & Exploration", INK),
+        ("Power BI & Viz", OCHRE),
+        ("Applied AI Workflows", TEAL),
+    ]
+    out = [
+        svg_open(
+            900,
+            420,
+            fonts,
+            title="Learning & Applied AI Workspace — Data Analytics, Python and Pandas, SQL exploration, Power BI visualization, and Applied AI workflows",
+            font_keys=("serif", "sans", "mono"),
+        ),
+        "<defs>"
+        f'<pattern id="laDotGrid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="{STRONG}" fill-opacity="0.45"/></pattern>'
+        "</defs>",
+        card_3d_frame(900, 420, accent=TEAL, r=8, fill=CANVAS),
+        # Header strip
+        f'<rect x="1" y="4" width="898" height="60" fill="{SURFACE}"/>',
+        f'<line x1="1" y1="64" x2="899" y2="64" stroke="{RULE}" stroke-width="1"/>',
+        f'<text x="32" y="29" class="m" font-size="10" fill="{TEAL}" letter-spacing="1.2">LEARNING &amp; APPLIED AI · WORKSPACE VISUAL</text>',
+        f'<text x="32" y="52" class="d" font-size="20" fill="{INK}">Data Analytics &amp; AI-Assisted Workflows</text>',
+        # Subtle dot-grid paper surface
+        f'<rect x="1" y="65" width="898" height="299" fill="url(#laDotGrid)"/>',
+        # Connecting workflow paths behind cards
+        f'<path id="laFlow1" d="M274 176 C290 176 290 176 306 176" fill="none" stroke="{TEAL_LT}" stroke-width="1.8" stroke-dasharray="4,4"'
+        + ("" if STATIC else ' style="animation:dash 2.2s linear infinite"') + "/>",
+        f'<path id="laFlow2" d="M604 146 C620 146 620 146 636 146" fill="none" stroke="{TEAL_LT}" stroke-width="1.8" stroke-dasharray="4,4"'
+        + ("" if STATIC else ' style="animation:dash 2.2s linear infinite"') + "/>",
+        f'<path id="laFlow3" d="M604 276 C620 276 620 276 636 276" fill="none" stroke="{OCHRE}" stroke-opacity="0.7" stroke-width="1.8" stroke-dasharray="4,4"'
+        + ("" if STATIC else ' style="animation:dash 2.6s linear infinite"') + "/>",
+        f'<path d="M746 202 L746 218" fill="none" stroke="{STRONG}" stroke-width="1.6" stroke-dasharray="3,3"/>',
+        # Subtle animated signal dots along connectors (fade smoothly at edges so never half-clipped)
+        ("" if STATIC else (
+            f'<circle r="3" fill="{TEAL}" opacity="0"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#laFlow1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.8;1" dur="3.4s" repeatCount="indefinite"/></circle>'
+            f'<circle r="3" fill="{TEAL_MID}" opacity="0"><animateMotion dur="3.8s" begin="0.8s" repeatCount="indefinite"><mpath href="#laFlow2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.8;1" dur="3.8s" begin="0.8s" repeatCount="indefinite"/></circle>'
+            f'<circle r="3" fill="{OCHRE}" opacity="0"><animateMotion dur="4.2s" begin="1.4s" repeatCount="indefinite"><mpath href="#laFlow3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.8;1" dur="4.2s" begin="1.4s" repeatCount="indefinite"/></circle>'
+        )),
+        # === PANEL 1: Python & Pandas Notebook ===
+        f'<rect x="44" y="96" width="230" height="236" rx="8" fill="{SURFACE}" stroke="{STRONG}" stroke-width="1"/>',
+        f'<rect x="44" y="96" width="230" height="3" rx="1.5" fill="{TEAL_MID}"/>',
+        f'<rect x="44" y="99" width="230" height="26" fill="{SUBTLE}" fill-opacity="0.55"/>',
+        f'<line x1="44" y1="125" x2="274" y2="125" stroke="{RULE}" stroke-width="1"/>',
+        f'<circle cx="60" cy="112" r="3.2" fill="{RULE}"/>',
+        f'<circle cx="72" cy="112" r="3.2" fill="{STRONG}"/>',
+        f'<circle cx="84" cy="112" r="3.2" fill="{TEAL_LT}"/>',
+        f'<text x="258" y="116" text-anchor="end" class="m" font-size="8.6" fill="{DIM}" letter-spacing="0.8">PYTHON · PANDAS</text>',
+        # Abstract notebook code cell bars (zero fake code/text)
+        f'<rect x="60" y="140" width="198" height="62" rx="5" fill="{CANVAS}" stroke="{RULE}" stroke-width="1"/>',
+        f'<rect x="60" y="140" width="3.5" height="62" rx="1.5" fill="{TEAL}"/>',
+        f'<rect x="74" y="152" width="46" height="5" rx="2.5" fill="{TEAL}"/>',
+        f'<rect x="126" y="152" width="74" height="5" rx="2.5" fill="{STRONG}"/>',
+        f'<rect x="74" y="166" width="28" height="5" rx="2.5" fill="{OCHRE}"/>',
+        f'<rect x="108" y="166" width="96" height="5" rx="2.5" fill="{TEAL_LT}"/>',
+        f'<rect x="74" y="180" width="60" height="5" rx="2.5" fill="{MUTED}" fill-opacity="0.55"/>',
+        f'<rect x="140" y="180" width="42" height="5" rx="2.5" fill="{STRONG}"/>',
+        # Clean DataFrame table grid (4 columns x 4 rows)
+        f'<rect x="60" y="216" width="198" height="96" rx="5" fill="{SURFACE}" stroke="{RULE}" stroke-width="1"/>',
+        f'<rect x="60" y="216" width="198" height="24" rx="4" fill="{TEAL_SF}"/>',
+        f'<rect x="60" y="264" width="198" height="24" fill="{CANVAS}"/>',
+        f'<line x1="60" y1="240" x2="258" y2="240" stroke="{RULE}" stroke-width="1"/>',
+        f'<line x1="60" y1="264" x2="258" y2="264" stroke="{RULE}" stroke-width="0.8"/>',
+        f'<line x1="60" y1="288" x2="258" y2="288" stroke="{RULE}" stroke-width="0.8"/>',
+        f'<line x1="109" y1="216" x2="109" y2="312" stroke="{RULE}" stroke-width="0.8"/>',
+        f'<line x1="159" y1="216" x2="159" y2="312" stroke="{RULE}" stroke-width="0.8"/>',
+        f'<line x1="208" y1="216" x2="208" y2="312" stroke="{RULE}" stroke-width="0.8"/>',
+        # Subtle cell header marks & mini data bars inside DataFrame
+        f'<rect x="69" y="226" width="28" height="4.5" rx="2" fill="{TEAL}" fill-opacity="0.75"/>',
+        f'<rect x="119" y="226" width="28" height="4.5" rx="2" fill="{TEAL}" fill-opacity="0.75"/>',
+        f'<rect x="169" y="226" width="28" height="4.5" rx="2" fill="{TEAL}" fill-opacity="0.75"/>',
+        f'<rect x="218" y="226" width="28" height="4.5" rx="2" fill="{TEAL}" fill-opacity="0.75"/>',
+        f'<rect x="69" y="250" width="24" height="4" rx="2" fill="{STRONG}"/>',
+        f'<rect x="119" y="250" width="30" height="4" rx="2" fill="{TEAL_LT}"/>',
+        f'<rect x="169" y="250" width="20" height="4" rx="2" fill="{STRONG}"/>',
+        f'<rect x="218" y="250" width="28" height="4" rx="2" fill="{OCHRE}" fill-opacity="0.8"/>',
+        f'<rect x="69" y="274" width="28" height="4" rx="2" fill="{STRONG}"/>',
+        f'<rect x="119" y="274" width="18" height="4" rx="2" fill="{TEAL_MID}" fill-opacity="0.8"/>',
+        f'<rect x="169" y="274" width="28" height="4" rx="2" fill="{TEAL_LT}"/>',
+        f'<rect x="218" y="274" width="22" height="4" rx="2" fill="{STRONG}"/>',
+        f'<rect x="69" y="298" width="22" height="4" rx="2" fill="{STRONG}"/>',
+        f'<rect x="119" y="298" width="28" height="4" rx="2" fill="{STRONG}"/>',
+        f'<rect x="169" y="298" width="24" height="4" rx="2" fill="{OCHRE}" fill-opacity="0.75"/>',
+        f'<rect x="218" y="298" width="30" height="4" rx="2" fill="{TEAL}" fill-opacity="0.8"/>',
+        # === PANEL 2 (CENTER HERO): Power BI & Visualization Dashboard ===
+        f'<rect x="306" y="88" width="298" height="248" rx="8" fill="{SURFACE}" stroke="{STRONG}" stroke-width="1.2"/>',
+        f'<rect x="306" y="88" width="298" height="3.5" rx="1.5" fill="{TEAL}"/>',
+        f'<text x="326" y="114" class="m" font-size="8.8" fill="{TEAL}" letter-spacing="1.0">DATA VISUALIZATION · POWER BI</text>',
+        f'<circle cx="570" cy="110" r="3" fill="{TEAL}"/>',
+        f'<circle cx="581" cy="110" r="3" fill="{OCHRE}"/>',
+        f'<line x1="326" y1="124" x2="584" y2="124" stroke="{RULE}" stroke-width="1"/>',
+        # Combo Bar + Trend Chart
+        f'<rect x="326" y="136" width="258" height="100" rx="5" fill="{CANVAS}" stroke="{RULE}" stroke-width="1"/>',
+        f'<line x1="342" y1="158" x2="568" y2="158" stroke="{RULE}" stroke-width="0.7" stroke-dasharray="2,3"/>',
+        f'<line x1="342" y1="184" x2="568" y2="184" stroke="{RULE}" stroke-width="0.7" stroke-dasharray="2,3"/>',
+        f'<line x1="342" y1="216" x2="568" y2="216" stroke="{STRONG}" stroke-width="1"/>',
+        f'<rect x="352" y="190" width="26" height="26" rx="2.5" fill="{TEAL_SF}" stroke="{TEAL_LT}" stroke-width="0.8"/>',
+        f'<rect x="392" y="176" width="26" height="40" rx="2.5" fill="{TEAL_LT}"/>',
+        f'<rect x="432" y="166" width="26" height="50" rx="2.5" fill="{TEAL_MID}"/>',
+        f'<rect x="472" y="150" width="26" height="66" rx="2.5" fill="{TEAL}"/>',
+        f'<rect x="512" y="160" width="26" height="56" rx="2.5" fill="{OCHRE}"/>',
+        # Trend polyline & markers
+        f'<polyline points="365,184 405,170 445,162 485,146 525,155" fill="none" stroke="{INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+        f'<circle cx="365" cy="184" r="3" fill="{SURFACE}" stroke="{INK}" stroke-width="1.5"/>',
+        f'<circle cx="405" cy="170" r="3" fill="{SURFACE}" stroke="{INK}" stroke-width="1.5"/>',
+        f'<circle cx="445" cy="162" r="3" fill="{SURFACE}" stroke="{INK}" stroke-width="1.5"/>',
+        f'<circle cx="485" cy="146" r="3.5" fill="{OCHRE}" stroke="{SURFACE}" stroke-width="1.2"/>',
+        f'<circle cx="525" cy="155" r="3" fill="{SURFACE}" stroke="{INK}" stroke-width="1.5"/>',
+        # Bottom-left mini donut breakdown
+        f'<rect x="326" y="248" width="122" height="72" rx="5" fill="{CANVAS}" stroke="{RULE}" stroke-width="1"/>',
+        f'<circle cx="366" cy="284" r="22" fill="none" stroke="{TEAL_SF}" stroke-width="8"/>',
+        f'<circle cx="366" cy="284" r="22" fill="none" stroke="{TEAL}" stroke-width="8" stroke-dasharray="62 76" transform="rotate(-90 366 284)"/>',
+        f'<circle cx="366" cy="284" r="22" fill="none" stroke="{OCHRE}" stroke-width="8" stroke-dasharray="28 110" stroke-dashoffset="-62" transform="rotate(-90 366 284)"/>',
+        f'<circle cx="366" cy="284" r="22" fill="none" stroke="{TEAL_LT}" stroke-width="8" stroke-dasharray="22 116" stroke-dashoffset="-90" transform="rotate(-90 366 284)"/>',
+        f'<circle cx="404" cy="272" r="3" fill="{TEAL}"/><rect x="411" y="270" width="24" height="4" rx="2" fill="{STRONG}"/>',
+        f'<circle cx="404" cy="284" r="3" fill="{OCHRE}"/><rect x="411" y="282" width="18" height="4" rx="2" fill="{STRONG}"/>',
+        f'<circle cx="404" cy="296" r="3" fill="{TEAL_LT}"/><rect x="411" y="294" width="22" height="4" rx="2" fill="{STRONG}"/>',
+        # Bottom-right mini scatter / correlation chart
+        f'<rect x="462" y="248" width="122" height="72" rx="5" fill="{CANVAS}" stroke="{RULE}" stroke-width="1"/>',
+        f'<line x1="478" y1="262" x2="478" y2="306" stroke="{STRONG}" stroke-width="1"/>',
+        f'<line x1="478" y1="306" x2="570" y2="306" stroke="{STRONG}" stroke-width="1"/>',
+        f'<line x1="482" y1="300" x2="564" y2="266" stroke="{TEAL_LT}" stroke-width="1.3" stroke-dasharray="3,2"/>',
+        f'<circle cx="488" cy="298" r="3" fill="{TEAL}"/>',
+        f'<circle cx="498" cy="290" r="2.8" fill="{TEAL_MID}"/>',
+        f'<circle cx="512" cy="294" r="2.8" fill="{TEAL}"/>',
+        f'<circle cx="520" cy="281" r="3.2" fill="{OCHRE}"/>',
+        f'<circle cx="534" cy="284" r="2.8" fill="{TEAL_MID}"/>',
+        f'<circle cx="546" cy="272" r="3" fill="{TEAL}"/>',
+        f'<circle cx="558" cy="268" r="3.2" fill="{OCHRE}"/>',
+        # === PANEL 3 (TOP-RIGHT): SQL & Relational Database ===
+        f'<rect x="636" y="88" width="220" height="114" rx="8" fill="{SURFACE}" stroke="{STRONG}" stroke-width="1"/>',
+        f'<rect x="636" y="88" width="220" height="3" rx="1.5" fill="{INK}"/>',
+        f'<text x="654" y="112" class="m" font-size="8.6" fill="{INK}" letter-spacing="0.9">SQL &amp; EXPLORATION</text>',
+        # Isometric stacked database cylinder
+        f'<path d="M664 166 v14 a24 8 0 0 0 48 0 v-14 z" fill="{TEAL}" stroke="{SURFACE}" stroke-width="1"/>',
+        f'<path d="M664 150 v14 a24 8 0 0 0 48 0 v-14 z" fill="{TEAL_MID}" stroke="{SURFACE}" stroke-width="1"/>',
+        f'<path d="M664 134 v14 a24 8 0 0 0 48 0 v-14 z" fill="{TEAL_LT}" stroke="{SURFACE}" stroke-width="1"/>',
+        f'<ellipse cx="688" cy="134" rx="24" ry="8" fill="{TEAL_SF}" stroke="{TEAL}" stroke-width="1.2"/>',
+        # Minimal query-bar representation beside DB
+        f'<rect x="728" y="130" width="108" height="58" rx="4" fill="{CANVAS}" stroke="{RULE}" stroke-width="1"/>',
+        f'<rect x="738" y="141" width="32" height="4.5" rx="2" fill="{TEAL}"/>',
+        f'<rect x="774" y="141" width="44" height="4.5" rx="2" fill="{STRONG}"/>',
+        f'<rect x="738" y="155" width="24" height="4.5" rx="2" fill="{OCHRE}"/>',
+        f'<rect x="766" y="155" width="58" height="4.5" rx="2" fill="{TEAL_LT}"/>',
+        f'<rect x="738" y="169" width="48" height="4.5" rx="2" fill="{STRONG}"/>',
+        f'<rect x="790" y="169" width="28" height="4.5" rx="2" fill="{TEAL_MID}" fill-opacity="0.7"/>',
+        # === PANEL 4 (BOTTOM-RIGHT): Applied AI Workflows ===
+        f'<rect x="636" y="218" width="220" height="118" rx="8" fill="{SURFACE}" stroke="{STRONG}" stroke-width="1"/>',
+        f'<rect x="636" y="218" width="220" height="3" rx="1.5" fill="{OCHRE}"/>',
+        f'<text x="654" y="242" class="m" font-size="8.6" fill="{OCHRE}" letter-spacing="0.9">APPLIED AI WORKFLOWS</text>',
+        # Connected node-graph cluster
+        f'<line x1="680" y1="266" x2="746" y2="288" stroke="{RULE}" stroke-width="1.6"/>',
+        f'<line x1="680" y1="312" x2="746" y2="288" stroke="{RULE}" stroke-width="1.6"/>',
+        f'<line x1="812" y1="266" x2="746" y2="288" stroke="{RULE}" stroke-width="1.6"/>',
+        f'<line x1="812" y1="312" x2="746" y2="288" stroke="{RULE}" stroke-width="1.6"/>',
+        f'<line x1="680" y1="266" x2="812" y2="266" stroke="{RULE}" stroke-width="1" stroke-dasharray="3,3"/>',
+        f'<line x1="680" y1="312" x2="812" y2="312" stroke="{RULE}" stroke-width="1" stroke-dasharray="3,3"/>',
+        f'<circle cx="680" cy="266" r="10" fill="{TEAL_SF}" stroke="{TEAL}" stroke-width="1.5"/>',
+        f'<circle cx="680" cy="266" r="3.5" fill="{TEAL}"/>',
+        f'<circle cx="680" cy="312" r="10" fill="{CANVAS}" stroke="{INK}" stroke-width="1.4"/>',
+        f'<circle cx="680" cy="312" r="3.5" fill="{INK}"/>',
+        f'<circle cx="812" cy="266" r="10" fill="{TEAL_SF}" stroke="{TEAL_MID}" stroke-width="1.5"/>',
+        f'<circle cx="812" cy="266" r="3.5" fill="{TEAL_MID}"/>',
+        f'<circle cx="812" cy="312" r="10" fill="{OCHRE_SF}" stroke="{OCHRE}" stroke-width="1.5"/>',
+        f'<circle cx="812" cy="312" r="3.5" fill="{OCHRE}"/>',
+        # Central Applied AI node
+        f'<circle cx="746" cy="288" r="17" fill="{OCHRE_SF}" stroke="{OCHRE}" stroke-width="1.6"'
+        + ("" if STATIC else ' style="animation:pulse 3.8s ease-in-out infinite"') + "/>",
+        f'<path d="M746 278 C747 284 750 287 756 288 C750 289 747 292 746 298 C745 292 742 289 736 288 C742 287 745 284 746 278 Z" fill="{OCHRE}"/>',
+        # Footer legend strip
+        f'<rect x="1" y="364" width="898" height="55" fill="{SURFACE}"/>',
+        f'<line x1="1" y1="364" x2="899" y2="364" stroke="{RULE}" stroke-width="1"/>',
+    ]
+    for i, (lbl, col) in enumerate(focus_items):
+        cx = 90 + i * 172
+        out += [
+            f'<circle cx="{cx-48}" cy="392" r="4" fill="{col}"/>',
+            f'<text x="{cx-38}" y="396" class="m" font-size="9.8" fill="{MUTED}">{esc(lbl)}</text>',
         ]
     out.append("</svg>")
     return "".join(out)
@@ -687,10 +895,11 @@ def main():
     fonts = load_fonts()
     specs = [
         ("v3-hero.svg", render_hero(contrib, fonts)),
+        ("v3-about.svg", render_about(fonts)),
         ("v3-pillars.svg", render_pillars(repos, fonts)),
         ("v3-skills.svg", render_skills(fonts)),
         ("v3-workflow.svg", render_workflow(fonts)),
-        ("v3-city.svg", render_city(fonts)),
+        ("v3-learning-ai.svg", render_learning_ai(fonts)),
         ("v3-monthly.svg", render_monthly(contrib, fonts)),
         ("v3-dashboard.svg", render_dashboard(contrib, fonts)),
         ("v3-contributions.svg", render_contributions(contrib, fonts)),
@@ -710,16 +919,17 @@ def main():
     if not STATIC:
         update_readme_repo_block(pins)
 
-    # Preview HTML matching exact final AURA v3.3 README structure
+    # Preview HTML matching exact AURA v3.4 README structure
     repo_html = "".join(f'<img src="cards/v3-repo-{i}.svg" alt="{esc(p["name"])}">' for i, p in enumerate(pins, 1))
     ai_html = (
-        '<section class="panel">'
+        '<section class="panel" id="ai-tools-preview">'
         '<div class="eyebrow">AI TOOLS</div>'
         '<div class="heading">Tools I Actually Use</div>'
-        '<div class="tri">'
+        '<div class="quad">'
         '<div><img src="../assets/icons/chatgpt.svg" width="44" height="44" alt="ChatGPT / OpenAI"><strong>ChatGPT / OpenAI</strong><p>Understanding data analytics concepts, practicing SQL &amp; Python logic, and drafting clear project notes.</p></div>'
         '<div><img src="../assets/icons/claude.svg" width="44" height="44" alt="Claude"><strong>Claude</strong><p>Code review, debugging analysis scripts, and refining technical documentation for readability.</p></div>'
         '<div><img src="../assets/icons/antigravity.svg" width="44" height="44" alt="Google Antigravity"><strong>Google Antigravity</strong><p>Agentic coding workflows used to build, validate, and maintain this GitHub profile README.</p></div>'
+        '<div><img src="../assets/icons/gemini.svg" width="44" height="44" alt="Google Gemini"><strong>Google Gemini</strong><p>Exploring analytical ideas, summarizing study material, and comparing approaches to data problems.</p></div>'
         '</div></section>'
     )
     connect_html = (
@@ -733,27 +943,31 @@ def main():
     )
     page = [
         '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>Gajanan Raje — AURA Final Preview</title>"
+        "<title>Gajanan Raje — AURA v3.4 Preview</title>"
         "<style>body{background:#EAE6DC;margin:20px;font-family:sans-serif;color:#1C2120}"
         ".stack{max-width:900px;margin:auto;display:flex;flex-direction:column;gap:16px}"
         ".repos{display:grid;grid-template-columns:1fr 1fr;gap:16px}"
         ".panel{background:#FFFFFF;border:1px solid #DDD9CF;border-radius:8px;padding:22px 24px}"
         ".eyebrow{font-family:monospace;font-size:10px;color:#0F5C5C;letter-spacing:1.2px;margin-bottom:4px}"
         ".heading{font-family:Georgia,serif;font-size:20px;margin-bottom:14px}.center{text-align:center}"
-        ".tri{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;border-top:1px solid #DDD9CF;padding-top:16px}"
-        ".tri img{width:44px;height:44px;margin:0 auto 8px;display:block}.tri strong{display:block;font-size:14px}"
-        ".tri strong.teal{color:#0F5C5C}.tri p{font-size:11.5px;color:#4A5452;margin:4px 0 0;line-height:1.4}"
-        ".tri span{font-size:11px;color:#6E7875;display:block;margin-top:2px}"
+        ".tri,.quad{display:grid;gap:16px;text-align:center;border-top:1px solid #DDD9CF;padding-top:16px}"
+        ".tri{grid-template-columns:repeat(3,1fr)}.quad{grid-template-columns:repeat(4,1fr)}"
+        ".tri img,.quad img{width:44px;height:44px;margin:0 auto 8px;display:block;object-fit:contain}"
+        ".tri strong,.quad strong{display:block;font-size:14px}"
+        ".tri strong.teal,.quad strong.teal{color:#0F5C5C}"
+        ".tri p,.quad p{font-size:11.5px;color:#4A5452;margin:4px 0 0;line-height:1.4}"
+        ".tri span,.quad span{font-size:11px;color:#6E7875;display:block;margin-top:2px}"
         ".stack>img,.repos img{max-width:100%;height:auto;display:block;width:100%}"
-        "@media(max-width:640px){.repos,.tri{grid-template-columns:1fr}}</style>"
+        "@media(max-width:640px){.repos,.tri,.quad{grid-template-columns:1fr}}</style>"
         '<main class="stack">'
-        '<img src="cards/v3-hero.svg" alt="Hero">'
+        '<img id="hero-preview" src="cards/v3-hero.svg" alt="Hero">'
+        '<img id="about-preview" src="cards/v3-about.svg" alt="About Me">'
         '<img src="cards/v3-pillars.svg" alt="Core Analytics Expertise">'
         '<img src="cards/v3-skills.svg" alt="Technical Skills">'
         f'{ai_html}'
         f'<section class="repos">{repo_html}</section>'
         '<img src="cards/v3-workflow.svg" alt="Analytics Workflow">'
-        '<img src="cards/v3-city.svg" alt="Analytics District">'
+        '<img id="learning-ai-preview" src="cards/v3-learning-ai.svg" alt="Learning &amp; Applied AI Workspace">'
         '<img src="cards/v3-monthly.svg" alt="Monthly Activity">'
         '<img src="cards/v3-dashboard.svg" alt="GitHub Activity Summary">'
         '<img src="cards/v3-contributions.svg" alt="Contribution graph">'
@@ -762,7 +976,7 @@ def main():
     ]
     PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
     (PREVIEW_DIR / "index.html").write_text("".join(page), encoding="utf-8")
-    print(f"Validated {len(specs)} AURA final SVG cards as XML. sample={is_sample} static={STATIC}")
+    print(f"Validated {len(specs)} AURA v3.4 SVG cards as XML. sample={is_sample} static={STATIC}")
 
     if os.getenv("SKIP_BROWSER") != "1":
         from playwright.sync_api import sync_playwright
