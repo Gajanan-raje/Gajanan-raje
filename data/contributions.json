@@ -1,18 +1,18 @@
 {
   "sample": false,
   "year": 2027,
-  "year_total": 5,
+  "year_total": 10,
   "year_days": [
     {
       "date": "2027-01-01",
-      "count": 5
+      "count": 10
+    },
+    {
+      "date": "2027-01-02",
+      "count": 0
     }
   ],
   "recent_days": [
-    {
-      "date": "2026-01-02",
-      "count": 0
-    },
     {
       "date": "2026-01-03",
       "count": 0
@@ -1467,7 +1467,11 @@
     },
     {
       "date": "2027-01-01",
-      "count": 5
+      "count": 10
+    },
+    {
+      "date": "2027-01-02",
+      "count": 0
     }
   ],
   "months": [
@@ -1517,7 +1521,7 @@
     },
     {
       "month": "Jan",
-      "count": 5
+      "count": 10
     }
   ],
   "current_streak": 1,
